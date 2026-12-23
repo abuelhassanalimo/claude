@@ -1,0 +1,2800 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>النهاردة: ٣ حاجات صغيرة مع طفلك</title>
+<style>
+  :root{
+    --bg:#FBF7F2; --card:#FFFFFF; --ink:#2B2A28; --ink-soft:#5C5751; --line:#E7DFD6;
+    --terra:#B4643C; --terra-soft:#F6E7DE; --sage:#4E6E5D; --sage-soft:#E6EDE8;
+    --warn:#9A3B2E; --warn-soft:#FBEAE6; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding-bottom:84px;background:var(--bg);color:var(--ink);
+    font-family:"SF Arabic","Geeza Pro","Segoe UI","Tahoma","Noto Sans Arabic","Noto Naskh Arabic","DalilArabic",system-ui,sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  header.top{padding:22px 0 6px}
+  .kicker{display:inline-block;font-size:12.5px;color:var(--terra);background:var(--terra-soft);border-radius:999px;padding:3px 11px;margin-bottom:10px}
+  h1{font-size:26px;line-height:1.35;margin:0 0 4px;font-weight:800}
+  .dateline{color:var(--ink-soft);font-size:13.5px;margin:0}
+  .ages{position:sticky;top:0;z-index:20;background:rgba(251,247,242,.95);backdrop-filter:blur(8px);
+    padding:10px 0 10px;margin:0 -16px 14px;border-bottom:1px solid var(--line)}
+  .ages .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+  .age-btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;
+    font-size:14.5px;font-weight:600;border-radius:12px;padding:9px 6px;cursor:pointer;min-height:44px;
+    display:flex;align-items:center;justify-content:center;gap:6px}
+  .age-btn[aria-selected="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+  .view[hidden]{display:none}
+  .memory[hidden]{display:none}
+  .memory{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sage);
+    background:var(--sage-soft);border-radius:12px;padding:8px 12px;margin:0 0 12px}
+  .memory .dot{width:7px;height:7px;border-radius:50%;background:var(--sage);flex:0 0 auto}
+  .tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 12px}
+  .tcard .type{display:inline-block;font-size:11.5px;color:var(--sage);background:var(--sage-soft);
+    border-radius:999px;padding:2px 10px;margin-bottom:8px}
+  .tcard h3{font-size:18px;margin:0 0 6px;font-weight:800;line-height:1.45}
+  .tcard p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+  .tcard .src{font-size:12px;color:#8A8378;margin-top:9px}
+  .tcard .src a{color:var(--sage);text-decoration:underline;word-break:break-word}
+  .tcard .btn{margin-top:12px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--sage);
+    background:#fff;color:var(--sage);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .tcard.done{border-color:var(--sage);background:#FBFDFB}
+  .tcard.done h3{text-decoration:line-through;color:#8A8378}
+  .tcard.done .btn{background:var(--sage);color:#fff;border-color:var(--sage)}
+  .quick-btn{width:100%;min-height:46px;border-radius:12px;border:1px dashed var(--terra);
+    background:transparent;color:var(--terra);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;margin-top:2px}
+  .qcard{border:1px dashed var(--terra);background:#FFFBF8;border-radius:var(--radius);padding:14px;margin:0 0 12px}
+  .qcard .lbl{font-size:11.5px;color:var(--terra);font-weight:700}
+  .qcard h3{font-size:17px;margin:2px 0 6px;font-weight:800}
+  .qcard p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+  .qcard .src{font-size:12px;color:#8A8378;margin-top:8px}
+  .qcard .src a{color:var(--sage);text-decoration:underline}
+  .tiny{font-size:12.5px;color:#8A8378;margin:16px 0 8px}
+  /* info view */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin:0 0 16px}
+  h2{font-size:19px;margin:0 0 4px;font-weight:800;line-height:1.4}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;
+    background:var(--sage-soft);color:var(--sage);font-size:13px;margin-left:8px;font-weight:700}
+  .card .src{display:block;font-size:12px;color:var(--ink-soft);margin:2px 0 12px;line-height:1.6}
+  .card .src b{color:var(--sage);font-weight:700}
+  .card h3{font-size:15px;margin:16px 0 6px;font-weight:700;color:var(--terra)}
+  .card h3:first-of-type{margin-top:8px}
+  ul,ol{margin:6px 0 0;padding-inline-start:20px}
+  li{margin:0 0 7px}
+  li:last-child{margin-bottom:0}
+  p{margin:0 0 10px}
+  p:last-child{margin-bottom:0}
+  .note{background:var(--sage-soft);border-radius:12px;padding:11px 13px;font-size:14px;color:#33473D;margin-top:12px}
+  table.sched{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+  table.sched th,table.sched td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top;text-align:right}
+  table.sched th{font-size:13px;color:var(--ink-soft);font-weight:700}
+  table.sched td.t{width:36%;color:var(--terra);font-weight:700;font-variant-numeric:tabular-nums}
+  table.sched tr:last-child td{border-bottom:0}
+  .flags{background:var(--warn-soft);border:1px solid #F1D3CB;border-radius:12px;padding:14px 14px 6px;margin-top:14px}
+  .flags h3{color:var(--warn);margin-top:0}
+  .flags ul{padding-inline-start:18px}
+  .flags .call{font-size:13.5px;color:#7A3226;margin:8px 0 4px}
+  .act{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+  .act:first-of-type{border-top:0;padding-top:0;margin-top:8px}
+  .act h4{margin:0 0 3px;font-size:15.5px;font-weight:700}
+  .act .why{font-size:14px;color:var(--ink-soft);margin:0}
+  .tag{display:inline-block;font-size:11.5px;color:var(--sage);background:var(--sage-soft);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+  .disc{background:#FFF6E9;border:1px solid #F2DFC0;border-radius:var(--radius);padding:16px;margin:0 0 16px}
+  .disc h2{color:#7A5A1E;font-size:17px}
+  .disc p{font-size:14.5px;color:#5E4A20}
+  footer.sources{padding:8px 0 20px}
+  footer.sources h2{font-size:18px;margin-bottom:10px}
+  footer.sources ol{padding:0;margin:0;list-style:none;font-size:13.5px;color:var(--ink-soft)}
+  footer.sources li{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px}
+  footer.sources .idx{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--sage-soft);color:var(--sage);
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px}
+  footer.sources .txt{flex:1 1 auto;min-width:0}
+  footer.sources a{color:var(--sage);word-break:break-word;text-decoration:underline}
+  footer.sources .org{font-weight:700;color:var(--ink)}
+  .endnote{font-size:12.5px;color:#8A8378;margin-top:14px;text-align:center}
+  /* bottom nav */
+  nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  nav.tabs button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;
+    color:var(--ink-soft);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  nav.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  @media (min-width:520px){
+    .ages .grid{grid-template-columns:repeat(4,1fr)}
+    h1{font-size:30px}
+  }
+
+  /* ===== v2 ===== */
+  .when{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--terra);
+    background:var(--terra-soft);border-radius:999px;padding:3px 10px;margin:0 6px 8px 0;vertical-align:middle}
+  .when b{font-weight:800}
+  .tcard .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .mini{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font:inherit;
+    font-size:12.5px;font-weight:600;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+  .mini[aria-pressed="true"]{background:var(--sage-soft);border-color:var(--sage);color:var(--sage)}
+  .mini.no[aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+  .mform,.scard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 14px}
+  .mform label,.scard label{display:block;font-size:13px;color:var(--ink-soft);margin:0 0 6px;font-weight:600}
+  .mform input,.scard input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);margin:0 0 12px;min-height:44px}
+  .scard .btn,.mform .btn{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--sage);
+    background:var(--sage-soft);color:var(--sage);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .scard .btn:active,.mform .btn:active{background:var(--sage);color:#fff}
+  .mitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+  .mitem .mt{font-weight:700;font-size:15px;margin:0 0 2px;line-height:1.6;word-break:break-word}
+  .mitem .md{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}
+  .srow{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media (max-width:344px){ .srow{grid-template-columns:1fr} }
+  nav.tabs button{font-size:12.5px;padding:6px 2px;gap:0;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* stages */
+  .stageline{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--terra-soft);color:var(--terra);border-radius:12px;padding:9px 12px;
+    margin:0 0 12px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden}
+  .stageline[hidden]{display:none}
+  .stageline .sl-t{overflow:hidden;text-overflow:ellipsis}
+  .stageline .sl-go{flex:0 0 auto;font-weight:800}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 12px}
+  .stage.active{border-color:var(--terra);box-shadow:inset 0 0 0 1px var(--terra)}
+  .stage .head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
+  .stage .hcol{flex:1 1 auto;min-width:0}
+  .stage h3{margin:0 0 5px;font-size:16.5px;line-height:1.4}
+  .stage .age{display:inline-block;font-size:11.5px;color:var(--terra);background:var(--terra-soft);
+    border-radius:999px;padding:2px 9px}
+  .stage .chev{flex:0 0 auto;color:var(--ink-soft);font-size:18px;transition:transform .15s}
+  .stage.open .chev{transform:rotate(180deg)}
+  .stage .body{display:none;padding:0 16px 16px}
+  .stage.open .body{display:block}
+  .stage .agenote{font-size:13px;color:var(--ink-soft);background:var(--bg);border-radius:10px;padding:9px 11px;margin:0 0 4px}
+  .stage h4{margin:14px 0 6px;font-size:13.5px;color:var(--sage)}
+  .stage ul{margin:0;padding-inline-start:18px}
+  .stage li{font-size:14px;margin:0 0 6px;line-height:1.7}
+  .stage .split{background:#FFF8EE;border:1px solid #F0DCC4;border-radius:12px;padding:11px 13px;margin:14px 0 0}
+  .stage .split .sh{font-weight:800;font-size:13.5px;color:var(--terra);margin:0 0 8px}
+  .stage .split .one{margin:0 0 10px}
+  .stage .split .sh2{font-weight:700;font-size:13px;color:var(--ink)}
+  .stage .split p{font-size:13px;margin:2px 0 4px;line-height:1.65}
+  .stage .split a{font-size:11.5px;color:var(--sage)}
+  .stage .split .dnote{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0;border-top:1px solid #F0DCC4;padding-top:8px}
+  .stage .srcs{font-size:11.5px;color:#8A8378;margin-top:14px;line-height:1.9}
+  .stage .srcs a{color:var(--sage);text-decoration:none}
+  .stage .stage-btn{width:100%;margin-top:14px;min-height:44px;border-radius:12px;border:1px solid var(--sage);
+    background:var(--sage-soft);color:var(--sage);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+  .stage.active .stage-btn{background:var(--sage);color:#fff}
+  /* mood */
+  .moodbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 12px}
+  .moodbox .mq{font-size:14.5px;font-weight:700;margin:0 0 10px}
+  .moodbox .mopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .moodbox .mopt{appearance:none;font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);
+    background:#fff;color:var(--ink);border-radius:12px;padding:10px 6px;min-height:44px;cursor:pointer}
+  .moodbox .mopt:active{background:var(--sage-soft)}
+  .moodbox .mresp{font-size:15px;font-weight:700;color:var(--sage);line-height:1.7}
+  .moodbox .mchange{appearance:none;background:none;border:0;color:#8A8378;font:inherit;font-size:12px;
+    text-decoration:underline;cursor:pointer;padding:6px 0 0;display:block}
+  /* diary */
+  .ditem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+  .ditem .dt{font-size:14.5px;line-height:1.7;word-break:break-word}
+  .ditem .dd{font-size:12px;color:var(--ink-soft);margin-top:4px}
+  /* growth */
+  .grow{display:flex;justify-content:space-between;align-items:center;background:var(--sage-soft);
+    border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:14px}
+  .grow .gk{color:#33473D;font-weight:600}
+  .grow .gv{font-weight:800;color:var(--sage)}
+  .gmsg{font-size:12px;color:#8A8378;line-height:1.8;margin:10px 0 0}
+  .defh{font-size:16px;margin:26px 0 6px;color:var(--ink)}
+  .defc{font-size:13px;color:var(--terra);font-weight:700}
+  .defrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:11px 13px;margin:0 0 9px}
+  .defrow .deftxt{flex:1 1 auto;min-width:0}
+  .defrow .deft{font-size:14.5px;font-weight:700;line-height:1.6;word-break:break-word}
+  .defrow .defm{font-size:11.5px;color:#8A8378;margin-top:3px}
+  .defrow .mini{flex:0 0 auto}
+@font-face{font-family:"DalilArabic";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+  /* ===== v3 ===== */
+  .daily{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;margin:0 0 12px}
+  .daily .dk{display:block;font-size:11px;color:var(--terra);font-weight:700;margin-bottom:5px}
+  .daily .dtxt{margin:0;font-size:16px;line-height:1.75;font-weight:700;color:var(--ink)}
+  nav.tabs{overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;gap:6px}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{flex:0 0 auto;min-width:94px;font-size:13px;padding:8px 10px;white-space:nowrap;scroll-snap-align:center}
+  .card a{color:var(--sage);word-break:break-word;text-decoration:underline}
+  /* vax */
+  .vaxgrp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 12px}
+  .vaxgrp h3{margin:0 0 10px;font-size:15.5px;color:var(--terra);font-weight:800}
+  .vaxrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+  .vaxrow.first{border-top:0;padding-top:0}
+  .vaxbox{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:1.5px solid #D8CFC4;background:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;color:transparent;margin-top:2px;
+    cursor:pointer;font-weight:800;padding:0}
+  .vaxbox[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+  .vaxtxt{flex:1 1 auto;min-width:0}
+  .vaxname{font-size:14.5px;font-weight:700;line-height:1.6}
+  .vaxmeta{font-size:12.5px;color:var(--ink-soft);margin-top:2px;line-height:1.65}
+  .vaxdate{font-size:11.5px;color:var(--sage);font-weight:700;margin-top:3px}
+  /* red flags */
+  .sev{border-radius:12px;padding:12px 13px;margin:12px 0 0}
+  .sev h4{margin:0 0 6px;font-size:13.5px;font-weight:800}
+  .sev ul{margin:0;padding-inline-start:18px}
+  .sev li{font-size:14px;margin:0 0 6px;line-height:1.7}
+  .sev.now{background:var(--warn-soft);border:1px solid #F1D3CB}
+  .sev.now h4{color:var(--warn)}
+  .sev.doc{background:#FFF6E9;border:1px solid #F2DFC0}
+  .sev.doc h4{color:#7A5A1E}
+  .fine{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;line-height:1.85}
+  .fine a{color:var(--sage);word-break:break-word}
+  /* medical file */
+  .frow{display:flex;gap:10px;justify-content:space-between;align-items:baseline;
+    padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .frow:first-child{border-top:0}
+  .frow .fk{color:var(--ink-soft);flex:0 0 auto;font-size:13.5px}
+  .frow .fv{font-weight:700;text-align:left;word-break:break-word}
+  .fvac{font-size:13.5px;padding:7px 0;border-top:1px solid var(--line);line-height:1.7}
+  .fvac:first-child{border-top:0}
+  .fvac .fd{color:var(--sage);font-weight:700;font-size:12px}
+  textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);margin:0 0 12px;min-height:64px;resize:vertical;line-height:1.7}
+  .filebtn{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--ink);background:#fff;
+    color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;margin:0 0 12px}
+  body.visit nav.tabs,body.visit .ages,body.visit header.top,body.visit #visitBtn{display:none}
+  body.visit #view-file .mform{display:none}
+  body.visit #view-file .disc{display:none}
+  body.visit #fSummary{border-color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  body.visit #fSummary .frow,body.visit #fSummary .fvac{font-size:17px;padding:11px 0}
+  body.visit #fSummary .frow .fk{font-size:15px}
+  body.visit #fSummary h2{font-size:22px}
+  body.refview header.top,body.refview nav.ages{display:none}
+  body.refview #view-vax,body.refview #view-red,body.refview #view-momh,body.refview #view-file{padding-top:20px}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
+  .chip:active{background:var(--terra-soft);border-color:var(--terra);color:var(--terra)}
+
+
+  /* ===== v4 ===== */
+  :root{--terra:#9A4F2B;--mute:#6B645B}
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  [hidden]{display:none!important}
+  button,input,select,textarea,a,summary{outline-offset:3px}
+  :focus-visible{outline:3px solid var(--sage)}
+  h1:focus{outline:none}
+  .bar{position:sticky;top:0;z-index:25;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+  .who,.docbtn,.back{appearance:none;font:inherit;cursor:pointer;min-height:44px;border-radius:12px;white-space:nowrap}
+  .who{border:0;background:none;color:var(--ink);font-weight:800;font-size:16px;padding:4px 0;display:flex;align-items:center;gap:7px;min-width:0}
+  .who svg{width:17px;height:17px;color:var(--mute);flex:0 0 auto}
+  .docbtn{border:1px solid #E5BDB3;background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:14px;padding:6px 14px}
+  .back{border:0;background:none;color:var(--sage);font-weight:700;font-size:15px;padding:4px 0;margin:0 0 2px}
+  .phead{padding:4px 0 14px}
+  .phead h1{font-size:25px;margin:0}
+  .phead p{color:var(--ink-soft);font-size:14.5px;margin:4px 0 0}
+  #view-today .phead{padding-bottom:12px}
+  #view-today .phead p{font-size:15px;line-height:1.7}
+  .primary{appearance:none;width:100%;min-height:50px;border-radius:12px;border:1px solid var(--sage);background:var(--sage);color:#fff;
+    font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  .primary:active{background:#3E5A4B}
+  .quiet{appearance:none;border:0;background:none;color:var(--ink-soft);font:inherit;font-size:14px;font-weight:600;min-height:44px;
+    padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  .quiet.wide{display:block;width:100%;text-align:center}
+  .err{color:var(--warn);font-size:14px;font-weight:600;margin:0 0 12px}
+
+  /* stage step */
+  .step{background:var(--terra-soft);border-radius:var(--radius);padding:13px 15px;margin:0 0 12px}
+  .step .st{font-size:13px;font-weight:700;color:var(--terra);margin:0 0 3px}
+  .step .sx{font-size:15px;font-weight:600;line-height:1.7;margin:0}
+  .step .sa{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:8px}
+  .step .go{appearance:none;font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:6px 16px;border-radius:12px;cursor:pointer;
+    background:#fff;border:1px solid var(--terra);color:var(--terra)}
+
+  /* activities */
+  .focus{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 10px}
+  .meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--sage);font-weight:700;margin:0 0 5px}
+  .meta .tm{color:var(--ink-soft);font-weight:600}
+  .focus h2{font-size:20px;margin:0 0 6px}
+  .focus h2:focus{outline:none}
+  .focus p{font-size:15.5px;color:var(--ink-soft);margin:0}
+  .focus .src{font-size:13px;color:var(--mute);margin:8px 0 14px}
+  .focus .src a{color:var(--sage);display:inline-block;padding:4px 0}
+  .focus .acts{display:flex;justify-content:space-between;margin:6px -10px -8px}
+  .quiet[aria-pressed="true"]{color:var(--sage);text-decoration:none;font-weight:800}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+  .tiles.three{grid-template-columns:1fr}
+  .tile{appearance:none;font:inherit;text-align:start;color:var(--ink);background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:12px 14px;min-height:84px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}
+  .tiles.three .tile{min-height:0}
+  .tile b{font-size:15.5px;line-height:1.5;font-weight:700}
+  .tile.isdone{background:var(--sage-soft);border-color:transparent}
+  .alldone{background:var(--sage-soft);border-radius:var(--radius);padding:14px 16px;font-weight:700;margin:0 0 10px;color:#33473D}
+  .past{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0;text-align:center}
+  .moodbox{margin-top:14px}
+  .moodbox .mchange{color:var(--mute);font-size:13.5px;min-height:44px}
+
+  /* rows + segments */
+  .rows{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .rowb{appearance:none;width:100%;font:inherit;text-align:start;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);
+    padding:14px 16px;min-height:64px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .rowb:first-child{border-top:0}
+  .rowb b{display:block;font-size:16px}
+  .rowb small{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+  .rowb svg{width:18px;height:18px;color:var(--mute);flex:0 0 auto}
+  .rowb:active,.tile:active{background:var(--sage-soft)}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#F0E9E0;border-radius:14px;padding:4px;margin:0 0 14px}
+  .seg button{appearance:none;border:0;background:none;color:var(--ink-soft);font:inherit;font-size:14px;font-weight:700;border-radius:10px;min-height:44px;padding:4px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+
+  /* setup */
+  .dots{font-size:14px;color:var(--ink-soft);font-weight:600;margin:0}
+  #view-setup{padding-top:22px}
+  #view-setup label,#view-setup .lab{display:block;font-size:14.5px;font-weight:700;margin:0 0 6px}
+  #view-setup input,#view-setup select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #CFC4B7;border-radius:12px;
+    background:#fff;color:var(--ink);margin:0 0 16px;min-height:50px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+  .opts.one{grid-template-columns:1fr}
+  .opt{appearance:none;font:inherit;font-size:15px;font-weight:600;text-align:start;border:1px solid #CFC4B7;background:#fff;color:var(--ink);border-radius:12px;
+    padding:10px 14px;min-height:50px;cursor:pointer}
+  .opt small{display:block;font-size:13px;color:var(--ink-soft);font-weight:500}
+  .opt[aria-pressed="true"]{border-color:var(--sage);background:var(--sage-soft);box-shadow:inset 0 0 0 1px var(--sage)}
+  body.setup .bar,body.setup nav.tabs{display:none}
+
+  /* stages */
+  .grp{font-size:15px;color:var(--ink-soft);margin:20px 0 10px;font-weight:700}
+  .stage .head{appearance:none;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:start;min-height:64px;border-radius:var(--radius)}
+  .stage .age,.stage .srcs,.stage .split a{font-size:13px}
+  .stage .hcol b{display:block;font-size:16.5px;line-height:1.5}
+  .stage .age{background:none;padding:0;color:var(--ink-soft)}
+  .stage li{font-size:15px}
+  .stage li.ok{color:var(--mute)}
+  .stage li.ok::marker{content:"✓  ";color:var(--sage)}
+  .stage .stage-btn{min-height:48px}
+  .stage .srcs{color:var(--mute)}
+  .stage .srcs a{text-decoration:underline}
+
+  /* folds */
+  details.card,footer.sources details{padding:0}
+  details.card>summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+  details.card>summary::-webkit-details-marker{display:none}
+  details.card>summary h2{margin:0;font-size:17px}
+  details.card>summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);flex:0 0 auto;margin-inline-end:4px}
+  details.card[open]>summary::after{transform:rotate(225deg)}
+  details.card>.in{padding:0 16px 18px}
+  .chips{flex-wrap:wrap;overflow:visible}
+  .chip{min-height:44px;font-size:14px}
+  .call123{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--warn);color:#fff;font-weight:800;
+    text-decoration:none;font-size:16.5px;margin:0 0 14px}
+  .card[id^="r-"]{scroll-margin-top:76px}
+  .vaxbox{width:44px;height:44px;border-radius:12px;font-size:19px;margin-top:0}
+  .mini{min-height:44px;font-size:13.5px}
+  .tag,.tiny,.gmsg,.card .src,.fine,.endnote,.vaxdate,.defrow .defm,.ditem .dd,.fvac .fd{font-size:13px;color:var(--ink-soft)}
+  .card .src{color:var(--ink-soft)}
+  .tag{color:var(--sage)}
+
+  /* nav */
+  nav.tabs{background:#fff;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow:visible;justify-content:center}
+  nav.tabs button{flex:1 1 0;max-width:150px;min-width:0;border:0;background:none;min-height:54px;padding:4px 2px;font-size:13px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink-soft)}
+  nav.tabs svg{width:23px;height:23px}
+  nav.tabs button[aria-current="page"]{color:var(--terra);background:var(--terra-soft)}
+  .toast{position:fixed;z-index:40;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:608px;margin:0 auto;background:var(--ink);color:#fff;
+    border-radius:12px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px;min-height:52px}
+  .toast button{appearance:none;border:0;background:none;color:#F3C9B0;font:inherit;font-weight:800;min-height:44px;padding:4px 8px;cursor:pointer}
+  body.visit .bar,body.visit .phead,body.visit .back{display:none}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar"><button class="who" id="whoBtn" type="button" aria-describedby="whoHint"><span id="whoText"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><span id="whoHint" hidden>تعديل السن والمواعيد والمرحلة</span>
+<button class="docbtn" id="docBtn" type="button">إمتى الدكتور؟</button></header>
+<main>
+<section class="view" id="view-today" hidden>
+<div class="phead"><h1 id="dateline">النهاردة</h1><p id="dailyText"></p></div>
+<div class="step" id="stageLine" hidden></div>
+<div id="cards"></div>
+<button class="quiet wide" id="singleBtn" type="button"></button>
+<p class="past" id="memory" hidden></p>
+<p class="past" id="oldNote" hidden>الأنشطة هنا مكتوبة لحد ٣ سنين.</p>
+<div class="moodbox" id="moodBox" hidden></div>
+</section>
+<section class="view" id="view-stages" hidden>
+<div class="phead"><h1>المراحل</h1><p>اللي تعمليه واللي تتجنبيه في كل مرحلة، ومصادرها. لو المصادر مختلفة، الخلاف مكتوب زي ما هو.</p></div>
+<div id="stageList"></div>
+</section>
+<section class="view" id="view-health" hidden>
+<div class="phead"><h1>الصحة</h1></div>
+<div class="rows" id="healthRows"></div>
+</section>
+<section class="view" id="view-notes" hidden>
+<div class="phead"><h1>دفترنا</h1></div>
+<div class="seg" id="noteSeg"><button type="button" data-n="diary">سطر اليوم</button><button type="button" data-n="moments">لحظات</button><button type="button" data-n="def">المؤجل</button></div><div id="note-diary">
+      <div class="mform">
+        <label for="dText">سطر واحد للنهاردة</label>
+        <input type="text" id="dText" placeholder="اكتبي سطر واحد بس…" maxlength="300">
+        <button class="btn" id="dSave" type="button">احفظي السطر</button>
+        <p class="gmsg" id="dNote" hidden></p>
+      </div>
+      <div id="dList"></div>
+    </div><div id="note-moments">
+      <div class="mform">
+        <label for="mText">لحظة تستاهل تتكتب</label>
+        <input type="text" id="mText" placeholder="أول مرة قالت كلمة…" maxlength="160">
+        <label for="mDate">التاريخ</label>
+        <input type="date" id="mDate">
+        <button class="btn" id="mAdd" type="button">سجّليها</button>
+      </div>
+      <div id="mList"></div>
+      <p class="tiny">بتتسجل على الجهاز ده بس، وبتفضل محفوظة مهما زاد عددها.</p>
+      </div><div id="note-def"><div id="deferredList"></div></div>
+</section>
+<section class="view" id="view-vax" hidden>
+<button class="back" type="button" data-back="health">→ الصحة</button><div class="phead"><h1>تطعيمات الطفل في مصر</h1></div>
+
+      <div class="disc">
+        
+        <p>ده جدول التطعيمات الإجبارية من الولادة لـ١٨ شهر، بنفس ترتيب الجدول الرسمي. التطعيمات دي مجانية في الوحدات الصحية ومكاتب الصحة.</p>
+        <p>علّمي «تم» جنب كل جرعة، والعلامة بتتحفظ على الجهاز وبتظهر في «ملف الزيارة».</p>
+        <p style="font-size:13.5px">بي سي جي وسابين الصفرية: الجدول المنشور بيحطهم في أول شهر، وصفحة هيئة الرعاية الصحية بتقول عند الميلاد. لو الوحدة عملتهم في المستشفى يوم الولادة، علّميهم برضه.</p>
+      </div>
+      <div id="vaxList"></div>
+      <div class="card">
+        <h2 style="font-size:16px">ملاحظات</h2>
+        <h3 style="font-size:14px">فيتامين أ</h3>
+        <p class="fine" style="margin-top:8px">بيتاخد في نفس جلسات التطعيم، بس هو مش تطعيم: كبسولة زرقاء ١٠٠ ألف وحدة عند ٦ شهور وسنة، وحمراء ٢٠٠ ألف وحدة عند ١٨ شهر، وكل ٦ شهور لحد ٥ سنين.</p>
+        <h3 style="font-size:14px;margin-top:14px">تطعيمات إضافية</h3>
+        <p class="fine" style="margin-top:4px">فيه تطعيمات إضافية اختيارية مش جزء من الجدول الإجباري، زي المكورات الرئوية والروتا والجديري المائي. قرارها مع طبيب الأطفال، ومش مدرجين هنا.</p>
+        <h3 style="font-size:14px;margin-top:14px">بعد ١٨ شهر</h3>
+        <p class="fine" style="margin-top:4px">مفيش جرعة روتينية في الجدول لحد جدول المدارس. جدول المدارس سيبناة برّه، لأننا مش قادرين نتأكد من سنينه من مصدر رسمي.</p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:16px">المصادر</h2>
+        <ul style="font-size:13.5px;color:var(--ink-soft);line-height:1.85">
+          <li><span style="color:var(--sage);font-weight:700">المجلس الصحي المصري</span> — دليل العمل التمريضي للتطعيمات، جدول التطعيمات الإجبارية (آخر تحديث ٢٧ فبراير ٢٠٢٥). <a href="https://lms.ehc.gov.eg/lms/mod/book/tool/print/index.php?id=570" target="_blank" rel="noopener">lms.ehc.gov.eg</a></li>
+          <li><span style="color:var(--sage);font-weight:700">هيئة الرعاية الصحية المصرية</span> — تطعيمات الأطفال من يوم لـ١٨ شهر. <a href="https://eha.gov.eg/en/medical-info/children-vaccinations-from-day1-to-18-months/children-vaccinations-from-day1-to-18-months/" target="_blank" rel="noopener">eha.gov.eg</a></li>
+          <li><span style="color:var(--sage);font-weight:700">يونيسف مصر</span> — الجدول الزمني لتطعيمات الطفولة (PDF). <a href="https://www.unicef.org/egypt/media/11676/file" target="_blank" rel="noopener">unicef.org/egypt</a></li>
+        </ul>
+        <p class="fine">التلاتة متطابقين في المواعيد والجرعات. موقع وزارة الصحة (mohp.gov.eg) مافيهوش صفحة منشورة بالجدول وقت إعداد التاب ده، فالمصدر الأول هنا دليل حكومي مصري معتمد مش صفحة الوزارة نفسها.</p>
+      </div>
+    
+</section>
+<section class="view" id="view-growth" hidden>
+<button class="back" type="button" data-back="health">→ الصحة</button><div class="phead"><h1>منحنى النمو</h1></div>
+<section class="scard" id="growthCard">
+        
+        <p class="src" style="margin:0 0 12px">المئين بيتحسب على معايير منظمة الصحة العالمية (WHO) للعمر والجنس. ده مؤشر إحصائي، مش تشخيص.</p>
+        <label for="gDob">تاريخ الميلاد</label><input type="date" id="gDob">
+        <label for="gSex">الجنس</label>
+        <select id="gSex" style="width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin:0 0 12px;min-height:44px">
+          <option value="f">بنت</option>
+          <option value="m">ولد</option>
+        </select>
+        <div class="srow">
+          <div><label for="gH">الطول (سم)</label><input type="text" inputmode="decimal" id="gH" placeholder="مثال: ٧٨" min="30" max="130" step="0.1"></div>
+          <div><label for="gW">الوزن (كجم)</label><input type="text" inputmode="decimal" id="gW" placeholder="مثال: ١٠" min="1" max="40" step="0.1"></div>
+        </div>
+        <button class="btn" id="gCalc" type="button">احسبي المئين</button>
+        <div id="gOut" style="margin-top:12px"></div>
+      </section>
+</section>
+<section class="view" id="view-file" hidden>
+<button class="back" type="button" data-back="health">→ الصحة</button><div class="phead"><h1>ملف الزيارة</h1></div>
+
+      <div class="disc">
+        
+        <p>كل اللي الدكتور محتاجه في صفحة واحدة. كل حاجة هنا بتتكتب بإيدك وبتتحفظ على الجهاز ده بس — مفيش حاجة بتتبعت لأي حد.</p>
+      </div>
+      <button class="filebtn" id="visitBtn" type="button">اعرضيه للدكتور في الزيارة</button>
+      <div class="card" id="fSummary"></div>
+      <div class="mform">
+        <label for="fW">آخر وزن (كجم)</label>
+        <input type="text" inputmode="decimal" id="fW" placeholder="مثال: ٩.٥">
+        <label for="fH">آخر طول (سم)</label>
+        <input type="text" inputmode="decimal" id="fH" placeholder="مثال: ٧٥">
+        <label for="fD">تاريخ القياس</label>
+        <input type="date" id="fD">
+        <label for="fAll">حساسية</label>
+        <textarea id="fAll" maxlength="400" placeholder="مثال: حساسية من البنسلين"></textarea>
+        <label for="fMed">أدوية بتاخدها دلوقتي</label>
+        <textarea id="fMed" maxlength="400" placeholder="الاسم والجرعة"></textarea>
+        <label for="fNote">ملاحظات للدكتور</label>
+        <textarea id="fNote" maxlength="600" placeholder="أي حاجة بتلاحظيها"></textarea>
+        <button class="btn" id="fSave" type="button">احفظي الملف</button>
+        <p class="gmsg" id="fNote2" hidden></p>
+      </div>
+      <button class="filebtn" id="visitOff" type="button" style="display:none">رجوع</button>
+    
+</section>
+<section class="view" id="view-info" hidden>
+<button class="back" type="button" data-back="health">→ الصحة</button><div class="phead"><h1>دليل السن</h1></div>
+<div class="seg" id="infoSeg"><button type="button" data-age="a">٠ لـ٦ ش</button><button type="button" data-age="b">٦ لـ١٢ ش</button><button type="button" data-age="c">١٢ لـ٢٤ ش</button><button type="button" data-age="d">٢٤ لـ٣٦ ش</button></div>
+      <section class="info-panel" id="info-a">
+    <div class="card">
+      <h2><span class="n">١</span>جدول اليوم المقترح</h2>
+      <span class="src">الأرقام: <b>WHO</b> · <b>UNICEF</b> · <b>AAP</b> · المواعيد نفسها اقتراح لتنظيم اليوم</span>
+      <table class="sched">
+        <tr><th>الوقت</th><th>إيه اللي بيحصل</th></tr>
+        <tr><td class="t">٦:٣٠ص لـ٧ص</td><td>رضاعة الصبح، وبعدها تغيير ولبس</td></tr>
+        <tr><td class="t">٧ص لـ٩ص</td><td>يقظة: كلام وابتسام في وشه، لعب على البطن</td></tr>
+        <tr><td class="t">٩ص لـ١٠:٣٠ص</td><td>نوم</td></tr>
+        <tr><td class="t">١٠:٣٠ص لـ١٢م</td><td>رضاعة + يقظة قصيرة</td></tr>
+        <tr><td class="t">١٢م لـ٢م</td><td>نوم</td></tr>
+        <tr><td class="t">٢م لـ٤م</td><td>رضاعة، ولعب على البطن أو خروج قصير</td></tr>
+        <tr><td class="t">٤م لـ٥:٣٠م</td><td>قيلولة العصر</td></tr>
+        <tr><td class="t">٥:٣٠م لـ٧:٣٠م</td><td>رضاعة + وقت هادي مع العيلة</td></tr>
+        <tr><td class="t">٧م لـ٨م</td><td>حمام دافي، رضاعة، روتين نوم</td></tr>
+        <tr><td class="t">من ٨م</td><td>رضاعات ليلية عند الطلب</td></tr>
+      </table>
+      <div class="note">اللي عليه دليل من المصادر: <b>من ٨ لـ١٢ رضعة في ٢٤ ساعة</b> في الشهور الأولى (UNICEF)، والرضاعة <b>عند الطلب ليل ونهار</b> (WHO)، ونوم <b>من ١٢ لـ١٦ ساعة</b> في ٢٤ ساعة من ٤ لـ١٢ شهر (AASM بتأييد AAP). أول ٣ شهور مفيش رقم ساعات نوم موحّد في المصادر اللي راجعناها، فسيبنا الرقم برّه.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>الأكل والفطام</h2>
+      <span class="src">المصادر: <b>WHO</b> إرشادات تغذية الرضع · <b>AAP</b> بداية الأكل الصلب · <b>UNICEF</b></span>
+      <h3>ينفع</h3>
+      <ul>
+        <li>لبن الأم بس لحد حوالي ٦ شهور (WHO وAAP).</li>
+        <li>الرضاعة عند الطلب، ليل ونهار (WHO).</li>
+        <li>الطفل بيلبي احتياجه من السوائل من اللبن، فمش محتاج مية زيادة (AAP).</li>
+      </ul>
+      <h3>لأ</h3>
+      <ul>
+        <li>مية أو أي سوائل أو أكل قبل ٦ شهور، إلا لو الطبيب طلب كده (WHO).</li>
+        <li>سيريال أو حليب في البزازة: خطر شرقة وزيادة وزن (AAP).</li>
+        <li>عسل بأي شكل قبل سنة (AAP وUNICEF).</li>
+      </ul>
+      <h3>علامات إنه جاهز للأكل عند ٦ شهور (AAP)</h3>
+      <ul>
+        <li>يقعد مسند وراسه ثابت.</li>
+        <li>يفتح بقّه لما الأكل يقرّب منه، ويهتم بأكل الكبار.</li>
+        <li>يقدر ينقل الأكل لورا بقّه ويبلع، مش يزقّه لبرّه على طول.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>المهارات المتوقعة</h2>
+      <span class="src">المصادر: <b>UNICEF</b> مهارات ٢ و٤ و٦ شهور · <b>WHO</b> نوافذ المهارات الحركية</span>
+      <h3>حركي</h3>
+      <ul>
+        <li>٢ شهور: يرفع راسه وهو على بطنه، وحركة إيديه ورجليه بقت أنعم.</li>
+        <li>٤ شهور: راسه ثابت من غير سند، يمد إيده للعبة، وممكن يتقلب على ظهره.</li>
+        <li>٦ شهور: بيتقلب في الاتجاهين، ويبدأ يقعد.</li>
+        <li>WHO: القعود من غير سند من <b>٣.٨</b> لـ<b>٩.٢</b> شهر.</li>
+      </ul>
+      <h3>تواصل</h3>
+      <ul>
+        <li>٢ شهور: أصوات زي "آه/أوو"، ويلتفت ناحية الصوت.</li>
+        <li>٤ شهور: مناغاة وتقليد أصوات، والبكاء بقى ليه أشكال مختلفة.</li>
+        <li>٦ شهور: بيرد على اسمه، ويجمّع حروف ساكنة ومتحركة.</li>
+      </ul>
+      <h3>اجتماعي</h3>
+      <ul>
+        <li>٢ شهور: يبتسم للناس ويبص في وشوشهم.</li>
+        <li>٤ شهور: يضحك ويقلد تعبيرات الوش.</li>
+        <li>٦ شهور: يفرّق بين الوشوش المألوفة والغريبة، ويحب يلعب معاكي.</li>
+      </ul>
+      <div class="flags">
+        <h3>علامات تستدعي مراجعة الطبيب</h3>
+        <ul>
+          <li>مش بيبتسم ولا بيتفاعل مع الوشوش.</li>
+          <li>مش بيرفع راسه وهو على بطنه، أو جسمه مرتخي أو متيبس زيادة.</li>
+          <li>مفيش أي رد على الأصوات العالية، أو مش بيتابع بعينه حاجة بتتحرك.</li>
+          <li>مش بيصدر أصوات ولا مناغاة.</li>
+          <li>في ٦ شهور: لسه مش بيتقلب في أي اتجاه، ومش بيحاول يمسك حاجة قريبة.</li>
+          <li>مش بيحبس اللبن وهو بيرضع، أو اللبن بينزل من جنب بقّه كتير.</li>
+        </ul>
+        <p class="call">AAP: لو انتي قلقانة، متستنيش تشوفي "هيعدي لوحده". الأهل عادةً بيكونوا صح في قلقهم، والفحص النمائي المنتظم بيحصل في زيارات ٩ و١٨ و٣٠ شهر.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>أنشطة مناسبة</h2>
+      <span class="src">المصدر: <b>UNICEF</b> — ٢١ نشاط تعليمي للرضع والأطفال الصغار</span>
+      <div class="act">
+        <span class="tag">من ٢ شهر</span>
+        <h4>دبدبة مع أغنية</h4>
+        <p class="why">دبدبي على بطن رجليه مع إيقاع أغنية وانتي بتغنّي. بتقوّي الانتباه للصوت وبتخلي الغنا تجربة حسّية.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ٢ شهر</span>
+        <h4>كلام وتبادل أصوات</h4>
+        <p class="why">خليكي في وشه، ابتسمي وكلّميه، ولما يصدر صوت ردّي عليه واسكتي شوية تسيبيله دور. ده أساس تعلّم اللغة والحوار.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ٤ شهور</span>
+        <h4>وقت القصة</h4>
+        <p class="why">كتاب بصور: أوري على الصورة وسمّي اللي فيها. بيدعم الترابط وتطوير اللغة والبصر.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ٤ شهور</span>
+        <h4>لعبة الأقمشة</h4>
+        <p class="why">إدّيه قطع قماش مختلفة ووصفيها بكلمات زي "ناعم" و"خشن". تجربة حسّية جديدة + كلمات جديدة.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ٦ شهور</span>
+        <h4>لعبة التقلب</h4>
+        <p class="why">حطيه على بطنه على سطح آمن وحطي لعبته المفضلة بعيد شوية عنه، وشجعيه يتقلب عشان يوصلها.</p>
+      </div>
+    </div>
+  </section>
+      <section class="info-panel" id="info-b" hidden>
+    <div class="card">
+      <h2><span class="n">١</span>جدول اليوم المقترح</h2>
+      <span class="src">الأرقام: <b>WHO</b> · <b>UNICEF</b> · <b>AAP</b> · المواعيد نفسها اقتراح لتنظيم اليوم</span>
+      <table class="sched">
+        <tr><th>الوقت</th><th>إيه اللي بيحصل</th></tr>
+        <tr><td class="t">٦:٣٠ص</td><td>رضاعة أو لبن، وبعدها يقظة</td></tr>
+        <tr><td class="t">٧:٣٠ص</td><td>فطار: سيريال مدعم بالحديد أو بيض أو فاكهة طرية</td></tr>
+        <tr><td class="t">٩ص لـ١٠:٣٠ص</td><td>قيلولة الصبح</td></tr>
+        <tr><td class="t">١١ص</td><td>سناك صغير + مية في كوب</td></tr>
+        <tr><td class="t">١م لـ٢م</td><td>غدا: بروتين (لحمة أو فراخ أو عدس) + خضار + نشويات</td></tr>
+        <tr><td class="t">٢:٣٠م لـ٤م</td><td>قيلولة</td></tr>
+        <tr><td class="t">٤م</td><td>رضاعة أو سناك</td></tr>
+        <tr><td class="t">٦:٣٠م</td><td>عشا</td></tr>
+        <tr><td class="t">٧:٣٠م</td><td>حمام وروتين نوم هادي</td></tr>
+        <tr><td class="t">من ٨م</td><td>رضاعة ليلية عند الطلب</td></tr>
+      </table>
+      <div class="note">اللي عليه دليل: <b>من ٢ لـ٣ وجبات</b> في اليوم من ٦ لـ٨ شهور، و<b>من ٣ لـ٤ وجبات + من ١ لـ٢ سناك</b> من ٩ لـ٢٣ شهر (WHO)؛ AAP بيقول في ٩ شهور: <b>٣ وجبات + من ٢ لـ٣ سناكس</b>. النوم <b>من ١٢ لـ١٦ ساعة</b> في ٢٤ ساعة شاملة القيلولات (AASM بتأييد AAP)، ومية <b>من ٤ لـ٨ أونصة</b> في اليوم (AAP).</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>الأكل والفطام</h2>
+      <span class="src">المصادر: <b>WHO</b> تغذية تكميلية · <b>AAP</b> بداية الأكل الصلب والمشروبات · <b>UNICEF</b></span>
+      <h3>ينفع</h3>
+      <ul>
+        <li>بداية الأكل عند ٦ شهور، وأصناف فيها حديد وزنك: لحمة، سيريال مدعم بالحديد (AAP).</li>
+        <li>صنف جديد واحد كل من ٣ لـ٥ أيام، وتدريجيًا القوام يتقلّظ والتنويع يزيد (AAP وWHO).</li>
+        <li>أكل بصباع لما يقعد ويحط إيده على بقّه: موز صغير، بيض مقلي، مكرونة مستوية (AAP).</li>
+        <li>مية من ٤ لـ٨ أونصة في كوب مفتوح أو بكوب بفتّاحة (AAP).</li>
+        <li>لبن الأم مستمر لحد سنتين أو أكتر مع الأكل (WHO).</li>
+      </ul>
+      <h3>لأ</h3>
+      <ul>
+        <li>عسل بأي شكل قبل سنة، ومش في البزازة كمان (AAP وUNICEF).</li>
+        <li>لبن بقر كشراب قبل سنة (AAP).</li>
+        <li>عصير قبل سنة (AAP).</li>
+        <li>ملح أو بهارات في أكل البيبي؛ أكل الكبار المصنّع فيه ملح زيادة (AAP).</li>
+        <li>أكل خطر الشرقة تحت سنة: عنب كامل، مكسرات وبزر، فشار، جزرة نيئة، نقانق، كتل زبدة فول سوداني، حلويات ناشفة (AAP).</li>
+      </ul>
+      <h3>طريقة</h3>
+      <ul>
+        <li>مش بالإجبار: لو بكى أو لف وشه، بلاش تعافريه؛ ارجعي للرضاعة وجرّبي تاني بعدين (AAP).</li>
+        <li>الأكل بالطلب: اقرأي علامات الجوع والشبع وردّي عليها (WHO).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>المهارات المتوقعة</h2>
+      <span class="src">المصادر: <b>UNICEF</b> مهارات ٩ شهور وسنة · <b>WHO</b> نوافذ المهارات الحركية</span>
+      <h3>حركي</h3>
+      <ul>
+        <li>٩ شهور: يقعد من غير سند، يشد نفسه يقف على الأثاث، ويبدأ يزحف.</li>
+        <li>سنة: يمشي وهو ماسك الأثاث أو خطوات بسيطة لوحده، ويقعد لوحده.</li>
+        <li>WHO: الزحف من <b>٥.٢</b> لـ<b>١٣.٥</b> شهر، الوقوف بسند من <b>٤.٨</b> لـ<b>١١.٤</b>، المشي بسند من <b>٦</b> لـ<b>١٣.٧</b>، والوقوف لوحده من <b>٦.٩</b> لـ<b>١٦.٩</b>.</li>
+      </ul>
+      <h3>تواصل</h3>
+      <ul>
+        <li>٩ شهور: بيشاور بإيده، بيفهم كلمة "لأ"، بيقلد حركات وأصوات.</li>
+        <li>سنة: بيلوّح، بيقول كلمات بسيطة زي "ماما/بابا"، وبيرد على طلبات بسيطة.</li>
+      </ul>
+      <h3>عقلي واجتماعي</h3>
+      <ul>
+        <li>٩ شهور: بيحب الاستغماية، بيدوّر على حاجة مخبية، بينقل اللعبة من إيد لإيد، وبيمسك حاجات صغيرة بإصبعه الشاهدة والإبهام.</li>
+        <li>سنة: بيقلد حركات، بيشرب من كوب، بيدوّر على الحاجات المخبية، وبيحب يلعب معاكي.</li>
+      </ul>
+      <div class="flags">
+        <h3>علامات تستدعي مراجعة الطبيب</h3>
+        <ul>
+          <li>مش بيقعد من غير سند، ومش بيحط وزنه على رجليه.</li>
+          <li>مش بيناغي ولا بيصدر أصوات، ومش بيرد على اسمه.</li>
+          <li>مش بيلعب أي لعبة فيها تبادل (زي الاستغماية)، ومش بيعرف الوشوش المألوفة.</li>
+          <li>مش بيبص ناحية اللي بتشاوري عليه، ومش بينقل اللعبة بين إيديه.</li>
+          <li>في سنة: مش بيزحف، مش بيدوّر على حاجة مخبية، مش بيقف من غير سند، مش بيشاور، مش بيقول كلمات بسيطة.</li>
+          <li>فقد مهارة كان بيعملها.</li>
+        </ul>
+        <p class="call">AAP: لو قلقانة، اطلبي فحص نمائي في أي وقت، مش بس في الزيارة الدورية. التدخل المبكر بيخفف المجهود بعدين.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>أنشطة مناسبة</h2>
+      <span class="src">المصدر: <b>UNICEF</b> — ٢١ نشاط تعليمي للرضع والأطفال الصغار</span>
+      <div class="act">
+        <span class="tag">من ٦ شهور</span>
+        <h4>رحلة سحرية</h4>
+        <p class="why">حطيه على بطنه على بطانية على سطح ناعم، وامسكي أطراف البطانية ولفّي بيه الغرفة ببطء. بتقوّي عضلات الظهر والتحكم في الراس.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ٦ شهور</span>
+        <h4>خروجة استكشاف</h4>
+        <p class="why">اطلعي بيه برّه وكلّميه عن اللي شايفينه وسمعه. بيوسّع البصر والسمع والمهارات الاجتماعية.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ٩ شهور</span>
+        <h4>قلّديه</h4>
+        <p class="why">شوفي هو بيعمل إيه وقلدي حركته. حسّي بيه إن اللي بيعمله مهم، وده بيدعمه اجتماعيًا وعاطفيًا.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ٩ شهور</span>
+        <h4>اتبع التعليمات</h4>
+        <p class="why">إدّيه أوامر بسيطة زي "سقّفي" ووريه إزاي، ولما يعملها افرحي وامدحيه. تمرين على تلقّي التعليمات.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من سنة</span>
+        <h4>كلمات كتير</h4>
+        <p class="why">لما يشاور على حاجة، سمّيها واتكلمي عنها ("عايز الكورة؟ اهي الكورة!"). ده بيبني مفرداته وبيعلّمه إن احتياجه مسموع.</p>
+      </div>
+    </div>
+  </section>
+      <section class="info-panel" id="info-c" hidden>
+    <div class="card">
+      <h2><span class="n">١</span>جدول اليوم المقترح</h2>
+      <span class="src">الأرقام: <b>WHO</b> · <b>AAP</b> · المواعيد نفسها اقتراح لتنظيم اليوم</span>
+      <table class="sched">
+        <tr><th>الوقت</th><th>إيه اللي بيحصل</th></tr>
+        <tr><td class="t">٧ص</td><td>يصحى، فطار مع العيلة</td></tr>
+        <tr><td class="t">٩:٣٠ص</td><td>سناك + مية</td></tr>
+        <tr><td class="t">١٠ص لـ١١:٣٠ص</td><td>لعب حر أو خروج</td></tr>
+        <tr><td class="t">١٢:٣٠م</td><td>غدا</td></tr>
+        <tr><td class="t">١م لـ٣م</td><td>قيلولة</td></tr>
+        <tr><td class="t">٣:٣٠م</td><td>سناك: فاكهة أو زبادي</td></tr>
+        <tr><td class="t">٤م لـ٦م</td><td>لعب ونشاط حركي</td></tr>
+        <tr><td class="t">٦:٣٠م</td><td>عشا مع العيلة</td></tr>
+        <tr><td class="t">٧:٣٠م</td><td>حمام، قصة، نوم</td></tr>
+      </table>
+      <div class="note">اللي عليه دليل: النوم <b>من ١١ لـ١٤ ساعة</b> في ٢٤ ساعة شاملة القيلولة (AASM بتأييد AAP)، <b>من ٣ لـ٤ وجبات + من ١ لـ٢ سناك</b> في اليوم (WHO)، لبن بقر كامل الدسم <b>٢ كوب</b> (١٦ أونصة) ومية <b>من ٠.٥ لـ١ كوب</b> (AAP).</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>الأكل والفطام</h2>
+      <span class="src">المصادر: <b>WHO</b> · <b>AAP</b> المشروبات الموصى بها تحت ٥ سنين · <b>UNICEF</b></span>
+      <h3>ينفع</h3>
+      <ul>
+        <li>أكل العيلة مقطع: بياكل معظم أكل الكبار، وبيستخدم أدوات الأكل (UNICEF).</li>
+        <li>لبن بقر كامل الدسم <b>٢ كوب</b> في اليوم (AAP).</li>
+        <li>مية <b>من ٠.٥ لـ١ كوب</b> في اليوم (AAP).</li>
+        <li>عصير ١٠٠٪ فاكهة بحد أقصى <b>٤ أونصة</b> في اليوم، وفي كوب مش بزازة (AAP).</li>
+        <li>لبن الأم لو حابة تكمّلي، لحد سنتين أو أكتر (WHO).</li>
+      </ul>
+      <h3>لأ</h3>
+      <ul>
+        <li>سكر مضاف قبل سنتين (AAP).</li>
+        <li>مشروبات محلاة أو منكهة أو فيها كافيين: صودا، عصائر مش ١٠٠٪، شاي وقهوة (AAP).</li>
+        <li>ألبان الأطفال "المخصصة للتودلر" — مش لازمة، وفيها سكر مضاف (AAP).</li>
+        <li>بزازة فيها لبن أو عصير وقت النوم (AAP).</li>
+        <li>لسه خطر الشرقة: عنب كامل، مكسرات، فشار، حلويات ناشفة (AAP).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>المهارات المتوقعة</h2>
+      <span class="src">المصادر: <b>UNICEF</b> مهارات ١٨ شهر · <b>AAP</b> زيارة ١٨ شهر · <b>WHO</b> المشي لوحده</span>
+      <h3>حركي</h3>
+      <ul>
+        <li>١٨ شهر: بيمشي لوحده، بيساعد في إنه يقلع هدومه، بيستخدم أدوات الأكل، وممكن يبدأ يطلع السلم.</li>
+        <li>WHO: المشي لوحده من <b>٨.٢</b> لـ<b>١٧.٦</b> شهر.</li>
+      </ul>
+      <h3>تواصل</h3>
+      <ul>
+        <li>بيقول كام كلمة مفردة، بيهز راسه "لأ"، وبيشاور على اللي عايزه.</li>
+        <li>بيشاور على الصور في الكتاب، وبيحاول يستخدم كلمات يطلب بيها مساعدة (AAP).</li>
+      </ul>
+      <h3>عقلي</h3>
+      <ul>
+        <li>بيعرف استخدامات أدوات البيت زي الكوباية والمعلقة.</li>
+        <li>بيشاور عشان يلفت نظرك، وبيبدأ يلعب لعب تخيّلي (بيطعمي الدبدوب مثلًا).</li>
+        <li>بيشاور على عضو من جسمه، وبيقدر ينفّذ أمر من خطوة واحدة من غير إشارة.</li>
+      </ul>
+      <h3>اجتماعي</h3>
+      <ul>
+        <li>ممكن يخاف من الغرب ويبان حنين زيادة على المألوفين.</li>
+        <li>بيحب يسلّم حاجات للناس، وبيقدر يلعب تخيّل بسيط، وممكن تيجي منه نوبات غضب.</li>
+      </ul>
+      <div class="flags">
+        <h3>علامات تستدعي مراجعة الطبيب</h3>
+        <ul>
+          <li>مش بيمشي.</li>
+          <li>مش بيشاور، ومش بيحاول يقلد حد.</li>
+          <li>مش بيتعلم كلمات جديدة، أو مش بيقول <b>٦ كلمات</b> على الأقل.</li>
+          <li>مش بيلاحظ لما الأهل يخرجوا أو يرجعوا.</li>
+          <li>فقد مهارة كان بيعملها.</li>
+        </ul>
+        <p class="call">AAP: في ١٨ شهر بيتم فحص نمائي وفحص للتوحد، ولو في قلق بيتم التقييم في أي وقت. التدخل المبكر متاح تحت ٣ سنين.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>أنشطة مناسبة</h2>
+      <span class="src">المصدر: <b>UNICEF</b> — ٢١ نشاط تعليمي للرضع والأطفال الصغار</span>
+      <div class="act">
+        <span class="tag">من ١٨ شهر</span>
+        <h4>رفيق المشي</h4>
+        <p class="why">امشي معاه في مكان آمن وبطء على قد خطوته. بيكسب ثقة في مهارته الجديدة وبيحس إنك جانبه.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ١٨ شهر</span>
+        <h4>لعب تخيّلي</h4>
+        <p class="why">خدي دور إنكم بتنيموا الدبدوب، أو استخدمي معلقة خشب "مايك". اللعب ده بيبني التعاطف والمهارات الاجتماعية.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ١٨ شهر</span>
+        <h4>جوه وبرّه</h4>
+        <p class="why">صندوق أو سلة، واطلبي منه يحط اللعب ويطلعها، وقولي "جوه" و"برّه". بيشتغل على المهارات الدقيقة وتلقّي التعليمات.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من سنة</span>
+        <h4>استغماية الأشياء</h4>
+        <p class="why">خبّي لعبة تحت فوطة وهو معاكي، وشجعيه يدوّر عليها، وساعديه لو محتاج. بيفهم إن الحاجة اللي مش شايفها لسه موجودة.</p>
+      </div>
+    </div>
+  </section>
+      <section class="info-panel" id="info-d" hidden>
+    <div class="card">
+      <h2><span class="n">١</span>جدول اليوم المقترح</h2>
+      <span class="src">الأرقام: <b>AAP</b> · <b>AASM</b> · المواعيد نفسها اقتراح لتنظيم اليوم</span>
+      <table class="sched">
+        <tr><th>الوقت</th><th>إيه اللي بيحصل</th></tr>
+        <tr><td class="t">٧ص</td><td>يصحى، فطار</td></tr>
+        <tr><td class="t">٩:٣٠ص</td><td>سناك + مية</td></tr>
+        <tr><td class="t">١٠ص لـ١٢م</td><td>لعب حر أو خروج</td></tr>
+        <tr><td class="t">١٢:٣٠م</td><td>غدا</td></tr>
+        <tr><td class="t">١م لـ٢:٣٠م</td><td>قيلولة</td></tr>
+        <tr><td class="t">٣:٣٠م</td><td>سناك</td></tr>
+        <tr><td class="t">٤م لـ٦م</td><td>لعب حركي</td></tr>
+        <tr><td class="t">٦:٣٠م</td><td>عشا مع العيلة</td></tr>
+        <tr><td class="t">٧:٣٠م</td><td>حمام وقصة</td></tr>
+        <tr><td class="t">٨م</td><td>نوم</td></tr>
+      </table>
+      <div class="note">اللي عليه دليل: النوم <b>من ١١ لـ١٤ ساعة</b> في سنتين، و<b>من ١٠ لـ١٣ ساعة</b> من ٣ سنين (AASM بتأييد AAP)؛ <b>٣ وجبات + ١ أو ٢ سناك</b> (AAP)؛ لبن <b>من ٢ لـ٣ كوب</b> ومية <b>من ١ لـ٤ أكواب</b> (AAP).</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٢</span>الأكل والفطام</h2>
+      <span class="src">المصادر: <b>AAP</b> زيارة ٣٠ شهر والمشروبات الموصى بها · <b>UNICEF</b></span>
+      <h3>ينفع</h3>
+      <ul>
+        <li><b>٣ وجبات + ١ أو ٢ سناك</b> في اليوم. إنتي بتقدمي أكل صحي، وهو بيقرر ياكل قد إيه (AAP).</li>
+        <li>لبن <b>من ٢ لـ٣ كوب</b> في اليوم، ومن سنتين يكون قليل الدسم أو خالي الدسم (AAP).</li>
+        <li>مية <b>من ١ لـ٤ أكواب</b> في اليوم (AAP).</li>
+        <li>يشرب من كوب ويستخدم شوكة، وياكل معظم أكل الكبار (AAP وUNICEF).</li>
+        <li>روتين أكل ثابت مع العيلة: بيساعد على اللغة والمهارات الحركية (AAP).</li>
+      </ul>
+      <h3>لأ</h3>
+      <ul>
+        <li>سكر مضاف ومشروبات محلاة (AAP).</li>
+        <li>مشروبات منكهة ولبن بالشوكولاتة (AAP).</li>
+        <li>مشروبات فيها كافيين (AAP).</li>
+        <li>ألبان الأطفال "المخصصة للتودلر" — مش لازمة (AAP).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٣</span>المهارات المتوقعة</h2>
+      <span class="src">المصادر: <b>UNICEF</b> مهارات سنتين · <b>AAP</b> زيارة ٣٠ شهر</span>
+      <h3>حركي</h3>
+      <ul>
+        <li>سنتين: بيجري، بيرفس كورة، بيرمي كورة من فوق راسه، وبيطلع وينزل من الأثاث لوحده.</li>
+        <li>٣٠ شهر: بينط برجليه الاتنين، بيجري ويقف بسرعة، بيقلع بعض هدومه، وبيقلب صفحات الكتاب.</li>
+      </ul>
+      <h3>تواصل</h3>
+      <ul>
+        <li>سنتين: جمل من <b>من ٢ لـ٤ كلمات</b>، بيعرف أجزاء جسمه، وبيسمّي الحاجات لما تشاوري عليها.</li>
+        <li>٣٠ شهر: مفرداته حوالي <b>٥٠ كلمة</b>، بيستخدم جمل من كلمتين أو أكتر، وبيسمّي لون واحد على الأقل.</li>
+      </ul>
+      <h3>عقلي</h3>
+      <ul>
+        <li>سنتين: بيرتب أشكال وألوان، بيبني برج من <b>٤ مكعبات</b> أو أكتر، بينفّذ أمر من خطوتين، وبيكمّل جمل في القصص المألوفة.</li>
+        <li>٣٠ شهر: بيرسم خطوط ودواير، وبيستخدم إصبعه الشاهدة والإبهام في مسك القلم بدل القبضة.</li>
+      </ul>
+      <h3>اجتماعي</h3>
+      <ul>
+        <li>بيقلد الكبار والأطفال، وبيتحمس لما يبقى مع أطفال تانيين.</li>
+        <li>بقى أكتر استقلالية، وممكن يبقى أكتر عناد وهو بيجرّب حدوده.</li>
+      </ul>
+      <div class="flags">
+        <h3>علامات تستدعي مراجعة الطبيب</h3>
+        <ul>
+          <li>مش بيعرف يستخدم أدوات عادية زي الكوباية أو المعلقة.</li>
+          <li>مش بيستخدم جمل من كلمتين.</li>
+          <li>مش بيقلد حركات ولا بيكرر كلمات.</li>
+          <li>مش بينفّذ تعليمات بسيطة، ومش بيمشي بثبات.</li>
+          <li>فقد مهارة كان بيعملها.</li>
+        </ul>
+        <p class="call">AAP: لو مش بيحقق المهارات المتوقعة أو فقد مهارة، اطلبي فحص نمائي — متستنيش. التدخل المبكر تحت ٣ سنين متاح ومجاني في أماكن كتير.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">٤</span>أنشطة مناسبة</h2>
+      <span class="src">المصدر: <b>UNICEF</b> — ٢١ نشاط تعليمي للرضع والأطفال الصغار</span>
+      <div class="act">
+        <span class="tag">سنتين</span>
+        <h4>مساعد في البيت</h4>
+        <p class="why">اطلبي منه يساعد في حاجات على قدّه: يرتّب الهدوم أو يوزّع الأكل، وخلّيها لعبة. بيدعم الاستقلالية وإحساسه إنه جزء مفيد من البيت.</p>
+      </div>
+      <div class="act">
+        <span class="tag">سنتين</span>
+        <h4>فنان صغير</h4>
+        <p class="why">رسم أو تلوين بالإيد أو ترتيب حاجات لقيتها برّه. وعلّقي شغله في مكان يشوفه — ده بيبني الخيال والثقة.</p>
+      </div>
+      <div class="act">
+        <span class="tag">سنتين</span>
+        <h4>برج وهدّة</h4>
+        <p class="why">ابني معاه برج من مكعبات وخليه يهدّه. بيلعب وبيشتغل على المهارات الدقيقة باستخدام الإيدين مع بعض.</p>
+      </div>
+      <div class="act">
+        <span class="tag">من ١٨ شهر</span>
+        <h4>جوه وبرّه</h4>
+        <p class="why">لسه لعبة شغالة في السن ده: يحط ويطلع من صندوق، وإنتي بتقولي "جوه" و"برّه" وتوسّعي مفرداته.</p>
+      </div>
+    </div>
+  </section>
+
+  
+      <section class="disc">
+        <h2>تنبيه مهم</h2>
+        <p>الصفحة دي <b>إرشاد عام</b> مجمّع من مصادر معتمدة، و<b>مش تشخيص ولا خطة علاج</b>. الأرقام متوسطات، وكل طفل بيمشي بسرعته. لو في أي قلق — نمو، أكل، نوم، حركة، كلام، أو فقدان مهارة — <b>راجعي طبيب الأطفال</b>، ومتستنيش. وفي حالة الطوارئ (شرقة، صعوبة تنفس، تشنجات، خمول شديد) اتجهي لأقرب مستشفى فورًا.</p>
+      </section>
+<footer class="sources">
+    <h2>المصادر</h2>
+    <ol>
+      <li><span class="idx">1</span><span class="txt"><span class="org">WHO</span> — Infant and young child feeding (fact sheet). <a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank" rel="noopener">who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding</a></span></li>
+      <li><span class="idx">2</span><span class="txt"><span class="org">WHO</span> — Guideline for complementary feeding of infants and young children 6–23 months of age (2023). <a href="https://www.who.int/publications/i/item/9789240081864" target="_blank" rel="noopener">who.int/publications/i/item/9789240081864</a></span></li>
+      <li><span class="idx">3</span><span class="txt"><span class="org">WHO</span> — Motor development milestones: windows of achievement for six gross motor milestones. <a href="https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones" target="_blank" rel="noopener">who.int/tools/child-growth-standards/standards/motor-development-milestones</a></span></li>
+      <li><span class="idx">4</span><span class="txt"><span class="org">UNICEF</span> — Your baby's developmental milestones (٢ و٤ و٦ و٩ شهور، سنة، ١٨ شهر، سنتين). <a href="https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones" target="_blank" rel="noopener">unicef.org/parenting/child-development/your-babys-developmental-milestones</a></span></li>
+      <li><span class="idx">5</span><span class="txt"><span class="org">UNICEF</span> — 21 learning activities for babies and toddlers. <a href="https://www.unicef.org/parenting/child-care/21-learning-activities-babies-and-toddlers" target="_blank" rel="noopener">unicef.org/parenting/child-care/21-learning-activities-babies-and-toddlers</a></span></li>
+      <li><span class="idx">6</span><span class="txt"><span class="org">UNICEF مصر</span> — التغذية. <a href="https://www.unicef.org/egypt/ar/nutrition" target="_blank" rel="noopener">unicef.org/egypt/ar/nutrition</a></span></li>
+      <li><span class="idx">7</span><span class="txt"><span class="org">AAP</span> — Healthy Sleep Habits: How Many Hours Does Your Child Need? <a href="https://www.healthychildren.org/English/healthy-living/sleep/Pages/Healthy-Sleep-Habits-How-Many-Hours-Does-Your-Child-Need.aspx" target="_blank" rel="noopener">healthychildren.org — Healthy Sleep Habits</a></span></li>
+      <li><span class="idx">8</span><span class="txt"><span class="org">AAP</span> — AAP endorses new recommendations on sleep times (ساعات النوم من AASM). <a href="https://publications.aap.org/aapnews/news/6630/" target="_blank" rel="noopener">publications.aap.org/aapnews/news/6630</a></span></li>
+      <li><span class="idx">9</span><span class="txt"><span class="org">AAP</span> — When Can Babies Start Solid Foods? <a href="https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/pages/Starting-Solid-Foods.aspx" target="_blank" rel="noopener">healthychildren.org — Starting Solid Foods</a></span></li>
+      <li><span class="idx">10</span><span class="txt"><span class="org">AAP</span> — Recommended Drinks for Children Age 5 &amp; Younger. <a href="https://www.healthychildren.org/english/healthy-living/nutrition/pages/recommended-drinks-for-young-children-ages-0-5.aspx" target="_blank" rel="noopener">healthychildren.org — Recommended Drinks</a></span></li>
+      <li><span class="idx">11</span><span class="txt"><span class="org">AAP</span> — What should I do if I am worried about my child's development? <a href="https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/What-should-I-do-if-I-am-worried-about-my-childs-development.aspx" target="_blank" rel="noopener">healthychildren.org — worried about development</a></span></li>
+      <li><span class="idx">12</span><span class="txt"><span class="org">AAP</span> — Remind families: honey can cause infant botulism. <a href="https://publications.aap.org/aapnews/news/13225/Remind-families-honey-can-cause-infant-botulism" target="_blank" rel="noopener">publications.aap.org/aapnews/news/13225</a></span></li>
+      <li><span class="idx">13</span><span class="txt"><span class="org">AAP</span> — Your Checkup Checklist: 9 Months Old. <a href="https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/Your-Checkup-Checklist-9-Months-Old.aspx" target="_blank" rel="noopener">healthychildren.org — 9 months checklist</a></span></li>
+      <li><span class="idx">14</span><span class="txt"><span class="org">AAP</span> — Your Checkup Checklist: 18 Months Old. <a href="https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/Your-Checkup-Checklist-18-Months-Old.aspx" target="_blank" rel="noopener">healthychildren.org — 18 months checklist</a></span></li>
+      <li><span class="idx">15</span><span class="txt"><span class="org">AAP</span> — Your Checkup Checklist: 2½ Years (30 Months). <a href="https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/Your-Checkup-Checklist-30-Months-Old.aspx" target="_blank" rel="noopener">healthychildren.org — 30 months checklist</a></span></li>
+</ol>
+    <p style="font-size:12.5px;color:#8A8378">كل اللينكات اتفتحت واتأكدنا منها في ١٦ ديسمبر ٢٠٢٦. مفيش في الصفحة رقم أو نصيحة من غير مرجع من اللي فوق؛ وأي حاجة مش متأكدين منها سيبناها برّه.</p>
+    <p class="endnote">نسخة أولى — إعداد لاستخدام شخصي، ولسه محتاجة مراجعة طبية قبل أي نشر.</p>
+  </footer>
+    
+</section>
+<section class="view" id="view-momh" hidden>
+<button class="back" type="button" data-back="health">→ الصحة</button><div class="phead"><h1>إنتي كمان</h1></div>
+
+      <div class="disc">
+        
+        <p>اللي بتحسيه بعد الولادة مش رفاهية. طلب المساعدة مش ضعف — ده أسرع طريق إنك تبقى أحسن.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">١</span>زعل وقلق في الأول</h2>
+        <span class="src">المصدر: <b>NHS</b> — اكتئاب ما بعد الولادة</span>
+        <p style="font-size:14.5px">الزعل أو القلق أو العصبية أول أيام بعد الولادة حاجة شائعة جداً، وبتخف لوحدها في حدود أسبوعين. لو استمرت، أو زادت، أو بقيتي مش قادرة تكمّلي يومك، دي إشارة إنك محتاجة حد يساعد.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">٢</span>علامات اكتئاب ما بعد الولادة</h2>
+        <span class="src">المصدر: <b>NHS</b> — مش لازم تكون كلها موجودة</span>
+        <ul style="font-size:14.5px;line-height:1.85">
+          <li>مزاج واطي معظم الوقت.</li>
+          <li>صعب تستمتعي بأي حاجة.</li>
+          <li>إحساس باليأس أو إنك مش قادرة تكمّلي.</li>
+          <li>إحساس بالذنب أو إنك أم وحشة.</li>
+          <li>خوف أو قلق طول الوقت، أو توتر وعصبية.</li>
+          <li>صعوبة تنامي حتى لو فيه فرصة.</li>
+          <li>صعوبة تركيز أو أخذ قرارات.</li>
+          <li>مشاعر صعبة ناحية البيبي أو صعوبة في الترابط معاه.</li>
+          <li>أفكار بإيذاء نفسك أو البيبي.</li>
+        </ul>
+        <p class="fine">الأعراض دي ممكن تبدأ في الحمل، أو بعد الولادة، أو لحد سنة بعد الولادة.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">٣</span>امتى تطلبي مساعدة</h2>
+        <span class="src">المصدر: <b>NHS</b></span>
+        <p style="font-size:14.5px">لو عندك بعض العلامات دي بس، اطلبي مساعدة. العلاج بيرفع فرص إنك تتحسني، والكلام مع طبيب أو زائرة صحية بيبدأ من غير حكم.</p>
+        <p class="fine">حوالي ١ من كل ٥ ستات و١ من كل ١٠ رجالة بيعانوا من مشكلة نفسية في الحمل أو في أول سنة بعد الولادة. يعني ده مش حاجة غريبة بتحصلك لوحدك.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">٤</span>لو الأفكار خطيرة</h2>
+        <div class="sev now">
+          <h4>دي حالة طوارئ</h4>
+          <ul>
+            <li>لو عندك أفكار بإيذاء نفسك أو البيبي، اطلبي مساعدة فوراً.</li>
+            <li>متسبيش نفسك لوحدك، وكلّمي حد قريب منك أو روحي أقرب مستشفى.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="n">٥</span>في مصر</h2>
+        <p style="font-size:14.5px">الخط الساخن للأمانة العامة للصحة النفسية وعلاج الإدمان: <b style="color:var(--ink);font-size:17px">١٦٣٢٨</b> — استشارة نفسية على التليفون.</p>
+        <p class="fine">الرقم ده من صفحة مبادرة «صحتك سعادة» التابعة لوزارة الصحة: <a href="https://www.100millionseha.eg/happiness/contact" target="_blank" rel="noopener">100millionseha.eg/happiness/contact</a></p>
+        <p class="fine">مكتبناش أي رقم تاني لأننا مش قادرين نتأكد منه من مصدر رسمي.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:16px">المصادر</h2>
+        <ul style="font-size:13.5px;color:var(--ink-soft);line-height:1.85">
+          <li><span style="color:var(--sage);font-weight:700">NHS</span> — اكتئاب ما بعد الولادة. <a href="https://www.nhs.uk/mental-health/conditions/postnatal-depression/" target="_blank" rel="noopener">nhs.uk</a></li>
+          <li><span style="color:var(--sage);font-weight:700">NHS</span> — صحتك النفسية بعد الولادة. <a href="https://www.nhs.uk/best-start-in-life/baby/your-mental-health/" target="_blank" rel="noopener">nhs.uk</a></li>
+          <li><span style="color:var(--sage);font-weight:700">وزارة الصحة والسكان</span> — مبادرة «صحتك سعادة»، الخط الساخن ١٦٣٢٨. <a href="https://www.100millionseha.eg/happiness/contact" target="_blank" rel="noopener">100millionseha.eg</a></li>
+        </ul>
+      </div>
+    
+</section>
+<section class="view" id="view-red" hidden>
+<button class="back" type="button" data-back="">→ رجوع</button><div class="phead"><h1>إمتى الدكتور، وإمتى الطوارئ</h1></div>
+
+      <div class="disc">
+        
+        <p>ده إرشاد عام، مش تشخيص، ومش بديل عن طبيب شاف الطفل. الأرقام دي عتبات من NHS.</p>
+        <p>ولو حسّيتي إن فيه حاجة غلط حتى لو مفيش ولا علامة من اللي تحت، اتحركي. إحساس الأم بيتقدّم على الجدول.</p>
+      </div>
+
+      <a class="call123" href="tel:123">اتصلي بالإسعاف ١٢٣</a>
+<div class="chips">
+        <button class="chip" type="button" data-go="r-fever">سخونة</button>
+        <button class="chip" type="button" data-go="r-diarr">إسهال</button>
+        <button class="chip" type="button" data-go="r-vomit">ترجيع</button>
+        <button class="chip" type="button" data-go="r-cough">كحة</button>
+        <button class="chip" type="button" data-go="r-breath">ضيق نفس</button>
+        <button class="chip" type="button" data-go="r-rash">طفح</button>
+        <button class="chip" type="button" data-go="r-fit">تشنجات</button>
+      </div>
+
+      <div class="card" id="r-fever">
+        <h2><span class="n">١</span>سخونة</h2>
+        <span class="src">المصدر: <b>NHS</b> — الحرارة العالية عند الأطفال</span>
+        <p style="font-size:14.5px">السخونة هي ٣٨ أو أكتر. الحرارة العادية بتختلف من طفل لطفل، والرقم لوحده مش هو الحكاية.</p>
+        <div class="sev now">
+          <h4>طوارئ فوراً</h4>
+          <ul>
+            <li>طفل أقل من ٣ شهور وحرارته ٣٨ أو أكتر.</li>
+            <li>طفل من ٣ لـ٦ شهور وحرارته ٣٩ أو أكتر (إلا لو اتطعم في آخر يومين).</li>
+            <li>حرارته أوطى من ٣٦، أو جسمه ساقع وبيقشعر.</li>
+            <li>سخونة مع طفح مش بيختفي بالضغط، أو صعوبة تنفس، أو تشنج، أو مش بيصحى.</li>
+          </ul>
+        </div>
+        <div class="sev doc">
+          <h4>راجعي طبيب</h4>
+          <ul>
+            <li>حرارة ٣٨ أو أكتر مستمرة ٥ أيام أو أكتر عند طفل من ٣ شهور لـ٥ سنين.</li>
+            <li>حرارة مش بتنزل بالباراسيتامول أو الإيبوبروفين.</li>
+            <li>حرارة مع علامة تانية مقلقة، حتى لو الحرارة نفسها مش عالية.</li>
+          </ul>
+        </div>
+        <p class="fine">حاجات ممنوعة: باراسيتامول تحت شهرين، إيبوبروفين تحت ٣ شهور أو وزن أقل من ٥ كجم أو مع جفاف أو جديري ماء، أسبرين تحت ١٦ سنة. ومتحاوليش تبرّدي جسمه بالميّة أو تفكّي هدومه أكتر من اللازم.</p>
+      </div>
+
+      <div class="card" id="r-diarr">
+        <h2><span class="n">٢</span>إسهال</h2>
+        <span class="src">المصدر: <b>NHS</b> — الإسهال والترجيع</span>
+        <div class="sev now">
+          <h4>طوارئ فوراً</h4>
+          <ul>
+            <li>إسهال مع جلد باهت أو أزرق أو مبقّط، أو تنفس سريع وصعب.</li>
+            <li>إسهال مع إنه مش مستجيب أو مش قادر يصحى.</li>
+          </ul>
+        </div>
+        <div class="sev doc">
+          <h4>راجعي طبيب</h4>
+          <ul>
+            <li>إسهال أكتر من ٧ أيام.</li>
+            <li>دم في الإسهال.</li>
+            <li>بطل يرضع أو يشرب.</li>
+            <li>علامات جفاف: حفاضات أقل من المعتاد، بول غامق، فم ناشف.</li>
+          </ul>
+        </div>
+        <p class="fine">كمّلي الرضاعة أو البزازة بكميات صغيرة ومرات أكتر. ممنوع دوا يوقف الإسهال لحد ١٢ سنة. محلول معالجة الجفاف من الصيدلية هو اللي بيتستخدم.</p>
+      </div>
+
+      <div class="card" id="r-vomit">
+        <h2><span class="n">٣</span>ترجيع</h2>
+        <span class="src">المصدر: <b>NHS</b> — الإسهال والترجيع</span>
+        <div class="sev now">
+          <h4>طوارئ فوراً</h4>
+          <ul>
+            <li>ترجيع أخضر أو أصفر مخضر.</li>
+            <li>ترجيع فيه دم أو شبه رواسب القهوة.</li>
+            <li>ترجيع مع رقبة متيبسة وحساسية للضوء.</li>
+          </ul>
+        </div>
+        <div class="sev doc">
+          <h4>راجعي طبيب</h4>
+          <ul>
+            <li>ترجيع أكتر من يومين.</li>
+            <li>بيرجع كل حاجة ومش قادر يحتفظ بسوائل.</li>
+            <li>علامات جفاف، أو بطل يرضع.</li>
+          </ul>
+        </div>
+        <p class="fine">لو بيرجع، جرّبي كميات أقل كل شوية بدل وجبة كبيرة، وكمّلي الرضاعة على طول.</p>
+      </div>
+
+      <div class="card" id="r-cough">
+        <h2><span class="n">٤</span>كحة</h2>
+        <span class="src">المصدر: <b>NHS</b> — البرد والكحة وعدوى الودان عند الأطفال</span>
+        <div class="sev now">
+          <h4>طوارئ فوراً</h4>
+          <ul>
+            <li>صعوبة في التنفس، أو صوت شهيق حاد مع النفس (كحة نابحة زي الخُنّاق).</li>
+            <li>شفايف أو لسان باهت أو أزرق.</li>
+          </ul>
+        </div>
+        <div class="sev doc">
+          <h4>راجعي طبيب</h4>
+          <ul>
+            <li>كحة أكتر من ٣ أسابيع.</li>
+            <li>كحة مع حرارة عالية (احتمال التهاب في الصدر).</li>
+            <li>كحة بتزيد بالليل أو مع الجري (احتمال ربو).</li>
+          </ul>
+        </div>
+        <p class="fine">الكحة العادية مش محتاجة دوا. ممنوع أدوية الكحة والبرد من غير وصفة تحت ٦ سنين. العسل مسموح بعد سنة بس.</p>
+      </div>
+
+      <div class="card" id="r-breath">
+        <h2><span class="n">٥</span>ضيق نفس</h2>
+        <span class="src">المصدر: <b>NHS</b> — إمتى تطلب مساعدة عاجلة لطفل تحت ٥ سنين</span>
+        <div class="sev now">
+          <h4>كل دي طوارئ فوراً</h4>
+          <ul>
+            <li>نفسه سريع جداً، أو بيزقّ نفسه ويغرغر، أو بيسحب تحت ضلوعه.</li>
+            <li>صوت صفير أو شد في الرقبة وهو بيتنفس.</li>
+            <li>شفايف أو لسان أزرق أو رمادي أو باهت.</li>
+            <li>مش قادر يرضع أو يشرب من التعب.</li>
+          </ul>
+        </div>
+        <p class="fine">مفيش هنا «استني وشوفي». لو شاكة في نفسه، دي طوارئ على طول.</p>
+      </div>
+
+      <div class="card" id="r-rash">
+        <h2><span class="n">٦</span>طفح</h2>
+        <span class="src">المصدر: <b>NHS</b> — الطفح عند الرضع والأطفال</span>
+        <div class="sev now">
+          <h4>طوارئ فوراً</h4>
+          <ul>
+            <li>طفح مش بيختفي لما تضغطي عليه بكوباية شفافة.</li>
+            <li>طفح مع رقبة متيبسة، أو حساسية للضوء، أو تشوّش.</li>
+            <li>طفح مع تورم في الشفايف أو اللسان أو صعوبة بلع أو تنفس.</li>
+            <li>طفح مع حرارة عند طفل أقل من ٣ شهور.</li>
+          </ul>
+        </div>
+        <div class="sev doc">
+          <h4>راجعي طبيب</h4>
+          <ul>
+            <li>طفح مع حرارة.</li>
+            <li>طفح مش عارفة سببه وقلقانة منه.</li>
+          </ul>
+        </div>
+        <p class="fine">على البشرة السمراء أو الداكنة، الطفح وتغيّر اللون بيبان أوضح على راحة الإيد ووش القدم والشفايف وداخل الجفون.</p>
+      </div>
+
+      <div class="card" id="r-fit">
+        <h2><span class="n">٧</span>تشنجات</h2>
+        <span class="src">المصدر: <b>NHS</b> — التشنجات المصحوبة بالحرارة</span>
+        <div class="sev now">
+          <h4>طوارئ فوراً</h4>
+          <ul>
+            <li>أول تشنج في حياته.</li>
+            <li>التشنج زاد عن ٥ دقايق.</li>
+            <li>التشنج في ناحية واحدة من الجسم.</li>
+            <li>فضل نعسان أو مش طبيعي أكتر من ساعة بعد ما وقف.</li>
+            <li>أكتر من تشنج في ٢٤ ساعة.</li>
+          </ul>
+        </div>
+        <div class="sev doc">
+          <h4>وانتي مستنية المساعدة</h4>
+          <ul>
+            <li>سجّلي وقت البداية ووقت النهاية.</li>
+            <li>احمي راسه بإيدك أو بحاجة ناعمة، وشيلي أي حاجة خطرة حواليه.</li>
+            <li>بعد ما يخلص، حطيه على جنبه واتأكدي إن نفسه رجع طبيعي.</li>
+            <li>متمسكيهوش، ومتحطيش أي حاجة في بقّه، ومتحاوليش تبرّدي جسمه.</li>
+          </ul>
+        </div>
+        <p class="fine">التشنج المصحوب بحرارة غالباً مش بيأذي على المدى الطويل، لكن أول مرة لازم فحص في المستشفى.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:16px">أرقام</h2>
+        <p class="fine" style="margin-top:8px">الإسعاف في مصر: <b style="color:var(--ink);font-size:15px">١٢٣</b> — <a href="https://eao.gov.eg/home" target="_blank" rel="noopener">هيئة الإسعاف المصرية</a></p>
+        <p class="fine">المصادر: <a href="https://www.nhs.uk/symptoms/fever-in-children/" target="_blank" rel="noopener">سخونة</a> · <a href="https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/" target="_blank" rel="noopener">مساعدة عاجلة تحت ٥ سنين</a> · <a href="https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/" target="_blank" rel="noopener">إسهال وترجيع</a> · <a href="https://www.nhs.uk/baby/health/colds-coughs-and-ear-infections-in-children/" target="_blank" rel="noopener">كحة</a> · <a href="https://www.nhs.uk/symptoms/rashes-babies-and-children/" target="_blank" rel="noopener">طفح</a> · <a href="https://www.nhs.uk/conditions/febrile-seizures/" target="_blank" rel="noopener">تشنجات</a></p>
+      </div>
+    
+</section>
+<section class="view" id="view-setup" hidden><div id="setupBox"></div></section>
+</main></div>
+<nav class="tabs" aria-label="الأقسام"><button id="nav-today" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><span>النهاردة</span></button><button id="nav-stages" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20h-5v-5h-5v-5H5V5"/></svg><span>المراحل</span></button><button id="nav-health" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span>الصحة</span></button><button id="nav-notes" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6zM9.5 9h5M9.5 13h5"/></svg><span>دفترنا</span></button></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+var SRC = {
+  u21:'https://www.unicef.org/parenting/child-care/21-learning-activities-babies-and-toddlers',
+  u2:'https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-2-months',
+  u4:'https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-4-months',
+  u6:'https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-6-months',
+  u9:'https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-9-months',
+  u1y:'https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-1-year',
+  u18:'https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-18-months',
+  u2y:'https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-2-years',
+  ubt:'https://www.unicef.org/parenting/child-development/baby-tips',
+  upta:'https://www.unicef.org/parenting/child-care/playtime-anytime',
+  uidp:'https://www.unicef.org/parenting/stories/indoor-play-ideas-stimulate-young-children-home',
+  uread:'https://www.unicef.org/parenting/child-care/teach-your-child-to-love-reading',
+  aap30:'https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/Your-Checkup-Checklist-30-Months-Old.aspx',
+  aapplay:'https://www.healthychildren.org/english/ages-stages/toddler/fitness/pages/playing-is-how-toddlers-learn.aspx'
+};
+var LBL = {
+  u21:'UNICEF · ٢١ نشاط تعليمي',
+  u2:'UNICEF · مهارات شهرين',
+  u4:'UNICEF · مهارات ٤ شهور',
+  u6:'UNICEF · مهارات ٦ شهور',
+  u9:'UNICEF · مهارات ٩ شهور',
+  u1y:'UNICEF · مهارات سنة',
+  u18:'UNICEF · مهارات ١٨ شهر',
+  u2y:'UNICEF · مهارات سنتين',
+  ubt:'UNICEF · نصائح أول سنتين',
+  upta:'UNICEF · اللعب في أي وقت',
+  uidp:'UNICEF · لعب جوه البيت',
+  uread:'UNICEF · حب القراءة',
+  aap30:'AAP · زيارة ٣٠ شهر',
+  aapplay:'AAP · اللعب بيتعلم منه الطفل'
+};
+/* كل عنصر: [النوع، العنوان، الوصف، مفتاح المصدر، سريع؟] */
+var POOL = {
+a:[
+ ['حركي','وقت البطن في وشك','حطيها على بطنها قصادك وكلّميها؛ هتحاول ترفع راسها وإيديها وهي بتبص لك.','u2',1],
+ ['حركي','حرّكي اللعب حواليه','لفّي لعبة آمنة حواليه وهو على بطنه، عشان يحرك راسه وإيديه ورجليه.','u2',0],
+ ['حركي','دبدبة على رجليه','وهو على ضهره، دبدبي على بطن رجليه مع أغنية؛ الصوت والإيقاع بيشدّ سمعه.','u21',1],
+ ['حركي','لعبة الوصول','قرّبي لعبة أو فوطة من إيده عشان يلمسها، وبدّلي الجهة عشان يستخدم الإيدين.','u21',1],
+ ['حركي','حاجة بتعمل صوت تطلع وتنزل','وهو على بطنه، حرّكي معلقة أو علبة بتعمل صوت قصاده، وارفعيها شوية شوية عشان يرفع راسه يتبعها.','ubt',0],
+ ['حركي','تتبّع بعينيه','لما يبص على حاجة، حرّكيها ببطء يمين وشمال وفوق وتحت؛ هيتابعها بعينيه.','ubt',1],
+ ['حركي','شجّعيه يتقلب','حطيه على سطح ثابت مش وطي، وحطي لعبته على جنبه شوية عشان يحاول يتقلب ويوصلها.','u4',0],
+ ['حركي','رجليه على سطح صلب','حطي رجليه على سطح صلب عشان يدفع بيهم؛ الحركة دي بتقوّي رجليه.','u4',1],
+ ['حركي','رحلة البطانية','بطانية على سطح ناعم، حطيه على بطنه، امسكي الأطراف ولفّي بيه الأوضة ببطء.','u21',0],
+ ['حركي','دغدغة الأصابع','وهو على بطنه، امشي بإيديك ناحيته وقولي «جاية جاية… لمستك!» ودغدغيه بخفة.','ubt',1],
+ ['كلامي','كلام وتبادل أصوات','خليكي في وشه، ابتسمي وكلّميه، ولما يصدر صوت ردّي عليه واسكتي شوية تسيبيله دور.','u21',1],
+ ['كلامي','سمّي اللي بيبص له','كل مرة بيركز على حد أو حاجة، قولي اسمها؛ ده بيربط الكلمة بالشيء.','u2',1],
+ ['كلامي','كرري أصواته','لما يعمل صوت، رجّعيه له بنفس الشكل وشوفي هيعمل إيه.','u4',1],
+ ['كلامي','غيّري نغمة صوتك','كلّميه أبطأ أو أسرع، أعلى أو أوطى، وخلي عينك في عينه؛ بصّي على وشه بيرد إزاي.','ubt',0],
+ ['كلامي','وقت القصة','اقعدي معاه بكتاب صور، أوري على الصورة وسمّي اللي فيها.','u21',0],
+ ['كلامي','صور وكلام','افتحي كتاب صور أو علبة فيها صور ناس وحاجات، واتكلمي عن كل صورة وهو بيبص.','ubt',0],
+ ['كلامي','سمّي الهدوم وإنتي بتلبسيه','وإنتي بتلبسيه، قولي «ده قميصك!» وسمّي لونه؛ ده بيربط الكلمة بالحاجة.','upta',1],
+ ['كلامي','كلّميه وإنتي شغالة','وإنتي بتغيّري له أو بتجهزي الأكل، احكي له إنتي بتعملي إيه.','u4',0],
+ ['كلامي','غنّي له','غنّي له بصوت واطي وقريب منه؛ الصوت الهادي بيريّحه وبيشدّ انتباهه.','ubt',1],
+ ['مهارة','لعبة الأقمشة','إدّيه قطع قماش مختلفة من البيت ووصفيها بكلمات زي «ناعم» و«خشن».','u21',1],
+ ['مهارة','استغماية بوشك','غطي وشك بإيديك أو بفوطة، وبعدين طلّي وقولي «بق!»؛ هيتابع الاختفاء والطلوع.','uidp',1],
+ ['مهارة','شغّال ومطفي','شغّلي وطفي النور أو الصنبور وقولي «شغّال» و«مطفي».','u21',1],
+ ['مهارة','كوب بلاستيك يلمسه','قرّبي كوب بلاستيك أو طبق آمن ناحيته وسيبيه يمد إيده ويلمسه ويمسكه.','ubt',0],
+ ['مهارة','حضن ولمسة هادية','شيلي حمله ولمسيه بهدوء وإنتي بتتكلمي؛ اللمسة والتضميمة بترجّع له الإحساس بالأمان.','ubt',1],
+ ['مهارة','سمّي أجزاء جسمه','لمسي مناخيره وإيديه ورجليه وقولي اسمها؛ ومع الوقت اعملي نفس الحاجة قصاد وشه.','uidp',0],
+ ['مهارة','صوت من فين؟','خبّي مصدر صوت بسيط (معلقة على كوب، مفتاح) على جنبه وخليه يلف ناحيته.','u2',1],
+ ['مهارة','وقت الحمام: كلّميها','وإنتي بتستحميه، سمّي اللي بتعمليه وكلّميها؛ وقت الحمام فرصة كلام ولمس هادي.','upta',0]
+],
+b:[
+ ['حركي','اتقلبوا للعبة','حطيه على سطح آمن وحطي لعبته المفضلة بعيد شوية عشان يتقلب ناحيتها ويوصلها.','u21',1],
+ ['حركي','خروجة استكشاف','اطلعي بيه برّه وكلّميه عن اللي شايفينه وسمعه؛ الأصوات والمناظر الجديدة بتعلّمه.','u21',0],
+ ['حركي','مستكشف صغير','سيبيها تتحرك وتستكشف البيت وإنتي قريبة منها على طول؛ الحرية بإشراف بتقوّي ثقتها.','u21',0],
+ ['حركي','يخبط ويرمي','إدّيها معلقة خشب أو طبق بلاستيك عشان تخبط بيهم على الأرض وتسمع الصوت.','ubt',1],
+ ['حركي','كرتونة تتحرك جوّاها','كرتونة كبيرة فاضية على الأرض، سيبيها تزحف جوّاها وتطلّع اللعب منها وتحطها تاني.','aapplay',0],
+ ['حركي','لعب بالمياه','طبق فيه شوية مية وكوب بلاستيك، وإنتي جنبها طول الوقت؛ بتحب تمسك وتكب.','aapplay',0],
+ ['حركي','تقف على الأثاث','قرّبيها من الكنبة أو الترابيزة عشان تحاول تشد نفسها وتقف وتسند نفسها.','u9',0],
+ ['حركي','كورة من ورق تتدحرج','اعملي كورة من ورق وحرّكيها قدامها وهي قاعدة؛ هتحاول تمد إيدها وتزحف ناحيتها.','u9',1],
+ ['كلامي','سمّي اسمه كتير','قولي اسمه كتير؛ هيلف يشوف مين بيقوله وهيربط الاسم بنفسه.','ubt',1],
+ ['كلامي','اسألي وسيبي وقت للإجابة','لما تسأليه، استني في سرك لحد ١٠؛ لو مردّش، جاوبي إنتي، وبكرة اسألي أسهل.','ubt',0],
+ ['كلامي','باي باي بإيدها','وريه إزاي تسلّم بإيدها وتقول «باي باي»، وشجعيه يعملها لوحده.','ubt',1],
+ ['كلامي','أجزاء الجسم على الدبدوب','أوري على عين الدبدوب وبقه، وبعدين على عينك وعينه، وبعدين خليه هو يلمس.','ubt',0],
+ ['كلامي','كتاب صور بورد','اقعدي معاه بكتاب صور وخليه هو اللي يوري على اللي يهمه؛ ١٠ دقايق في اليوم كفاية.','u9',1],
+ ['كلامي','سمّي حاجات البيت','حددي الحاجات اللي بيبص لها في البيت وسمّيها له؛ ده بيساعد اللغة والنمو.','u9',1],
+ ['كلامي','كلّميها عن اللي بتشوفوه','وإنتي شايلاها، اتكلمي عن اللي بتشوفوه في الشارع أو في البيت وإنتي بتوري عليه.','upta',0],
+ ['كلامي','اقرأي بنغمات مختلفة','اقرأي له وبدّلي نغمة صوتك للشخصيات؛ الصوت المتحرك بيخليه ماسك في القصة.','uread',0],
+ ['مهارة','قلّديها','شوفي هي بتعمل إيه وقلدي حركتها؛ إحساسها إن اللي بتعمله مهم بيدعمها.','u21',1],
+ ['مهارة','استغماية الحاجات','خبّي لعبة تحت فوطة وهو معاكي، وشجعيه يدوّر عليها وقولي «هيييه لقيته!»','u21',1],
+ ['مهارة','استغماية بجسمك','العبي معاه استغماية وشوية ألعاب جسم؛ من الألعاب اللي بيحبها في السن ده.','u9',1],
+ ['مهارة','وقت الأكل: بدّلي معاها اللقمة','إدّيه لقمة، وسيبي اللقمة اللي بعدها ياخدها بإيده؛ التبديل بيدعم ثقتها ومهاراتها.','upta',1],
+ ['مهارة','حاجات صغيرة بإشرافك','إدّيه حاجات صغيرة يمسكها بإصبعه الشاهدة والإبهام، وإنتي جنبه طول الوقت.','u9',0],
+ ['مهارة','من إيد لإيد','إدّيه حاجة سهلة يمسكها بإيد واحدة، وشجعيه ينقلها من إيد لإيد.','u6',0],
+ ['مهارة','اسمّي اللي في إيدها','اتكلمي معاه عن الحاجات اللي بيمسكها ويحطها في بقه؛ التسمية بتحوّل الفضول لكلام.','u6',0],
+ ['مهارة','وقت الحمام: اختاري لعبة وبدّلوها','سيبيها تختار لعبة الحمام اللي عجباها، ولما تخلص قولي «خلصنا!» وبدّلوها.','upta',0],
+ ['مهارة','دوّري معاه','بيحب يستغماية ويدوّر على الحاجات اللي تخبيها — العبيها معاه وقولي «فين راح؟»','u9',1]
+],
+c:[
+ ['حركي','رفيق المشي','امشي معاه في مكان آمن وببطء على قد خطوته.','u21',1],
+ ['حركي','مساعد في اللبس','اطلبي منه يطلع رجله أو إيده وهو بيلبس، وسيبيه يشارك.','u1y',1],
+ ['حركي','انزلي والعبوا','انزلي على الأرض معاه وشاركيه لعبه؛ اللعب المشترك بيدعمه.','u18',1],
+ ['حركي','كورة تتدحرج بينكم','اقعدوا على الأرض وابدأوا تدحرجوا كورة طرية أو كورة ورق بينكم؛ التبديل بيثبّت ثقته.','u18',1],
+ ['حركي','كرتونة عربية','حطيه في كرتونة كبيرة فيها بطانية ناعمة واسحبيها في الأوضة واعملوا صوت عربية.','uidp',0],
+ ['حركي','درامز من المطبخ','اقلبي حلة أو طبق بلاستيك على الأرض وإدّيه معلقة خشب يخبط بيها ويسمع الصوت.','uidp',0],
+ ['حركي','ساعديني أرتّب','اطلبي منه يساعدك تطبقي الهدوم أو تحطيها في السلة؛ الشغل معاكي لعبة عنده.','u18',0],
+ ['كلامي','كلمات كتير لما يشاور','لما يشاور على حاجة، سمّيها واتكلمي عنها: «عايز الكورة؟ اهي الكورة!».','u21',1],
+ ['كلامي','سلام وباي باي','شجعيه يسلّم ويقول باي، وامدحيه لما يعملها.','u1y',1],
+ ['كلامي','أوري وأسألي','وانتي بتقرأي، اطلبي منه يوري على الشخصيات والحاجات في الكتاب.','u1y',0],
+ ['كلامي','كرري كلامه صح','لما يحاول يقول كلمة، كرريها صح وامدحيه؛ المحاولة أهم من النطق السليم.','u1y',1],
+ ['كلامي','سمّي اللي بيشاور عليه','خلي بالك من اللي بيشاور عليه وسمّيه له؛ دي أحسن فرصة لتوسيع كلامه.','u18',1],
+ ['كلامي','أسئلة بسيطة وردّي على محاولاته','اسأليه أسئلة سهلة وردّي على أي محاولة كلام عنده، وشجعيه يسأل هو كمان.','ubt',0],
+ ['كلامي','سمّي اللي بيعمله','قولي له اللي بيعمله: «إنت بتملا العلبة»؛ هيفرح إنك شايفة اللي بيعمله.','ubt',1],
+ ['كلامي','كلّميها وإنتي بتغيّري أو بتأكلي','استغلي كل فرصة كلام: وقت اللبس، الأكل، الحمام، وإنتي شغالة جنبه.','ubt',0],
+ ['كلامي','«فين مناخيرك؟»','حوّلي الأسئلة لألعاب: «فين رجلك؟» و«فين العصفورة؟»؛ هيزيد فضوله للكلام.','ubt',1],
+ ['كلامي','افتحي درج المطبخ الآمن','افتحي معاه درج فيه حاجات آمنة وسمّي اللي فيه وألوانه؛ المطبخ مليان حاجات تفرحه.','upta',0],
+ ['مهارة','جوه وبرّه','صندوق أو سلة: يحط اللعب ويطلّعها، وإنتي بتقولي «جوه» و«برّه».','u21',1],
+ ['مهارة','لعب تخيّلي','نميموا الدبدوب، أو خدي معلقة خشب «مايك» وتبادلوا الأدوار.','u21',1],
+ ['مهارة','امدحي التعاطف','لما يشارك لعبة أو يدّي حاجة لحد، امدحيه؛ ده بيثبّت السلوك الحلو.','u18',1],
+ ['مهارة','ساعديه ياكل لوحده','إدّيه معلقته وسيبه يحاول؛ هيعمل لخبطة، بس ده اللي بيوصله للأكل لوحده.','u18',0],
+ ['مهارة','كوب في إيده','إدّيه كوب فيه شوية مية وسيبه يشرب بنفسه وإنتي جنبه.','u18',0],
+ ['مهارة','حطّ وحطّ في الصندوق','لعبة ترتيب: إدّيه صندوق وحاجات آمنة يرصّها جوّه ويطلّعها.','ubt',0],
+ ['مهارة','اللعب بالمياه والرمل','سيبيه يلعب بالمياه أو الرمل بإيديه (وإنتي جنبه)؛ استكشاف بسيط وبيعلّمه كتير.','aapplay',1],
+ ['مهارة','خبّي وخليه يدوّر','خبّي لعبة تحت حاجتين وهو بيبص، وسيبيه يدوّر ويطلّعها بنفسه.','u21',1]
+],
+d:[
+ ['حركي','مساعد في البيت','اطلبي منه يساعد في حاجات على قدّه: يرتّب الهدوم أو يوزّع الأكل، وخلّيها لعبة.','u21',0],
+ ['حركي','برج وهدّة','ابني معاه برج من المكعبات أو العلب، وخليه هو اللي يهدّه.','u21',1],
+ ['حركي','كورة نرميها ونمسكها','العبي معاه كورة كبيرة أو كورة ورق: ارميها له واطلبي منه يرميها لك.','aap30',1],
+ ['حركي','امشوا برّه وسمّوا اللي بتشوفوه','اطلعوا مشوار صغير، وسمّي له كل حاجة بتشوفوها؛ الحركة والكلام في نفس الوقت.','u2y',1],
+ ['حركي','رتّب اللعب في الصندوق','اطلبي منه يحط اللعب في الصندوق ويرصّها في صف؛ الترتيب نفسه لعبة عنده.','aap30',0],
+ ['حركي','هو يقلع هدومه','سيبه يقلع الشراب أو الجزمة بنفسه؛ من الحاجات اللي بيقدر يعملها في السن ده.','aap30',1],
+ ['حركي','يلعب بالمكعبات والعلب','وفّريلُه مكعبات أو علب فاضية آمنة يبني بيها، وسيبيه يجرّب لوحده.','aapplay',1],
+ ['كلامي','سمّي اللي بنشوفه في المشي','في المشي، قولي له أسماء اللي بتشوفوه؛ الكلمة واللي بيتقال عليه في نفس اللحظة.','u2y',1],
+ ['كلامي','كمّلوا الجملة','في القصص المألوفة، سيبيه يكمّل آخر الجملة؛ بيفرح لما يعرف اللي جاي.','u2y',1],
+ ['كلامي','إيه ده؟','أوري على صورة في الكتاب واسأليه «إيه ده؟» وخليه يسمّيها.','aap30',1],
+ ['كلامي','اتكلموا وانتم بتلعبوا','أثناء اللعب أو ترتيب الهدوم، اتكلموا مع بعض؛ الكلام في وسط اللعب أسهل عليه.','u2y',0],
+ ['كلامي','اسألي أسئلة واسمعي','اسأليه أسئلة بسيطة واسمعي لآخر الجواب: «إيه ده؟» «فين الشباك؟» «تحب الكوباية الحمرا؟»','ubt',1],
+ ['كلامي','حكاية قبل النوم','اقرأي له قصة واسأليه عن اللي في الصور؛ هيتذكر ويحاول يكرر اللي سمعته.','ubt',1],
+ ['كلامي','علّميه يعدّ','اسأليه «كام؟» واعدّوا الحاجات مع بعض؛ هيغلط في الأول وده طبيعي.','ubt',1],
+ ['كلامي','سمّي الألوان','وإنتي بتلبسيه أو بتلعبي معاه، سمّي الألوان: «ده أحمر»، «ده أزرق».','aap30',0],
+ ['كلامي','وصفي اللي بيعمله','قولي له اللي بيعمله بالتفصيل: «شوف إنت رسمت دايرة بني»، «نطة طويلة!»','aapplay',1],
+ ['كلامي','أسئلة مفتوحة','اسأليه «إزاي عملت الشوربة دي؟» و«إيه اللي هيحصل بعد كده؟» وسيبيه يحكي.','aapplay',0],
+ ['كلامي','هاتي كتاب عن اللي بيحبه','لو بيحب حاجة معينة، هاتيله كتاب عنها؛ هيربط الكتب باللي بيحبه.','aapplay',0],
+ ['مهارة','رتّب بالألوان','رتّبوا الهدوم أو الجوارب بالألوان مع بعض؛ الترتيب والمقارنة من مهارات السن ده.','ubt',1],
+ ['مهارة','تحدي بسيط: قلّب الصفحة','اطلبي منه يقلّب صفحة الكتاب بنفسه؛ تحدي صغير لمهارات إيده.','u2y',1],
+ ['مهارة','دوّر على الحاجة المخبية','خبّي حاجات في الأوضة وسيبيه يدوّر عليها، وإدّيه تلميحات.','u2y',1],
+ ['مهارة','لعب تخيّل','بيلعب لعب تخيّل بسيط؛ وفّرله أدوات البيت: أكواب، ملاعق، تليفون لعبة أو علبة.','u2y',0],
+ ['مهارة','مين في الكيس؟','حط حاجات من البيت في كيس أو كرتونة، خليه يطلّع حاجة ويسمّيها.','u2y',0],
+ ['مهارة','افصل هدوم بابا وماما','رتّبوا الهدوم مع بعض: «دي بتاعة بابا، ودي بتاعتك»؛ التصنيف لعبة عنده.','aap30',0],
+ ['مهارة','كوب وملعقة لوحده','إدّيه كوبه ومعلقته وسيبه ياكل ويشرب لوحده؛ بعض اللخبطة طبيعية.','u2y',0],
+ ['مهارة','استخدم إيديه في الحاجات','وفّرله حاجات بيت بسيطة يفتح ويقفل ويركّب: علب بغطا، أطباق بلاستيك.','aapplay',1]
+]
+};
+
+var SSRC = {
+  who:'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding',
+  aapSolids:'https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/pages/Starting-Solid-Foods.aspx',
+  unicef21:'https://www.unicef.org/parenting/child-care/21-learning-activities-babies-and-toddlers',
+  nhsStop:'https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/how-to-stop/',
+  aapSleep:'https://www.healthychildren.org/english/ages-stages/baby/sleep/pages/Getting-Your-Baby-to-Sleep.aspx',
+  nhsSleep:'https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/',
+  nhsSettle:'https://library.sheffieldchildrens.nhs.uk/teaching-children-to-self-settle/',
+  nhsPotty:'https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/',
+  aapPotty:'https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/The-Right-Age-to-Toilet-Train.aspx',
+  nhsTeeth:'https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/',
+  nhsTeethSym:'https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/',
+  aapTantrum:'https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/pages/temper-tantrums.aspx',
+  aapAggr:'https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx',
+  nhsFussy:'https://www.nhs.uk/baby/weaning-and-feeding/fussy-eaters/',
+  aapLang:'https://www.healthychildren.org/English/ages-stages/toddler/Pages/Language-Delay.aspx',
+  aapCare:'https://www.healthychildren.org/English/family-life/work-and-child-care/Pages/preparing-your-child-for-child-care.aspx'
+};
+var SLBL = {
+  who:'WHO · تغذية الرضع والأطفال الصغار',
+  aapSolids:'AAP · بداية الأكل الصلب',
+  unicef21:'UNICEF · ٢١ نشاط تعليمي',
+  nhsStop:'NHS · إيقاف الرضاعة',
+  aapSleep:'AAP · نوم الطفل',
+  nhsSleep:'NHS · مساعدة الطفل على النوم',
+  nhsSettle:'NHS شيفيلد · تعليم الطفل ينام لوحده',
+  nhsPotty:'NHS · تدريب الحمام',
+  aapPotty:'AAP · السن المناسب لتدريب الحمام',
+  nhsTeeth:'NHS · مساعدة الطفل في التسنين',
+  nhsTeethSym:'NHS · أعراض التسنين',
+  aapTantrum:'AAP · نوبات الغضب',
+  aapAggr:'AAP · العدوانية عند الصغار',
+  nhsFussy:'NHS · الطفل الصعب في الأكل',
+  aapLang:'AAP · تأخر الكلام',
+  aapCare:'AAP · التحضير للحضانة'
+};
+
+var STAGES = [
+{ k:'cf', t:'التغذية التكميلية من ٦ شهور',
+  age:'حوالين ٦ شهور',
+  ageNote:'WHO: الأكل الصلب يبدأ عند ٦ شهور؛ البدء قبله أو تأخيره ممكن يأثر على النمو.',
+  ready:['الوزن اتضاعف عن وزن الولادة وبقى حوالين ٦ كيلو أو أكتر (AAP).','بيقدر يقعد مسنود وراسه ثابتة.','بيحط إيديه أو أي حاجة في بقه.','بيبص على الأكل وبيتحرك ناحيته.'],
+  steps:['ابدئي بكميات صغيرة وزوّدي بالتدريج مع تقدم العمر (WHO).','من ٦ لـ٨ شهور: ٢ لـ٣ وجبات في اليوم. من ٩ لـ٢٣ شهر: ٣ لـ٤ وجبات + ١ لـ٢ سناك (WHO).','كمّلي الرضاعة لحد سنتين أو أكتر (WHO).','زوّدي تنوع الأكل وقوامه بالتدريج (WHO).','صنف جديد واحد كل ٣ لـ٥ أيام، وراقبي أي رد فعل (AAP).','التغذية الاستجابية: اقرأي علامات الجوع والشبع وردّي عليها (WHO).'],
+  avoid:['عسل قبل سنة (UNICEF وAAP).','ملح مضاف لأكل الطفل (NHS).','سيريال أو حليب في البزازة — خطر شرقة وزيادة وزن (AAP).','أكل محتاج مضغ أو خطر شرقة: مكسرات، عنب كامل، فيشار، خضار نيء (AAP).','مية أو سوائل قبل ٦ شهور إلا لو الطبيب طلب كده (WHO وAAP).'],
+  doc:['لو البراز سايل جدًا أو فيه مخاط بشكل مستمر: قللي الصلب وكلّمي الطبيب (AAP).','أي قلق عن كمية الأكل أو زيادته: كلّمي طبيب الأطفال (AAP).'],
+  src:['who','aapSolids','nhsFussy'] },
+
+{ k:'wean', t:'الفطام (إيقاف الرضاعة)',
+  age:'مفيش سن واحد',
+  ageNote:'WHO وNHS: كمّلي الرضاعة لحد سنتين أو أكتر لو حابة. القرار ليكي إنتي وطفلك، ومفيش سن «لازم».',
+  ready:['مفيش علامة «جاهز» واحدة — القرار قرارك إنتي (NHS).','طفلك بياخد أكل متنوع؟ لو فوق سنة مش محتاج بديل للرضعة (NHS).','لو أقل من سنة: كل رضعة بتتشال لازم يتشال معاها بديل لبن صناعي (NHS).'],
+  steps:['شيلة رضعة واحدة بس في المرة، وإنتي تختاري أنهي رضعة (NHS).','لو أقل من سنة: بدّليها بلبن صناعي في بزازة، أو كوب لو فوق ٦ شهور (NHS).','استني لحد ما تستقروا على النمط الجديد، وبعدين فكري في شيلة رضعة تانية (NHS).','الفطام الكامل ممكن ياخد من أسابيع لشهور — مش لازم يكون سريع (NHS).','لو راجعة الشغل: تقدري تعصري أو تسيبي لبن صناعي مع اللي بيراعي الطفل (NHS).'],
+  avoid:['الفطام المفاجئ — ممكن يعمل احتقان والتهاب في الضرع (NHS).','إن الأكل الصلب يستبدل اللبن بدل ما يبقى معاه (NHS).','لبن بقر كشراب أساسي قبل سنة (NHS).'],
+  doc:['لو بتواجهي مشكلة في الفطام: الزائرة الصحية أو مختص الرضاعة (NHS).'],
+  src:['nhsStop','who'] },
+
+{ k:'sleep', t:'تدريب النوم',
+  age:'من ٤ شهور تقريبًا',
+  ageNote:'مفيش سن واحد للبدء. AAP: دورات النوم مش منتظمة قبل ٤ شهور، وبعدها ممكن تبدأي تحطي الطفل نايم وهو نعسان.',
+  ready:['الطفل عدّى ٤ شهور ودورات نومه بدأت تنتظم (AAP).','بيصحى بالليل وينام تاني لوحده في دقايق — ده طبيعي (AAP).','عندك استعداد نفسي للتغيير، لأن أول كام ليلة بتكون صعبة (NHS شيفيلد).'],
+  steps:['روتين ثابت قبل النوم: حمام، هدوم نوم، رضعة، قصة، نور واطي (NHS).','فرّقي بين الليل والنهار: بالليل نور واطي وصوت واطي ومفيش لعب (NHS).','بيئة نوم آمنة: على ضهره، في سريره، وفي نفس الأوضة أول ٦ شهور (AAP وNHS).','من ٤ شهور: حطيه في السرير وهو نعسان مش نايم (AAP).','كوني ثابتة على الطريقة اللي تختاريها، لأن الاتساق هو المفتاح (NHS شيفيلد).'],
+  diffTitle:'المصادر مش بتتفق على طريقة واحدة',
+  diff:[
+    ['مدرسة «البكاء المضبوط» / الرجوع السريع','تسيبي الطفل في سريره وتخرجي. لو قام، رجعيه لسريره من غير كلام ولا نظر واخرجي تاني، وكرري لحد ما ينام.','nhsSettle'],
+    ['مدرسة «بدون بكاء» / الانسحاب التدريجي','تفضلي جنب السرير وإيدك عليه، وكل ليلة تبعدي خطوة لحد ما تخرجي من الأوضة.','nhsSettle'],
+    ['AAP','بتركز على إنك تحطي الطفل نايم وهو نعسان، ومتسرعيش في تهدئته وهو بيصحى بالليل، عشان يتعلم ينام لوحده.','aapSleep']
+  ],
+  diffNote:'الاتنين موصوفين في مصادر NHS، والاختيار بيعتمد على الأم والطفل. اللي بتتفق عليه المصادر: روتين ثابت، ونوم على الضهر في سرير آمن، واتساق.',
+  avoid:['النوم على البطن قبل سنة — كل نومة على ضهره (AAP).','تغيير الطريقة كل كام يوم (NHS شيفيلد).','الإثارة واللعب قبل النوم مباشرة (NHS).'],
+  doc:['لو الطفل عنده مشكلة مستمرة في النوم: كلّمي الزائرة الصحية (NHS).','أي مشكلة تنفس أو شخير أثناء النوم: طبيب الأطفال.'],
+  src:['aapSleep','nhsSleep','nhsSettle'] },
+
+{ k:'potty', t:'خلع الحفاضة',
+  age:'بين ١٨ شهر وسنتين ونص',
+  ageNote:'NHS: تقريبًا كل الأطفال يقدروا يتدربوا بين ١٨ شهر وسنتين ونص. AAP: التحكم في المثانة والأمعاء بيظهر عادة بين ١٨ و٢٤ شهر، ومتوسط البدء بين ٢ و٣ سنين.',
+  ready:['ناشف ساعتين على الأقل في النهار أو بعد القيلولة (AAP).','بيعمل علامات إنه بيتبول أو بيتبرز: بيقف، بيقعد، وشه بيحمر (AAP).','بيفهم ويتبع أوامر بسيطة (AAP).','بيمشي للحمام ويقلع هدومه بمساعدة (AAP).','مش بيحب الحفاضة المبلولة وبيطلب يتغير (AAP).','بيطلب الحمام أو «كلوت الكبار» (AAP).'],
+  steps:['قولي له إيه اللي هيحصل قبل ما تبدأي (NHS).','وقفي الحفاضة في النهار كله — حتى البول أب — وبدّلي لكلوت (NHS).','خديه الحمام بانتظام: بعد الصحيان، بعد الأكل، قبل الخروج، قبل النوم (NHS).','امدحي المحاولة، سواء نجح أو لأ (NHS).','خليه يعمل حاجات بنفسه: يقلع، يمسح، يغسل إيديه (NHS).','الحفاضة وقت القيلولة والليل تتشال بعد ما يبقى ناشف في النهار (NHS).'],
+  diffTitle:'المصادر مختلفة على نقطة البداية',
+  diff:[
+    ['AAP','بتركز على علامات الاستعداد، وبتقول إن الصراع على السلطة بيأخر العملية.','aapPotty'],
+    ['NHS','بتقول مش لازم تستني علامات، وابدئي بين ١٨ شهر وسنتين ونص، لأن الانتظار ممكن يأخر أكتر — والإجبار مش مطلوب في الحالتين.','nhsPotty']
+  ],
+  diffNote:'مفيش سن «لازم» واحد. اللي بتتفق عليه المصادر: الإجبار والعقاب بيأخروا العملية.',
+  avoid:['العقاب أو الصراع على السلطة (AAP).','المكافآت والعقاب كأسلوب أساسي (AAP).','البدء وقت تغيير كبير: نقل بيت، مولود جديد، مرض (AAP).','إيقاف الحفاضة قبل علاج الإمساك (NHS).'],
+  doc:['لو البراز صلب أو زي حصى صغيرة: كلّمي الزائرة الصحية قبل ما توقفي الحفاضة (NHS).','لو التدريب واقف أو في قلق: الزائرة الصحية أو الطبيب في أي وقت (NHS).'],
+  src:['nhsPotty','aapPotty'] },
+
+{ k:'teeth', t:'التسنين',
+  age:'حوالين ٦ شهور',
+  ageNote:'NHS: أغلب الأطفال بيبدأوا حوالين ٦ شهور؛ فيه قبل ٤ شهور وفيه بعد سنة. أول ضرس حوالي ٦ شهور، وآخر الأضراس حوالي ٢٤ شهر.',
+  ready:['اللثة حمرا ووجعانة في مكان الضرس.','حرارة مرتفعة شوية — أقل من ٣٨.','خد محمر أو طفح على الوش.','بيفرك ودنه ويسيل لعابه أكتر.','بيعض ويقضم على أي حاجة.','نومه متلخبط أكتر من العادي.'],
+  steps:['عضاضة مبردة في التلاجة — مش في الفريزر (NHS).','دلّكي لثته بإصبع نضيف (NHS).','بعد ٦ شهور: حاجات باردة طرية زي البطيخ، وإنتي واقفة جنبه (NHS).','امسحي وشه لو بيسيل عشان الطفح (NHS).','لو في وجع: باراسيتامول من شهرين أو إيبوبروفين من ٣ شهور، حسب الجرعة المكتوبة (NHS).','ابدئي تفريش الضرس الأول بمعجون فلورايد (NHS).'],
+  avoid:['العضاضة في الفريزر — بتأذي اللثة (NHS).','ربط العضاضة في رقبة الطفل (NHS).','البسكوت المقرمش — فيه سكر (NHS).','جل التسنين كأول حل — دليله ضعيف (NHS).','منتجات التسنين الهوميوباثية (NHS).','أسبرين لأي حد تحت ١٦ سنة (NHS).'],
+  doc:['التسنين مش بيعمل إسهال — مفيش دليل على كده (NHS).','أي عرض مقلق أو حرارة عالية: طبيب أو مستشفى (NHS).'],
+  src:['nhsTeeth','nhsTeethSym'] },
+
+{ k:'tantrum', t:'نوبات الغضب',
+  age:'أكتر بين سنة و٣ سنين',
+  ageNote:'AAP: النوبات جزء طبيعي من النمو، وأكترها بين سنة و٣ سنين، وبتقل بعد ٣.',
+  ready:['النوبة غالبًا بتحصل لما يكون جعان أو تعبان — عرفي وقته.','بيحصل غالبًا وقت تغيير أو منع حاجة.','الطفل لسه بيتعلم يعبّر عن غضبه بالكلام.'],
+  steps:['امدحي السلوك الحلو في لحظته، مش بعد النوبة بس (AAP).','وقت النوبة: وفّري اختيارات صغيرة بدل أسئلة أيوه/لأ (AAP).','لفّتي انتباهه: أوضة تانية، لعبة، أغنية (AAP).','اختاري معاركك، وسيبك من الصغيرة (AAP).','حضّري سناك وميعاد نوم كفاية، لأن الجوع والتعب بيولّعوا النوبات (AAP).','خدي بريك لنفسك لو حسيتي إنك هتفقدي أعصابك (AAP).'],
+  avoid:['تتجاهلي الضرب أو العض أو الركل — لازم وقفة فورية (AAP).','التهديد والعقاب وقت النوبة (AAP).'],
+  doc:['لو النوبات كتير أو شديدة لدرجة إنك مش قادرة تتعاملي معاها: طبيب الأطفال (AAP).'],
+  src:['aapTantrum','aapAggr'] },
+
+{ k:'picky', t:'الأكل الانتقائي',
+  age:'شائع في الطفولة المبكرة',
+  ageNote:'NHS: طبيعي جدًا إن الطفل يرفض أكل أو حتى يرفض يدوق حاجة جديدة.',
+  ready:['الطفل نشيط ووزنه بيزيد؟ يبقى بياخد كفايته (NHS).','بياكل من المجموعات الأساسية الأربعة، حتى لو قليل؟ (NHS)'],
+  steps:['فكري في اللي بياكله على مدى أسبوع، مش يوم بيوم (NHS).','نفس أكل العيلة، بدون ملح مضاف (NHS).','كلوا مع بعض — الطفل بيتعلم بالتقليد (NHS).','كميات صغيرة، وامدحيه لو أكل شوية (NHS).','قدمي الحاجة اللي رفضها تاني بعد فترة — الأذواق بتتغير (NHS).','غيّري طريقة التقديم: مسلوق، مبشور، مقطع (NHS).','٢ سناكس صحية في اليوم بالكتير (NHS).'],
+  avoid:['الإجبار — شيل الأكل من غير كلام (NHS).','الأكل كمكافأة أو رشوة (NHS).','تأخير الوجبة لحد ما يبقى جعان أو تعبان أوي (NHS).','كثرة السناكس بين الوجبات (NHS).'],
+  doc:['أي قلق عن كمية الأكل أو الوزن: كلّمي طبيب الأطفال (AAP).'],
+  src:['nhsFussy','aapSolids'] },
+
+{ k:'speech', t:'تأخر الكلام',
+  age:'الميليستونات: سنة وسنتين',
+  ageNote:'AAP: سنة = كلمة واحدة على الأقل. سنتين = ٥٠ لـ١٠٠ كلمة وجمل من كلمتين. وواحد من كل ٥ أطفال بيتكلم متأخر.',
+  ready:['بيتبع أوامر بسيطة بإشارة الأول، وبعدين بالكلام لوحده (AAP).','بيشاور على حاجات عشان تسميها له (AAP).','بيقول حاجات زي «بابا راح» أو «ده بتاعي» (AAP).','الغريب بيفهمه حوالي نص الكلام (AAP).'],
+  steps:['اتكلمي معاه كتير، واقري له، والعبي معاه — ده اللي المصادر بتنصح بيه (AAP).','شجعيه يتكلم بإشارة أو صوت، ومتستنيهوش ينطق صح (AAP).','سمّي اللي بيشاور عليه في نفس اللحظة (UNICEF).','لو هو بيفهم كتير بس مش بيتكلم، ده كمان يستاهل تقييم (AAP).'],
+  avoid:['الانتظار — AAP بتقول إن التقييم المبكر بيفرق، ولو الطبيب قال «هيلحق نفسه» وإنتي قلقانة، من حقك رأي تاني.'],
+  doc:['AAP بتحذر لو الطفل: مش بيحضن، مش بيرد الابتسامة، مش بياخد باله من اسمه، بيتكلم بكلام التلفزيون بس، أو فقد مهارة كان بيعملها.','اطلبي تقييم سمع وكلام من طبيب الأطفال.','تحت ٣ سنين: برامج التدخل المبكر؛ وفوق ٣: المدرسة (AAP).'],
+  src:['aapLang','unicef21'] },
+
+{ k:'biting', t:'العض والضرب',
+  age:'شائع بين سنة و٣ سنين',
+  ageNote:'AAP: الطفل في السن ده لسه معندهوش تحكم كافي في نفسه، فبيلجأ للعض أو الضرب لما يغضب.',
+  ready:['بيعض أو يضرب وقت الغضب أو الزحمة على لعبة.','لسه بيتعلم يعبّر بالكلام.','بيقلد اللي بيشوفه في البيت.'],
+  steps:['علّميه قواعد البيت بوضوح: «إحنا مش بنأذي بعض» (AAP).','علّميه يقول «لأ» بصوت حازم أو يسيب المكان بدل ما يضرب (AAP).','امدحي السلوك الحلو والهادي في لحظته (AAP).','راقبي اللعب؛ لو اتخانقوا جسديًا افصليهم وسيبيهم يهدوا (AAP).','لفّتي انتباهه لحاجة تانية لما يبدأ يتوتر (AAP).','التايم أوت كآخر حل، مش أول حل (AAP).','اتحكمي في أعصابك — هو بيتعلم منك (AAP).'],
+  avoid:['التهديد زي «بطل كده وإلا» (AAP).','الرشوة عشان يسكت (AAP).','إنك تدخلي في كل خلاف صغير بين الأطفال (AAP).'],
+  doc:['إصابات: عضّات، كدمات، إصابات في الراس.','هجوم على الكبار.','طردوه من الحضانة أو من اللعب عند الجيران.','عدوانية مستمرة أكتر من كام أسبوع ومش قادرة تتعاملي معاها (AAP).'],
+  src:['aapAggr','aapTantrum'] },
+
+{ k:'nursery', t:'بداية الحضانة',
+  age:'مفيش سن واحد',
+  ageNote:'AAP: الرضع لحد ٧ شهور بيتأقلموا غالبًا بسهولة؛ الأكبر ممكن يتضايق من الغرباء وبيحتاج وقت أكتر.',
+  ready:['الطفل عدّى ٧ شهور؟ غالبًا محتاج وقت أطول للتأقلم (AAP).','بيتضايق من الغرباء؟ ده طبيعي ومش معناه إنه مش جاهز.'],
+  steps:['زوري المكان معاه قبل ما يبدأ (AAP).','سيبه يشوف إنك بتثقي في اللي هيراعيه (AAP).','خليه ياخد حاجة من البيت: صورة أو لعبة صغيرة (AAP).','اتكلمي معاه عن الحضانة، واقري له كتاب عنها (AAP).','اسألي عن أحسن وقت في الشهر أو السنة للبدء (AAP).','وداعية قصيرة وثابتة، وقوليله مين هياخده إمتى (AAP).'],
+  avoid:['التغيير المفاجئ في اللي بيراعيه من غير تهيئة (AAP).'],
+  doc:['لو التغيير في مقدم الرعاية مضايقه: اجتماع معاه، أو استشيري طبيب الأطفال (AAP).'],
+  src:['aapCare'] }
+];
+
+var WHO={"step":15,"ages":[0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,225,240,255,270,285,300,315,330,345,360,375,390,405,420,435,450,465,480,495,510,525,540,555,570,585,600,615,630,645,660,675,690,705,720,735,750,765,780,795,810,825,840,855,870,885,900,915,930,945,960,975,990,1005,1020,1035,1050,1065,1080,1095,1110,1125,1140,1155,1170,1185,1200,1215,1230,1245,1260,1275,1290,1305,1320,1335,1350,1365,1380,1395,1410,1425,1440,1455,1470,1485,1500,1515,1530,1545,1560,1575,1590,1605,1620,1635,1650,1665,1680,1695,1710,1725,1740,1755,1770,1785,1800,1815,1830,1845],"wfa":{"1":{"l":[0.3487,0.2558,0.2303,0.2122,0.1978,0.1855,0.1747,0.1651,0.1563,0.1481,0.1406,0.1335,0.1269,0.1206,0.1145,0.1088,0.1033,0.0981,0.093,0.0881,0.0834,0.0788,0.0744,0.0701,0.0659,0.0618,0.0578,0.054,0.0502,0.0465,0.0429,0.0393,0.0359,0.0325,0.0292,0.0259,0.0227,0.0196,0.0165,0.0134,0.0105,0.0075,0.0046,0.0018,-0.001,-0.0038,-0.0065,-0.0092,-0.0118,-0.0144,-0.017,-0.0196,-0.0221,-0.0246,-0.027,-0.0294,-0.0318,-0.0342,-0.0365,-0.0388,-0.0411,-0.0434,-0.0456,-0.0478,-0.05,-0.0522,-0.0543,-0.0565,-0.0586,-0.0607,-0.0627,-0.0648,-0.0668,-0.0688,-0.0708,-0.0728,-0.0747,-0.0767,-0.0786,-0.0805,-0.0824,-0.0843,-0.0861,-0.088,-0.0898,-0.0916,-0.0934,-0.0952,-0.097,-0.0988,-0.1005,-0.1023,-0.104,-0.1057,-0.1074,-0.1091,-0.1108,-0.1125,-0.1141,-0.1158,-0.1174,-0.119,-0.1206,-0.1222,-0.1238,-0.1254,-0.127,-0.1286,-0.1301,-0.1317,-0.1332,-0.1347,-0.1362,-0.1378,-0.1393,-0.1407,-0.1422,-0.1437,-0.1452,-0.1466,-0.1481,-0.1495,-0.151,-0.1524],"m":[3.3464,3.7956,4.4525,5.0404,5.5407,5.9713,6.3457,6.6755,6.9699,7.2357,7.4772,7.6975,7.9002,8.0879,8.2627,8.4263,8.5804,8.7264,8.8658,8.9995,9.1282,9.2528,9.3739,9.4922,9.6079,9.7214,9.833,9.9429,10.0514,10.1586,10.2647,10.3699,10.4743,10.578,10.6811,10.7835,10.8852,10.9865,11.0873,11.1877,11.2878,11.3878,11.4876,11.5872,11.6866,11.7859,11.885,11.9839,12.0826,12.181,12.279,12.3766,12.4735,12.5698,12.6654,12.7602,12.8542,12.9473,13.0396,13.131,13.2215,13.3112,13.4001,13.4883,13.5757,13.6625,13.7486,13.8341,13.9192,14.0038,14.088,14.1719,14.2554,14.3387,14.4218,14.5047,14.5875,14.6701,14.7527,14.8352,14.9177,15.0002,15.0827,15.1651,15.2476,15.33,15.4125,15.4948,15.5772,15.6595,15.7418,15.824,15.9061,15.9882,16.0703,16.1523,16.2343,16.3162,16.3981,16.4799,16.5618,16.6436,16.7254,16.8072,16.8891,16.9709,17.0527,17.1346,17.2164,17.2982,17.38,17.4617,17.5434,17.6251,17.7067,17.7882,17.8697,17.9511,18.0324,18.1137,18.1948,18.2759,18.3568,18.4376],"s":[0.14602,0.14093,0.13413,0.12858,0.12409,0.12044,0.1175,0.11516,0.11334,0.11196,0.11092,0.11018,0.10965,0.10929,0.10906,0.10891,0.10883,0.1088,0.1088,0.10884,0.10889,0.10895,0.10903,0.10912,0.10922,0.10933,0.10944,0.10957,0.10971,0.10985,0.11,0.11016,0.11033,0.11051,0.11069,0.11088,0.11108,0.11129,0.11151,0.11174,0.11197,0.11221,0.11246,0.11271,0.11297,0.11324,0.11351,0.11378,0.11406,0.11435,0.11464,0.11493,0.11522,0.11551,0.11581,0.1161,0.1164,0.11669,0.11698,0.11727,0.11756,0.11785,0.11813,0.11842,0.1187,0.11898,0.11926,0.11954,0.11981,0.12008,0.12035,0.12062,0.12088,0.12115,0.12141,0.12166,0.12192,0.12217,0.12243,0.12268,0.12293,0.12318,0.12343,0.12368,0.12394,0.12419,0.12445,0.12471,0.12497,0.12524,0.12551,0.12578,0.12605,0.12633,0.12661,0.1269,0.12718,0.12747,0.12777,0.12806,0.12836,0.12867,0.12897,0.12928,0.12958,0.12989,0.1302,0.13052,0.13083,0.13114,0.13146,0.13177,0.13209,0.13241,0.13272,0.13304,0.13336,0.13367,0.13399,0.13431,0.13462,0.13494,0.13525,0.13557]},"2":{"l":[0.3809,0.226,0.1727,0.132,0.098,0.0685,0.0424,0.0188,-0.0026,-0.0223,-0.0404,-0.0573,-0.0729,-0.0875,-0.1012,-0.1141,-0.1261,-0.1374,-0.148,-0.158,-0.1674,-0.1763,-0.1846,-0.1925,-0.1999,-0.2068,-0.2134,-0.2196,-0.2255,-0.231,-0.2362,-0.2411,-0.2458,-0.2501,-0.2543,-0.2582,-0.2618,-0.2653,-0.2686,-0.2717,-0.2746,-0.2773,-0.2799,-0.2824,-0.2847,-0.2869,-0.289,-0.291,-0.2928,-0.2946,-0.2963,-0.2979,-0.2994,-0.3008,-0.3022,-0.3035,-0.3048,-0.3059,-0.3071,-0.3082,-0.3092,-0.3102,-0.3112,-0.3121,-0.313,-0.3139,-0.3147,-0.3155,-0.3163,-0.3171,-0.3179,-0.3186,-0.3194,-0.3201,-0.3208,-0.3215,-0.3222,-0.3229,-0.3236,-0.3242,-0.3249,-0.3256,-0.3262,-0.3269,-0.3275,-0.3282,-0.3288,-0.3295,-0.3301,-0.3308,-0.3314,-0.332,-0.3327,-0.3333,-0.3339,-0.3346,-0.3352,-0.3359,-0.3365,-0.3371,-0.3378,-0.3384,-0.3391,-0.3397,-0.3404,-0.341,-0.3417,-0.3423,-0.343,-0.3436,-0.3443,-0.3449,-0.3456,-0.3462,-0.3469,-0.3475,-0.3482,-0.3488,-0.3494,-0.3501,-0.3507,-0.3513,-0.352,-0.3526],"m":[3.2322,3.6063,4.1716,4.6736,5.1049,5.4825,5.8181,6.1202,6.3935,6.6416,6.8673,7.074,7.265,7.4429,7.6094,7.7664,7.9151,8.0563,8.191,8.3201,8.4445,8.565,8.6822,8.7968,8.9092,9.0198,9.1289,9.2368,9.3436,9.4496,9.5549,9.6596,9.7638,9.8677,9.9713,10.0746,10.1776,10.2803,10.3827,10.4849,10.5869,10.6889,10.7909,10.8929,10.9951,11.0975,11.2,11.3026,11.4055,11.5084,11.6113,11.7142,11.817,11.9194,12.0215,12.1231,12.224,12.3242,12.4237,12.5225,12.6204,12.7176,12.814,12.9097,13.0048,13.0993,13.1934,13.2872,13.3806,13.4739,13.5669,13.6599,13.7528,13.8456,13.9384,14.0312,14.1238,14.2164,14.3089,14.4013,14.4936,14.5857,14.6776,14.7693,14.8609,14.9522,15.0433,15.1342,15.2249,15.3154,15.4057,15.4959,15.5859,15.6757,15.7654,15.855,15.9445,16.034,16.1234,16.2127,16.302,16.3913,16.4806,16.5698,16.659,16.7481,16.8372,16.9263,17.0152,17.104,17.1927,17.2813,17.3697,17.4579,17.5459,17.6336,17.7211,17.8084,17.8954,17.9821,18.0686,18.1548,18.2408,18.3264],"s":[0.14171,0.14299,0.13738,0.13318,0.13015,0.12795,0.12631,0.12507,0.12412,0.12337,0.12281,0.12238,0.12208,0.12189,0.12179,0.12176,0.12179,0.12186,0.12196,0.12207,0.12219,0.12231,0.12243,0.12254,0.12264,0.12273,0.12281,0.12287,0.12292,0.12296,0.12298,0.123,0.12302,0.12303,0.12305,0.12306,0.12308,0.12311,0.12313,0.12317,0.12321,0.12326,0.12331,0.12338,0.12345,0.12353,0.12362,0.12372,0.12382,0.12393,0.12405,0.12417,0.1243,0.12444,0.12459,0.12475,0.12492,0.1251,0.12528,0.12548,0.12568,0.1259,0.12612,0.12636,0.1266,0.12685,0.12711,0.12738,0.12765,0.12794,0.12823,0.12854,0.12885,0.12918,0.12951,0.12985,0.1302,0.13055,0.13092,0.13129,0.13167,0.13206,0.13246,0.13286,0.13326,0.13367,0.13408,0.13449,0.13491,0.13533,0.13575,0.13617,0.13659,0.13701,0.13743,0.13785,0.13826,0.13868,0.13909,0.1395,0.13991,0.14032,0.14073,0.14113,0.14153,0.14193,0.14232,0.14271,0.1431,0.14349,0.14387,0.14426,0.14463,0.14501,0.14539,0.14576,0.14613,0.1465,0.14686,0.14722,0.14759,0.14794,0.1483,0.14866]}},"lfa":{"1":{"l":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"m":[49.8842,52.4978,54.6645,56.6056,58.3299,59.892,61.3115,62.5966,63.758,64.8088,65.769,66.6556,67.4836,68.2669,69.0152,69.737,70.4382,71.1235,71.7947,72.4523,73.096,73.7261,74.3433,74.9486,75.5431,76.1279,76.703,77.2687,77.8251,78.3727,78.9122,79.4441,79.9688,80.4867,80.9978,81.5022,82.0,82.4912,82.9759,83.4543,83.9267,84.3935,84.8549,85.3108,85.7613,86.2068,86.6477,87.0842,87.5162,87.2439,87.6668,88.0846,88.4972,88.9044,89.3066,89.7037,90.0957,90.4825,90.8641,91.2405,91.6118,91.9783,92.34,92.6971,93.0499,93.3984,93.7429,94.0838,94.4214,94.7559,95.0877,95.4168,95.7433,96.0674,96.3891,96.7085,97.0258,97.3409,97.6539,97.9647,98.2735,98.5801,98.8846,99.1869,99.487,99.7848,100.0805,100.3742,100.6659,100.9556,101.2435,101.5296,101.814,102.097,102.3785,102.6588,102.938,103.2162,103.4936,103.7701,104.046,104.3213,104.5961,104.8705,105.1445,105.4183,105.6917,105.9648,106.2377,106.5102,106.7825,107.0545,107.3263,107.5979,107.8692,108.1403,108.4112,108.6818,108.9522,109.2224,109.4923,109.7618,110.0311,110.3],"s":[0.03795,0.03645,0.03559,0.03488,0.03427,0.03375,0.03331,0.03294,0.03261,0.03232,0.03207,0.03186,0.03168,0.03153,0.03141,0.03132,0.03125,0.03121,0.03118,0.03117,0.03118,0.0312,0.03124,0.03129,0.03135,0.03142,0.03151,0.0316,0.0317,0.0318,0.03192,0.03204,0.03216,0.03229,0.03243,0.03257,0.03271,0.03286,0.03301,0.03317,0.03333,0.03349,0.03365,0.03382,0.03399,0.03416,0.03433,0.0345,0.03467,0.03513,0.0353,0.03547,0.03564,0.0358,0.03597,0.03613,0.03629,0.03645,0.03661,0.03676,0.03691,0.03706,0.0372,0.03734,0.03748,0.03762,0.03775,0.03788,0.038,0.03812,0.03824,0.03836,0.03847,0.03858,0.03868,0.03879,0.03889,0.03899,0.03908,0.03917,0.03927,0.03935,0.03944,0.03952,0.03961,0.03969,0.03977,0.03984,0.03992,0.04,0.04007,0.04014,0.04021,0.04029,0.04036,0.04043,0.0405,0.04056,0.04063,0.0407,0.04077,0.04083,0.0409,0.04097,0.04103,0.0411,0.04116,0.04123,0.04129,0.04135,0.04142,0.04148,0.04154,0.04161,0.04167,0.04173,0.04179,0.04185,0.04192,0.04198,0.04204,0.0421,0.04216,0.04222]},"2":{"l":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"m":[49.1477,51.651,53.6326,55.4021,56.9805,58.4022,59.6952,60.8795,61.9686,62.9714,63.9,64.7688,65.5911,66.3776,67.1355,67.8703,68.5855,69.2836,69.9666,70.6359,71.2926,71.9372,72.5702,73.1922,73.8034,74.4045,74.9959,75.5777,76.1504,76.7142,77.2695,77.8167,78.3563,78.8884,79.4134,79.9312,80.4423,80.9467,81.4448,81.9368,82.4228,82.903,83.3775,83.8464,84.3096,84.7674,85.2197,85.6668,86.1089,85.846,86.2782,86.7057,87.1286,87.5469,87.9605,88.3695,88.7737,89.1733,89.5684,89.9591,90.3453,90.7272,91.105,91.4787,91.8486,92.2149,92.5777,92.9373,93.2938,93.6473,93.998,94.346,94.6914,95.0344,95.375,95.7132,96.0491,96.3827,96.7141,97.0434,97.3704,97.6954,98.0182,98.3389,98.6575,98.9739,99.2882,99.6005,99.9107,100.2189,100.525,100.8291,101.1313,101.4315,101.7299,102.0264,102.3212,102.6144,102.9059,103.1958,103.4842,103.7711,104.0565,104.3406,104.6233,104.9046,105.1846,105.4633,105.7406,106.0167,106.2915,106.5649,106.8371,107.1079,107.3775,107.6457,107.9127,108.1783,108.4427,108.7059,108.9678,109.2285,109.488,109.7464],"s":[0.0379,0.0369,0.03641,0.03602,0.0357,0.03543,0.03521,0.03503,0.03487,0.03475,0.03464,0.03455,0.03449,0.03444,0.03441,0.0344,0.0344,0.03441,0.03443,0.03447,0.03451,0.03456,0.03462,0.03469,0.03476,0.03484,0.03493,0.03501,0.03511,0.0352,0.0353,0.0354,0.0355,0.0356,0.03571,0.03582,0.03592,0.03603,0.03614,0.03625,0.03636,0.03648,0.03659,0.0367,0.03681,0.03692,0.03704,0.03715,0.03726,0.03767,0.03778,0.03789,0.038,0.03811,0.03821,0.03832,0.03843,0.03853,0.03864,0.03874,0.03884,0.03894,0.03904,0.03914,0.03924,0.03933,0.03943,0.03952,0.03961,0.03971,0.0398,0.03989,0.03997,0.04006,0.04015,0.04023,0.04032,0.0404,0.04048,0.04056,0.04064,0.04072,0.0408,0.04088,0.04095,0.04103,0.04111,0.04118,0.04126,0.04133,0.0414,0.04147,0.04155,0.04162,0.04169,0.04176,0.04183,0.0419,0.04197,0.04203,0.0421,0.04217,0.04224,0.0423,0.04237,0.04243,0.0425,0.04256,0.04262,0.04269,0.04275,0.04281,0.04287,0.04294,0.043,0.04306,0.04312,0.04318,0.04324,0.0433,0.04336,0.04342,0.04348,0.04354]}}};
+
+var TYPES = ['حركي','كلامي','مهارة'];
+var AGE_LBL = {a:'٠ لـ٦ شهور', b:'٦ لـ١٢ شهر', c:'١٢ لـ٢٤ شهر', d:'٢٤ لـ٣٦ شهر'};
+var age = 'a', view = 'today';
+
+function pad(n){ return (n<10?'0':'')+n; }
+function dateKey(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function dayNum(d){ return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000); }
+var MEM = {};
+function store(key, val){
+  try{
+    if(val === undefined){ var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }
+    localStorage.setItem(key, JSON.stringify(val)); return val;
+  }catch(e){
+    if(val === undefined){ return (key in MEM) ? MEM[key] : null; }
+    MEM[key] = val; return val;
+  }
+}
+function toAr(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+
+/* ---------- التفضيلات ---------- */
+function prefKey(a){ return 'dlnk2:pref:' + a; }
+function getPrefs(a){
+  var p = store(prefKey(a));
+  if(!p || typeof p !== 'object') p = {};
+  if(!p.dis) p.dis = [];
+  if(!p.like) p.like = {};
+  if(!p.seen) p.seen = {};
+  if(!p.seenQ) p.seenQ = {};
+  return p;
+}
+function savePrefs(a, p){ store(prefKey(a), p); }
+
+/* ---------- اختيار أنشطة اليوم ---------- */
+var picks = {};
+
+function candidates(a, type, pf){
+  var pool = POOL[a], out = [];
+  for(var i=0;i<pool.length;i++){
+    if(pool[i][0] === type && pf.dis.indexOf(i) === -1) out.push(i);
+  }
+  return out;
+}
+function pickOne(a, type, dn, pf){
+  var cand = candidates(a, type, pf);
+  if(!cand.length) return null;
+  var best = null, bestScore = Infinity;
+  for(var k=0;k<cand.length;k++){
+    var i = cand[k], s;
+    if(pf.seen[i] === undefined){ s = -1000000; }
+    else if(pf.like[i] !== undefined && (dn - pf.seen[i]) >= 7){ s = pf.seen[i] - 100000; }
+    else { s = pf.seen[i]; }
+    if(s < bestScore){ bestScore = s; best = i; }
+  }
+  pf.seen[best] = dn;
+  savePrefs(a, pf);
+  return best;
+}
+function pickKey(a, dk){ return 'dlnk2:pick:' + a + ':' + dk; }
+function todayPicks(a, dn, dk){
+  var p = picks[a];
+  if(p && p.dk === dk) return p;
+  var saved = store(pickKey(a, dk));
+  if(saved && typeof saved === 'object' && saved[TYPES[0]] !== undefined){
+    picks[a] = {dk:dk, items:saved};
+    return picks[a];
+  }
+  var pf = getPrefs(a), items = {};
+  for(var i=0;i<TYPES.length;i++){ items[TYPES[i]] = pickOne(a, TYPES[i], dn, pf); }
+  store(pickKey(a, dk), items);
+  picks[a] = {dk:dk, items:items};
+  return picks[a];
+}
+function repick(a, type){
+  var now = new Date(), pf = getPrefs(a);
+  var dn = dayNum(now), dk = dateKey(now);
+  var p = todayPicks(a, dn, dk);
+  p.items[type] = pickOne(a, type, dn, pf);
+  store(pickKey(a, dk), p.items);
+}
+
+/* ---------- سجل «عملناها» ---------- */
+function recKey(a, dk){ return 'dlnk1:' + a + ':' + dk; }
+function getRec(a, dk){ return store(recKey(a, dk)) || {done:[]}; }
+function setDone(a, dk, idx){
+  var r = getRec(a, dk);
+  if(r.done.indexOf(idx) === -1) r.done.push(idx);
+  store(recKey(a, dk), r);
+}
+function streak(a, fromDate){
+  var n = 0, d = new Date(fromDate.getTime());
+  for(var k=0; k<400; k++){
+    var r = store(recKey(a, dateKey(d)));
+    if(r && r.done && r.done.length){ n++; d.setDate(d.getDate()-1); } else break;
+  }
+  return n;
+}
+function streakText(n){
+  if(n === 2) return 'يومين ورا بعض';
+  if(n >= 3 && n <= 10) return toAr(n) + ' أيام ورا بعض';
+  return toAr(n) + ' يوم ورا بعض';
+}
+
+/* ---------- جدولها ---------- */
+function getSched(){
+  var s = store('dlnk2:sched');
+  if(!s || !s.wake || !s.sleep) return null;
+  return s;
+}
+function hm(v){
+  if(!v) return null;
+  var p = String(v).split(':');
+  if(p.length !== 2) return null;
+  var h = parseInt(p[0],10), m = parseInt(p[1],10);
+  if(isNaN(h) || isNaN(m)) return null;
+  return h*60 + m;
+}
+function fmtHM(min){
+  min = ((min % 1440) + 1440) % 1440;
+  var h = Math.floor(min/60), m = min % 60;
+  var ap = h < 12 ? 'ص' : 'م';
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  return toAr(h12) + ':' + toAr(m < 10 ? '0'+m : m) + ap;
+}
+function suggest(type){
+  var s = getSched(); if(!s) return null;
+  var w = hm(s.wake), sl = hm(s.sleep), np = hm(s.nap);
+  if(w === null || sl === null) return null;
+  var dur = sl > w ? sl - w : (1440 - w + sl);
+  if(type === 'حركي') return {t: fmtHM(w + 60), why:'بعد الصحيان'};
+  if(type === 'كلامي') return {t: fmtHM(sl - 60), why:'قبل النوم'};
+  if(type === 'مهارة') return np !== null ? {t: fmtHM(np + 45), why:'بعد القيلولة'} : {t: fmtHM(w + Math.round(dur/2)), why:'وسط اليوم'};
+  return null;
+}
+
+/* ---------- بناء العناصر ---------- */
+function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function srcLine(key){
+  var w = el('div','src');
+  w.appendChild(document.createTextNode('المصدر: ' + LBL[key] + ' · '));
+  var a = el('a', null, 'الرابط');
+  a.href = SRC[key]; a.target = '_blank'; a.rel = 'noopener';
+  w.appendChild(a);
+  return w;
+}
+
+
+function pickQuick(a, dn, mark){
+  var pool = POOL[a], pf = getPrefs(a);
+  var cand = [];
+  for(var i=0;i<pool.length;i++){ if(pool[i][4] === 1 && pf.dis.indexOf(i) === -1) cand.push(i); }
+  if(!cand.length){ for(var j=0;j<pool.length;j++){ if(pf.dis.indexOf(j) === -1) cand.push(j); } }
+  if(!cand.length) return null;
+  var best = cand[0], bs = Infinity;
+  for(var k=0;k<cand.length;k++){
+    var idx = cand[k], sc = (pf.seenQ[idx] === undefined) ? -1000000 : pf.seenQ[idx];
+    if(sc < bs){ bs = sc; best = idx; }
+  }
+  if(mark !== false){ pf.seenQ[best] = dn; savePrefs(a, pf); }
+  return best;
+}
+
+/* ---------- لحظات ---------- */
+function getMoments(){
+  var m = store('dlnk2:moments');
+  return Array.isArray(m) ? m : [];
+}
+function renderMoments(){
+  var list = document.getElementById('mList');
+  list.innerHTML = '';
+  var ms = getMoments().slice();
+  ms.sort(function(x, y){
+    if(x.d !== y.d) return x.d < y.d ? 1 : -1;
+    return (y.ts || 0) - (x.ts || 0);
+  });
+  if(!ms.length){
+    var empty = el('p','tiny','لسه مفيش لحظات. أول لحظة بتتكتب هنا بتفضل محفوظة على الجهاز ده.');
+    list.appendChild(empty);
+    return;
+  }
+  ms.forEach(function(m){
+    var li = el('div','mitem');
+    li.appendChild(el('div','mt', m.t));
+    var d = new Date(m.d + 'T12:00:00');
+    var txt = isNaN(d.getTime()) ? m.d : d.toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'});
+    li.appendChild(el('div','md', txt));
+    var del = el('button','mini no','امسحيها');
+    del.type = 'button';
+    del.addEventListener('click', function(){
+      var all = getMoments().filter(function(x){ return !(x.ts === m.ts && x.t === m.t && x.d === m.d); });
+      store('dlnk2:moments', all);
+      renderMoments();
+    });
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+function addMoment(){
+  var t = document.getElementById('mText').value.trim();
+  var d = document.getElementById('mDate').value;
+  if(!t) { document.getElementById('mText').focus(); return; }
+  if(!d) d = dateKey(new Date());
+  var all = getMoments();
+  all.push({t:t, d:d, ts:Date.now()});
+  store('dlnk2:moments', all);
+  document.getElementById('mText').value = '';
+  renderMoments();
+}
+
+/* ---------- جدول اليوم ---------- */
+
+/* ---------- التنقل ---------- */
+
+
+
+/* ---------- المراحل ---------- */
+var openStages = {};
+
+function getActiveStage(){ var k = store('dlnk2:stage'); return (k && typeof k === 'string') ? k : null; }
+function stageByKey(k){
+  for(var i=0;i<STAGES.length;i++) if(STAGES[i].k === k) return STAGES[i];
+  return null;
+}
+function stageSources(st){
+  var w = el('div','srcs');
+  w.appendChild(document.createTextNode('المصادر: '));
+  st.src.forEach(function(k, i){
+    if(i) w.appendChild(document.createTextNode(' · '));
+    var a = el('a', null, SLBL[k]);
+    a.href = SSRC[k]; a.target = '_blank'; a.rel = 'noopener';
+    w.appendChild(a);
+  });
+  return w;
+}
+
+
+/* ---------- حالة اليوم ---------- */
+var MOODS = [
+  ['good','تمام','كفاية. خدي الليلة لنفسك.'],
+  ['mid','نص نص','خدي حاجة واحدة بس من التلاتة.'],
+  ['bad','وقعنا','امبارح مش بيحسب. بكرة فيه ٣ تانيين.'],
+  ['idk','مش عارفة','خلينا نبدأ بواحدة.']
+];
+function moodKey(dk){ return 'dlnk3:mood:' + dk; }
+function getMood(dk){ return store(moodKey(dk)); }
+function renderMood(){
+  var box = document.getElementById('moodBox');
+  if(!box) return;
+  var dk = dateKey(new Date());
+  var cur = getMood(dk);
+  box.innerHTML = '';
+  if(!cur){
+    box.appendChild(el('div','mq','النهاردة كان إزاي؟'));
+    var row = el('div','mopts');
+    MOODS.forEach(function(m){
+      var b = el('button','mopt', m[1]);
+      b.type = 'button';
+      b.addEventListener('click', function(){ setMood(m[0]); });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  } else {
+    var m = null;
+    MOODS.forEach(function(x){ if(x[0] === cur) m = x; });
+    if(!m) m = MOODS[3];
+    box.appendChild(el('div','mresp', m[2]));
+    var ch = el('button','mchange','غيّري');
+    ch.type = 'button';
+    ch.addEventListener('click', function(){ store(moodKey(dk), null); try{ localStorage.removeItem(moodKey(dk)); }catch(e){} renderMood(); });
+    box.appendChild(ch);
+  }
+}
+
+/* ---------- حاجة واحدة بس ---------- */
+function singleKey(dk){ return 'dlnk3:single:' + dk; }
+function isSingle(dk){ return store(singleKey(dk)) === 1; }
+function setSingle(on){
+  var dk = dateKey(new Date());
+  store(singleKey(dk), on ? 1 : 0);
+  renderToday();
+}
+
+/* ---------- دفتر الأم ---------- */
+function getDiary(){
+  var d = store('dlnk3:diary');
+  return Array.isArray(d) ? d : [];
+}
+function saveDiaryLine(){
+  var inp = document.getElementById('dText');
+  var t = inp.value.trim();
+  if(!t) { inp.focus(); return; }
+  var dk = dateKey(new Date());
+  var all = getDiary().filter(function(x){ return x.d !== dk; });
+  all.push({d:dk, t:t, ts:Date.now()});
+  store('dlnk3:diary', all);
+  inp.value = '';
+  renderDiary();
+}
+function renderDiary(){
+  var list = document.getElementById('dList');
+  if(!list) return;
+  list.innerHTML = '';
+  var all = getDiary().slice().sort(function(a,b){
+    if(a.d !== b.d) return a.d < b.d ? 1 : -1;
+    return (b.ts||0) - (a.ts||0);
+  });
+  var note = document.getElementById('dNote');
+  var today = dateKey(new Date());
+  var mine = null;
+  getDiary().forEach(function(x){ if(x.d === today) mine = x; });
+  if(note){
+    if(mine){ note.hidden = false; note.textContent = 'عندك سطر للنهاردة. لو كتبتي سطر جديد، هيستبدله.'; }
+    else { note.hidden = true; }
+  }
+  if(!all.length){
+    list.appendChild(el('p','tiny','لسه مفيش سطور. سطر واحد في اليوم، وبيتعرض هنا من الأحدث.'));
+    return;
+  }
+  all.forEach(function(x){
+    var li = el('div','ditem');
+    li.appendChild(el('div','dt', x.t));
+    var d = new Date(x.d + 'T12:00:00');
+    li.appendChild(el('div','dd', isNaN(d.getTime()) ? x.d : d.toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'})));
+    list.appendChild(li);
+  });
+}
+
+/* ---------- منحنى النمو ---------- */
+function gkey(){ return 'dlnk3:growth'; }
+function getGrowth(){ return store(gkey()) || {}; }
+function fillGrowthForm(){
+  var g = getGrowth();
+  var setv = function(id, v){ var e = document.getElementById(id); if(e && v != null) e.value = v; };
+  setv('gDob', g.dob); setv('gH', g.h); setv('gW', g.w);
+  if(g.sex){ var s = document.getElementById('gSex'); if(s) s.value = g.sex; }
+  if(g.dob && g.h && g.w) showGrowth(g);
+}
+function lmsAt(ind, sex, days){
+  var t = WHO[ind][sex];
+  var pos = days / WHO.step;
+  var i = Math.floor(pos);
+  if(i < 0) i = 0;
+  var last = t.l.length - 1;
+  if(i > last) i = last;
+  var j = Math.min(i + 1, last);
+  var f = (i === last) ? 0 : (pos - i);
+  return {
+    l: t.l[i] + (t.l[j] - t.l[i]) * f,
+    m: t.m[i] + (t.m[j] - t.m[i]) * f,
+    s: t.s[i] + (t.s[j] - t.s[i]) * f
+  };
+}
+function zscore(x, p){
+  if(!(x > 0) || !(p.m > 0)) return null;
+  if(Math.abs(p.l) < 1e-9) return Math.log(x / p.m) / p.s;
+  return (Math.pow(x / p.m, p.l) - 1) / (p.l * p.s);
+}
+function normCdf(z){
+  var t = 1 / (1 + 0.2316419 * Math.abs(z));
+  var d = 0.3989423 * Math.exp(-z * z / 2);
+  var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+function pctText(z){
+  if(z === null) return '—';
+  var p = normCdf(z) * 100;
+  if(p < 0.1) p = 0.1;
+  if(p > 99.9) p = 99.9;
+  return toAr(p.toFixed(1).replace(/\.0$/, ''));
+}
+function showGrowth(g){
+  var box = document.getElementById('gOut');
+  if(!box) return;
+  box.innerHTML = '';
+  var dob = new Date(g.dob + 'T00:00:00');
+  if(isNaN(dob.getTime())) return;
+  var days = Math.floor((Date.now() - dob.getTime()) / 86400000);
+  if(days < 0){ box.appendChild(el('p','gmsg','تاريخ الميلاد بعد النهاردة.')); return; }
+  if(days > 1856){ box.appendChild(el('p','gmsg','المعيار ده بيغطي من الميلاد لحد ٥ سنين بس.')); return; }
+  var sex = (g.sex === 'f') ? '2' : '1';
+  var h = parseFloat(g.h), w = parseFloat(g.w);
+  var rows = [];
+  if(w > 0){
+    var zw = zscore(w, lmsAt('wfa', sex, days));
+    rows.push(['الوزن للعمر', pctText(zw)]);
+  }
+  if(h > 0){
+    var zh = zscore(h, lmsAt('lfa', sex, days));
+    rows.push(['الطول للعمر', pctText(zh)]);
+  }
+  if(!rows.length) return;
+  var tbl = el('div','grows');
+  rows.forEach(function(r){
+    var line = el('div','grow');
+    line.appendChild(el('span','gk', r[0]));
+    line.appendChild(el('span','gv', 'المئين ' + r[1]));
+    tbl.appendChild(line);
+  });
+  box.appendChild(tbl);
+  box.appendChild(el('p','gmsg','ده مؤشر إحصائي مبني على معايير منظمة الصحة العالمية، ومش تشخيص. أي قلق على النمو أو الوزن لازم يتراجع مع الطبيب.'));
+}
+
+
+
+/* ---------- أنشطة مؤجلة ---------- */
+
+/* ================= v3 ================= */
+
+/* ---------- جملة اليوم ---------- */
+var DAILY = [
+ 'النهاردة عدّى خلاص. سيبيها وراكي.',
+ 'لو عملتي حاجة واحدة بس، يبقى كفاية.',
+ 'في أيام بتعدّي من غير ما تعملي حاجة. وده عادي.',
+ 'حاجات كتير عملتيها ومحدش شافها. ودي بالظبط اللي بتمشي الدنيا.',
+ 'تعبك مش مبالغ فيه. إنتي بتعملي حاجة صعبة.',
+ 'مش لازم تكوني مبسوطة عشان تكوني كويسة.',
+ 'لو عيطتي شوية، ده مش ضعف.',
+ 'إيدك اللي بتغيّري الحفاضة دي بتعمل حاجة كبيرة.',
+ 'اللي بتديه ليها مش بيتحسب بالساعات، بيتحسب بالحضور.',
+ 'لو حسّيتي إنك مش قادرة، اطلبي إيد تساعد. ده ذكاء مش ضعف.',
+ 'نومك الناقص مش تقصير منك. دي مرحلة.',
+ 'الطفل مش محتاج حد كامل. محتاج حد موجود.',
+ 'لو يومك اتقسّم على حاجات صغيرة، يبقى إنتي عملتي حاجات صغيرة كتير.',
+ 'مش كل حاجة لازم تتعمل النهاردة.',
+ 'حاجة واحدة خلصت صح، وده مش رقم وحش.',
+ 'مش لازم تشرحي لحد إنتي تعبانة قد إيه عشان تعبك يبقى حقيقي.',
+ 'في لحظات هتحسي إنك مش عارفة. كتير من الأمهات بتحس كده في الأول.',
+ 'مش مطلوب منك تصبري ١٠٠٪. مطلوب إنك تكمّلي.',
+ 'البكاء بتاعها مش تقييم ليكي.',
+ 'لو نسيتي حاجة، هتتعمل بكرة.',
+ 'جسمك لسه بيرجع لحاله. ادّيه وقت.',
+ 'لو حطيتي حد للزيارات، ده مش وقاحة. ده حماية.',
+ 'الكلام مع نفسك بلطف شغل، مش رفاهية.',
+ 'مش كل دمعة وراها سبب كبير.',
+ 'ساعة نوم خدتيها النهاردة = إنجاز.',
+ 'لو الطبخ ماحصلش، السندوتش حلو برضه.',
+ 'إنتي بتتعلمي وهي بتتعلم. كلكم جداد على الحكاية دي.',
+ 'مش مطلوب منك تحبي كل لحظة.',
+ 'اللي فات مش هيتصلح بالعتاب. سيبيه.',
+ 'خمس دقايق قاعدة من غير ما تعملي حاجة مش تضييع وقت.',
+ 'مش محتاجة تثبتي لحد إنك تعبانة.',
+ 'في يوم وحش، خلّي هدفك أصغر: «أعدّي اليوم».',
+ 'حد يساعدك في حاجة صغيرة مش بينقص منك.',
+ 'الحاجات اللي بتتعمل من غير ما حد يشوف هي اللي بتمشي البيت.',
+ 'مش لازم تفهمي كل حاجة دلوقتي.',
+ 'إنتي مش آلة. لو تعبتي، ارتاحي.',
+ 'لو ضحكتي النهاردة، ده حقيقي. ولو ماضحكتيش، ده حقيقي برضه.',
+ 'في ناس كتير مشيت نفس الطريق وسألت نفس السؤال.',
+ 'مش كل بكية محتاجة حل. بعضها محتاج إنك تسيبيها تحصل.',
+ 'جملة «مش عارفة» مش عيب. هي بداية السؤال الصح.',
+ 'مهما كان اليوم طويل، في آخره نوم. وده خلاص.',
+ 'لو حسّيتي إنك بتعملي نفس الحاجة كل يوم، فده لأن الحاجة دي مهمة.',
+ 'اللي بتعمليه النهاردة هيتنسى بكرة. وده طبيعي ومش مشكلة.',
+ 'مش محتاجة تكوني واثقة في كل قرار. اختاري وكمّلي.',
+ 'حد يسمعك من غير ما يحكم حاجة تستاهل تطلبيها.',
+ 'الحب مش دايمًا إحساس كبير. ساعات هو إنك تقومي وتعملي حاجة.',
+ 'الصبر مش صفة بتتولد بيها. هو حاجة بتتعمل كل يوم من جديد.',
+ 'لو حاسّة إنك بتتأخري، فكري في كل حاجة عدّيتها من أول السنة.',
+ 'الطفل بيكبر وهو بيتفرج عليكي، مش على قايمة إنجازاتك.',
+ 'مش كل يوم محتاج يكون له معنى. بعض الأيام بتعدّي وخلاص.',
+ 'لو اتكلمتي عن تعبك، ده مش شكوى. ده أول خطوة.',
+ 'مفيش حد بيشوف الجزء ده من اليوم. بس هو موجود، وإنتي فيه.'
+];
+
+function rnd(n){ return Math.floor(Math.random() * n); }
+function shuffled(n){
+  var a = [], i, j, t;
+  for(i = 0; i < n; i++) a.push(i);
+  for(j = a.length - 1; j > 0; j--){ i = rnd(j + 1); t = a[j]; a[j] = a[i]; a[i] = t; }
+  return a;
+}
+function dailyLine(){
+  var dk = dateKey(new Date());
+  var st = store('dlnk3:daily');
+  if(!st || !st.order || st.order.length !== DAILY.length){
+    st = {order: shuffled(DAILY.length), i: -1, day: '', last: -1};
+  }
+  if(st.day !== dk){
+    st.i = st.i + 1;
+    if(st.i >= st.order.length){
+      var prev = st.order[st.order.length - 1];
+      st.order = shuffled(DAILY.length);
+      if(st.order[0] === prev && st.order.length > 1){
+        var t = st.order[0];
+        st.order[0] = st.order[st.order.length - 1];
+        st.order[st.order.length - 1] = t;
+      }
+      st.i = 0;
+    }
+    st.day = dk;
+    st.last = st.order[st.i];
+    store('dlnk3:daily', st);
+  }
+  return DAILY[st.order[st.i]];
+}
+function renderDaily(){
+  var t = document.getElementById('dailyText');
+  if(t) t.textContent = dailyLine();
+}
+
+/* ---------- التطعيمات ---------- */
+var VAX = [
+ {age:'أول ٢٤ ساعة', items:[
+   ['hepb0','كبدي ب — جرعة الميلاد','الالتهاب الكبدي الفيروسي B · حقنة عضل في الفخذ الأيمن']
+ ]},
+ {age:'أول شهر', items:[
+   ['bcg','بي سي جي (BCG)','الدرن · حقنة تحت الجلد في الكتف الشمال'],
+   ['opv0','سابين — الجرعة الصفرية','شلل الأطفال الفموي · نقطتين بالفم']
+ ]},
+ {age:'شهرين', items:[
+   ['opv1','سابين — الجرعة الأولى','شلل الأطفال الفموي · نقطتين بالفم'],
+   ['penta1','الطعم الخماسي — الجرعة الأولى','دفتيريا + تيتانوس + سعال ديكي + كبدي ب + إنفلونزا مستدمية (Hib) · حقنة عضل في الفخذ الأيمن'],
+   ['ipv1','سولك — الجرعة الأولى','شلل الأطفال بالحقن · حقنة عضل في الفخذ الشمال']
+ ]},
+ {age:'٤ شهور', items:[
+   ['opv2','سابين — الجرعة الثانية','شلل الأطفال الفموي · نقطتين بالفم'],
+   ['penta2','الطعم الخماسي — الجرعة الثانية','حقنة عضل في الفخذ الأيمن'],
+   ['ipv2','سولك — الجرعة الثانية','شلل الأطفال بالحقن · حقنة عضل في الفخذ الشمال']
+ ]},
+ {age:'٦ شهور', items:[
+   ['opv3','سابين — الجرعة الثالثة','شلل الأطفال الفموي · نقطتين بالفم'],
+   ['penta3','الطعم الخماسي — الجرعة الثالثة','حقنة عضل في الفخذ الأيمن'],
+   ['ipv3','سولك — الجرعة الثالثة','شلل الأطفال بالحقن · حقنة عضل في الفخذ الشمال']
+ ]},
+ {age:'٩ شهور', items:[
+   ['opv4','سابين — الجرعة الرابعة','شلل الأطفال الفموي · نقطتين بالفم']
+ ]},
+ {age:'سنة', items:[
+   ['opv5','سابين — الجرعة الخامسة','شلل الأطفال الفموي · نقطتين بالفم'],
+   ['mmr1','MMR — جرعة السنة','الحصبة والنكاف والحصبة الألماني · حقنة تحت الجلد في الذراع اليمين']
+ ]},
+ {age:'١٨ شهر', items:[
+   ['opv6','سابين — الجرعة المنشطة','شلل الأطفال الفموي · نقطتين بالفم'],
+   ['mmr2','MMR — الجرعة المنشطة','حقنة تحت الجلد في الذراع اليمين'],
+   ['dtp','الثلاثي البكتيري — الجرعة المنشطة','دفتيريا + تيتانوس + سعال ديكي · حقنة عضل في الفخذ الشمال']
+ ]}
+];
+
+function vaxState(){ return store('dlnk3:vax') || {}; }
+function fmtDate(iso){
+  if(!iso) return '';
+  var p = String(iso).split('-');
+  if(p.length !== 3) return iso;
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  try{ return d.toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'}); }
+  catch(e){ return iso; }
+}
+function toggleVax(id){
+  var s = vaxState();
+  if(s[id]) delete s[id]; else s[id] = dateKey(new Date());
+  store('dlnk3:vax', s);
+  renderVax();
+  renderFile();
+}
+function renderVax(){
+  var box = document.getElementById('vaxList');
+  if(!box) return;
+  box.innerHTML = '';
+  var s = vaxState();
+  VAX.forEach(function(g){
+    var card = el('div','vaxgrp');
+    card.appendChild(el('h3', null, g.age));
+    g.items.forEach(function(it, n){
+      var row = el('div','vaxrow' + (n === 0 ? ' first' : ''));
+      var b = el('button','vaxbox','✓');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', s[it[0]] ? 'true' : 'false');
+      b.setAttribute('aria-label', 'تم — ' + it[1]);
+      b.addEventListener('click', function(){ toggleVax(it[0]); });
+      row.appendChild(b);
+      var t = el('div','vaxtxt');
+      t.appendChild(el('div','vaxname', it[1]));
+      t.appendChild(el('div','vaxmeta', it[2]));
+      if(s[it[0]]) t.appendChild(el('div','vaxdate','تم · ' + fmtDate(s[it[0]])));
+      row.appendChild(t);
+      card.appendChild(row);
+    });
+    box.appendChild(card);
+  });
+}
+
+/* ---------- الملف الطبي ---------- */
+function getFileData(){ return store('dlnk3:file') || {}; }
+function fillFileForm(){
+  var f = getFileData();
+  var map = {fW:'w', fH:'h', fD:'d', fAll:'allergy', fMed:'meds', fNote:'note'};
+  Object.keys(map).forEach(function(id){
+    var n = document.getElementById(id);
+    if(n) n.value = f[map[id]] || '';
+  });
+}
+function normNum(v){
+  var ar = '٠١٢٣٤٥٦٧٨٩', fa = '۰۱۲۳۴۵۶۷۸۹';
+  return String(v || '').replace(/[٠-٩]/g, function(d){ return String(ar.indexOf(d)); })
+    .replace(/[۰-۹]/g, function(d){ return String(fa.indexOf(d)); })
+    .replace(/[٫،,]/g, '.').trim();
+}
+function saveFile(){
+  var g = function(id){ var n = document.getElementById(id); return n ? n.value.trim() : ''; };
+  var f = {w:normNum(g('fW')), h:normNum(g('fH')), d:g('fD'), allergy:g('fAll'), meds:g('fMed'), note:g('fNote'), at: dateKey(new Date())};
+  store('dlnk3:file', f);
+  renderFile();
+  var n = document.getElementById('fNote2');
+  if(n){ n.hidden = false; n.textContent = 'اتحفظ.'; }
+}
+function renderFile(){
+  var box = document.getElementById('fSummary');
+  if(!box) return;
+  var f = getFileData(), s = vaxState();
+  box.innerHTML = '';
+  box.appendChild(el('h2', null, 'ملف الطفل'));
+  var rows = [
+    ['آخر وزن', f.w ? toAr(f.w) + ' كجم' : ''],
+    ['آخر طول', f.h ? toAr(f.h) + ' سم' : ''],
+    ['تاريخ القياس', f.d ? fmtDate(f.d) : ''],
+    ['حساسية', f.allergy || ''],
+    ['أدوية', f.meds || ''],
+    ['ملاحظات', f.note || '']
+  ];
+  var any = false;
+  rows.forEach(function(r){
+    if(!r[1]) return;
+    any = true;
+    var row = el('div','frow');
+    row.appendChild(el('span','fk', r[0]));
+    row.appendChild(el('span','fv', r[1]));
+    box.appendChild(row);
+  });
+  var done = [];
+  VAX.forEach(function(g){
+    g.items.forEach(function(it){
+      if(s[it[0]]) done.push({name: it[1], date: s[it[0]]});
+    });
+  });
+  done.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  if(any || done.length){
+    var h = el('h2', null, 'التطعيمات اللي تمت');
+    h.style.margin = '18px 0 4px';
+    h.style.fontSize = '16px';
+    box.appendChild(h);
+  }
+  if(!done.length && any){
+    box.appendChild(el('p','gmsg','لسه مفيش تطعيمات متعلّمة في «التطعيمات».'));
+  } else if(done.length){
+    done.forEach(function(d){
+      var line = el('div','fvac');
+      line.appendChild(document.createTextNode(d.name + ' '));
+      var sp = el('span','fd', '· ' + fmtDate(d.date));
+      line.appendChild(sp);
+      box.appendChild(line);
+    });
+  }
+  if(!any && !done.length){
+    box.appendChild(el('p','gmsg','املا الخانات تحت، وكل حاجة هتظهر هنا عشان توريها للدكتور.'));
+  }
+}
+function toggleVisit(){
+  var on = document.body.classList.toggle('visit');
+  document.getElementById('visitBtn').style.display = on ? 'none' : 'block';
+  document.getElementById('visitOff').style.display = on ? 'block' : 'none';
+  if(on){ renderFile(); window.scrollTo(0,0); }
+}
+
+/* ================= v4 ================= */
+var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function $(id){ return document.getElementById(id); }
+function btn(cls, txt, fn){ var b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
+
+/* ---------- الملف الشخصي والعمر ---------- */
+var BAND_MONTHS = {a:3, b:9, c:18, d:30};
+function getProfile(){ return store('dlnk4:profile') || {}; }
+function getDob(){ return getGrowth().dob || ''; }
+function parseDay(iso){
+  var p = String(iso || '').split('-');
+  if(p.length !== 3) return null;
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return isNaN(d.getTime()) ? null : d;
+}
+function monthsBetween(dob, now){
+  var m = (now.getFullYear() - dob.getFullYear()) * 12 + now.getMonth() - dob.getMonth();
+  if(now.getDate() < dob.getDate()){
+    /* آخر الشهر: اللي مولود يوم ٣١ بيكمّل شهره آخر يوم في الشهور القصيرة */
+    var last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    if(now.getDate() !== last) m--;
+  }
+  return m;
+}
+function dobMonths(){
+  var d = parseDay(getDob());
+  if(!d) return null;
+  var m = monthsBetween(d, new Date());
+  return m < 0 ? null : m;
+}
+function ageMonths(){ var m = dobMonths(); return m === null ? BAND_MONTHS[age] : m; }
+function bandFor(m){ return m < 6 ? 'a' : m < 12 ? 'b' : m < 24 ? 'c' : 'd'; }
+function resolveAge(){
+  var m = dobMonths(), p = getProfile();
+  age = m !== null ? bandFor(m) : (POOL[p.band] ? p.band : 'a');
+}
+function monthsText(m){
+  if(m < 1) return 'أقل من شهر';
+  if(m === 1) return 'شهر';
+  if(m === 2) return 'شهرين';
+  if(m === 12) return 'سنة';
+  if(m === 24) return 'سنتين';
+  if(m === 36) return '٣ سنين';
+  if(m > 36){ var y = Math.floor(m/12); return 'أكبر من ' + toAr(y) + ' سنين'; }
+  return toAr(m) + (m <= 10 ? ' شهور' : ' شهر');
+}
+function childWord(){ return getGrowth().sex === 'm' ? 'ابنك' : 'بنتك'; }
+function renderWho(){
+  var m = dobMonths();
+  $('whoText').textContent = childWord() + ' · ' + (m === null ? AGE_LBL[age] : monthsText(m));
+}
+
+/* ---------- رسالة بتراجع ---------- */
+var toastT = null;
+function toast(msg, undo){
+  var t = $('toast');
+  t.innerHTML = '';
+  t.appendChild(el('span', null, msg));
+  if(undo) t.appendChild(btn('', 'تراجع', function(){ t.hidden = true; undo(); }));
+  t.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.hidden = true; }, 7000);
+}
+
+/* ---------- المؤجل بيرجع بعد أسبوعين ---------- */
+var DEFER_DAYS = 14;
+function expireDeferred(a){
+  var p = getPrefs(a), dn = dayNum(new Date()), ch = false;
+  if(!p.disAt) p.disAt = {};
+  p.dis = p.dis.filter(function(i){
+    if(p.disAt[i] === undefined){ p.disAt[i] = dn; ch = true; return true; }
+    if(dn - p.disAt[i] < DEFER_DAYS) return true;
+    delete p.disAt[i]; delete p.seen[i]; delete p.seenQ[i];
+    ch = true;
+    return false;
+  });
+  if(ch) savePrefs(a, p);
+}
+function undefer(a, idx){
+  var p = getPrefs(a);
+  p.dis = p.dis.filter(function(i){ return i !== idx; });
+  if(p.disAt) delete p.disAt[idx];
+  savePrefs(a, p);
+}
+function deferItem(a, type, idx){
+  var p = getPrefs(a), dk = dateKey(new Date());
+  if(p.dis.indexOf(idx) === -1) p.dis.push(idx);
+  if(!p.disAt) p.disAt = {};
+  p.disAt[idx] = dayNum(new Date());
+  savePrefs(a, p);
+  repick(a, type);
+  renderToday();
+  toast('هترجع لك بعد أسبوعين.', function(){
+    undefer(a, idx);
+    var tp = todayPicks(a, dayNum(new Date()), dk);
+    tp.items[type] = idx;
+    store(pickKey(a, dk), tp.items);
+    focusType = type;
+    renderToday();
+  });
+}
+function restoreItem(a, idx){
+  undefer(a, idx);
+  var p = getPrefs(a);
+  delete p.seen[idx]; delete p.seenQ[idx];
+  savePrefs(a, p);
+  var now = new Date(), type = POOL[a][idx][0], tp = todayPicks(a, dayNum(now), dateKey(now));
+  if(tp.items[type] === null || tp.items[type] === undefined) repick(a, type);
+  renderDeferred();
+  renderToday();
+}
+function renderDeferred(){
+  var box = $('deferredList');
+  box.innerHTML = '';
+  var pf = getPrefs(age), dn = dayNum(new Date());
+  if(!pf.dis.length){
+    box.appendChild(el('p','gmsg','مفيش أنشطة مؤجلة. أي نشاط تقولي عليه «مش دلوقتي» هيستنى هنا، ويرجع لوحده بعد أسبوعين.'));
+    return;
+  }
+  pf.dis.forEach(function(idx){
+    var it = POOL[age][idx];
+    if(!it) return;
+    var row = el('div','defrow'), txt = el('div','deftxt');
+    var at = pf.disAt && pf.disAt[idx] !== undefined ? pf.disAt[idx] : dn;
+    var left = Math.max(1, DEFER_DAYS - (dn - at));
+    txt.appendChild(el('div','deft', it[1]));
+    txt.appendChild(el('div','defm', it[0] + ' · هترجع ' + (left === 1 ? 'بكرة' : left === 2 ? 'بعد يومين' : 'بعد ' + toAr(left) + (left <= 10 ? ' أيام' : ' يوم'))));
+    row.appendChild(txt);
+    row.appendChild(btn('mini', 'رجّعيها دلوقتي', function(){ restoreItem(age, idx); }));
+    box.appendChild(row);
+  });
+}
+
+/* ---------- المرحلة جوه اليوم ----------
+   fit: السن اللي المرحلة بتتعرض فيه الأول. min: قبله مفيش خطوة يومية.
+   skip: خطوات مشروطة أو فيها دوا، بتفضل في صفحة المرحلة بس.
+   from/to: خطوات مربوطة بسن معيّن (بالشهور). */
+var STAGE_CFG = {
+  cf:{fit:[5,13], min:6},
+  wean:{fit:[6,37], min:0, skip:[4], to:{1:12}},
+  sleep:{fit:[4,37], min:4},
+  potty:{fit:[18,37], min:18},
+  teeth:{fit:[4,25], min:0, skip:[4], from:{2:6}},
+  tantrum:{fit:[12,37], min:12},
+  picky:{fit:[7,37], min:6},
+  speech:{fit:[12,37], min:12, skip:[3]},
+  biting:{fit:[12,37], min:12},
+  nursery:{fit:[3,37], min:0}
+};
+function stageFits(k){ var f = STAGE_CFG[k].fit, m = ageMonths(); return m >= f[0] && (m < f[1] || m >= 37 && f[1] === 37); }
+function stepKey(k){ return 'dlnk4:step:' + k; }
+function getSteps(k){ var s = store(stepKey(k)) || {}; if(!Array.isArray(s.done)) s.done = []; return s; }
+function dailySteps(k){
+  var c = STAGE_CFG[k], m = ageMonths(), out = [];
+  stageByKey(k).steps.forEach(function(x, i){
+    if(c.skip && c.skip.indexOf(i) !== -1) return;
+    if(c.from && c.from[i] !== undefined && m < c.from[i]) return;
+    if(c.to && c.to[i] !== undefined && m >= c.to[i]) return;
+    out.push(i);
+  });
+  return out;
+}
+function markStep(k, i, on){
+  var s = getSteps(k);
+  s.done = s.done.filter(function(x){ return x !== i; });
+  if(on){ s.done.push(i); s.day = dateKey(new Date()); s.last = i; }
+  else { delete s.day; delete s.last; }
+  store(stepKey(k), s);
+  renderStageLine(); renderStages();
+}
+function renderStageLine(){
+  var box = $('stageLine'), k = getActiveStage(), st = k ? stageByKey(k) : null;
+  box.innerHTML = '';
+  box.hidden = !st;
+  if(!st) return;
+  var acts = el('div','sa'), more = btn('quiet', 'الجاهزية والتفاصيل', function(){ openStage(k); });
+  if(ageMonths() < STAGE_CFG[k].min){
+    box.appendChild(el('p','st', st.t));
+    box.appendChild(el('p','sx', 'لسه بدري على المرحلة دي. السن في المصادر: ' + st.age + '.'));
+  } else {
+    var s = getSteps(k), list = dailySteps(k), today = s.day === dateKey(new Date());
+    var left = list.filter(function(i){ return s.done.indexOf(i) === -1; });
+    var cur = today && list.indexOf(s.last) !== -1 ? s.last : left[0];
+    if(cur === undefined){
+      box.appendChild(el('p','st', st.t));
+      box.appendChild(el('p','sx', 'عدّيتوا على كل خطوات المرحلة.'));
+      acts.appendChild(btn('go', 'ابدأي من الأول', function(){ store(stepKey(k), {}); renderStageLine(); renderStages(); }));
+    } else {
+      box.appendChild(el('p','st', st.t + ' · خطوة ' + toAr(list.indexOf(cur) + 1) + ' من ' + toAr(list.length)));
+      box.appendChild(el('p','sx', st.steps[cur]));
+      if(today){
+        acts.appendChild(el('b', null, left.length ? '✓ تمت، واللي بعدها بكرة' : '✓ تمت، ودي كانت آخر خطوة'));
+        acts.appendChild(btn('quiet', 'تراجع', function(){ markStep(k, cur, false); }));
+      } else {
+        acts.appendChild(btn('go', 'عملناها', function(){ markStep(k, cur, true); }));
+      }
+    }
+  }
+  acts.appendChild(more);
+  box.appendChild(acts);
+}
+function openStage(k){
+  openStages = {}; openStages[k] = true;
+  go('stages');
+  var n = document.querySelector('[data-stage="' + k + '"]');
+  if(n) window.scrollTo(0, n.getBoundingClientRect().top + window.pageYOffset - 76);
+}
+function setActiveStage(k){ store('dlnk2:stage', k || ''); renderStages(); renderStageLine(); }
+function renderStages(){
+  var box = $('stageList'), active = getActiveStage();
+  box.innerHTML = '';
+  var fit = [], rest = [];
+  STAGES.forEach(function(st){ (stageFits(st.k) || st.k === active ? fit : rest).push(st); });
+  fit.sort(function(x, y){ return (y.k === active) - (x.k === active); });
+  if(fit.length) box.appendChild(el('h2','grp','مناسبة للسن دلوقتي'));
+  fit.forEach(function(st){ box.appendChild(stageCard(st, active)); });
+  if(rest.length) box.appendChild(el('h2','grp','باقي المراحل'));
+  rest.forEach(function(st){ box.appendChild(stageCard(st, active)); });
+}
+function stageCard(st, active){
+  var open = !!openStages[st.k];
+  var card = el('div','stage' + (st.k === active ? ' active' : '') + (open ? ' open' : ''));
+  card.setAttribute('data-stage', st.k);
+  var head = btn('head', null, function(){
+    var o = openStages[st.k] = !openStages[st.k];
+    card.classList.toggle('open', o);
+    head.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
+  head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var left = el('span','hcol');
+  left.appendChild(el('b', null, st.t));
+  left.appendChild(el('span','age', (st.k === active ? 'مرحلتكم دلوقتي · ' : '') + st.age));
+  head.appendChild(left);
+  var ch = el('span','chev','⌄'); ch.setAttribute('aria-hidden','true');
+  head.appendChild(ch);
+  card.appendChild(head);
+
+  var body = el('div','body'), done = getSteps(st.k).done;
+  if(st.ageNote) body.appendChild(el('p','agenote', st.ageNote));
+  function section(title, items, marks){
+    if(!items || !items.length) return;
+    body.appendChild(el('h4', null, title));
+    var ul = el('ul');
+    items.forEach(function(x, i){ ul.appendChild(el('li', marks && marks.indexOf(i) !== -1 ? 'ok' : null, x)); });
+    body.appendChild(ul);
+  }
+  section('علامات الاستعداد', st.ready);
+  section('اللي تعمليه خطوة خطوة', st.steps, done);
+  section('اللي تتجنبيه', st.avoid);
+  section('إمتى تراجعي طبيب', st.doc);
+  if(st.diff){
+    var d = el('div','split');
+    d.appendChild(el('div','sh', st.diffTitle || 'خلاف بين المصادر'));
+    st.diff.forEach(function(row){
+      var one = el('div','one');
+      one.appendChild(el('div','sh2', row[0]));
+      one.appendChild(el('p', null, row[1]));
+      var a = el('a', null, SLBL[row[2]]);
+      a.href = SSRC[row[2]]; a.target = '_blank'; a.rel = 'noopener';
+      one.appendChild(a);
+      d.appendChild(one);
+    });
+    if(st.diffNote) d.appendChild(el('p','dnote', st.diffNote));
+    body.appendChild(d);
+  }
+  body.appendChild(stageSources(st));
+  body.appendChild(btn('btn stage-btn', st.k === active ? 'شيليها من يومنا' : 'إحنا في المرحلة دي', function(){
+    if(st.k === active){ setActiveStage(''); toast('اتشالت من شاشة النهاردة.', function(){ setActiveStage(st.k); }); }
+    else { setActiveStage(st.k); toast('خطوة منها هتظهر في شاشة النهاردة.'); }
+  }));
+  card.appendChild(body);
+  return card;
+}
+
+/* ---------- النهاردة ---------- */
+var focusType = null, drawnDay = '';
+function markDone(a, idx, on){
+  var dk = dateKey(new Date());
+  if(on){ setDone(a, dk, idx); return; }
+  var r = getRec(a, dk);
+  r.done = r.done.filter(function(i){ return i !== idx; });
+  store(recKey(a, dk), r);
+}
+function memoryLine(a, now){
+  var y = new Date(now.getTime()); y.setDate(y.getDate() - 1);
+  var ry = store(recKey(a, dateKey(y))), st = streak(a, y), parts = [];
+  if(ry && ry.done && ry.done.length) parts.push('امبارح عملتوا ' + toAr(Math.min(3, ry.done.length)) + ' من ٣');
+  if(st >= 2) parts.push(streakText(st));
+  return parts.join(' · ');
+}
+function metaLine(type, single){
+  var m = el('span','meta');
+  m.appendChild(el('span', null, type));
+  var sg = single ? null : suggest(type);
+  if(sg) m.appendChild(el('span','tm', sg.t + ' · ' + sg.why));
+  return m;
+}
+/* الترتيب حسب الوقت المقترح لو المواعيد متسجلة */
+function orderedTypes(){
+  var s = getSched(); if(!s) return TYPES.slice();
+  var w = hm(s.wake), sl = hm(s.sleep), np = hm(s.nap);
+  if(w === null || sl === null) return TYPES.slice();
+  var rel = function(m){ return ((m - w) % 1440 + 1440) % 1440; };
+  var at = {'حركي':60, 'كلامي':rel(sl - 60), 'مهارة': np !== null ? rel(np + 45) : rel(sl) / 2};
+  return TYPES.slice().sort(function(x, y){ return at[x] - at[y]; });
+}
+function activityCard(idx, type, single){
+  var it = POOL[age][idx], done = getRec(age, dateKey(new Date())).done.indexOf(idx) !== -1;
+  var c = el('div','focus');
+  c.appendChild(metaLine(type, single));
+  var h = el('h2', null, it[1]); h.tabIndex = -1;
+  c.appendChild(h);
+  c.appendChild(el('p', null, it[2]));
+  c.appendChild(srcLine(it[3]));
+  if(done){
+    c.appendChild(btn('btn quiet wide', '✓ عملناها · تراجع', function(){ markDone(age, idx, false); renderToday(); }));
+    return c;
+  }
+  c.appendChild(btn('primary', 'عملناها', function(){
+    markDone(age, idx, true);
+    focusType = null;
+    renderToday();
+    var n = document.querySelector('#cards h2'); if(n) n.focus({preventScroll:true});
+    toast('اتسجلت.', function(){ markDone(age, idx, false); focusType = type; renderToday(); });
+  }));
+  if(single) return c;
+  var row = el('div','acts'), a = age;
+  var liked = getPrefs(a).like[idx] !== undefined;
+  var like = btn('quiet', liked ? '✓ عجبتنا' : 'عجبتنا', function(){
+    var p = getPrefs(a), on = p.like[idx] === undefined;
+    if(on) p.like[idx] = dayNum(new Date()); else delete p.like[idx];
+    savePrefs(a, p);
+    like.setAttribute('aria-pressed', on ? 'true' : 'false');
+    like.textContent = on ? '✓ عجبتنا' : 'عجبتنا';
+  });
+  like.setAttribute('aria-pressed', liked ? 'true' : 'false');
+  row.appendChild(like);
+  row.appendChild(btn('quiet', 'مش دلوقتي', function(){ deferItem(a, type, idx); }));
+  c.appendChild(row);
+  return c;
+}
+/* نشاط اليوم الصعب: بيتثبت طول اليوم */
+function singlePick(dn, dk){
+  var key = 'dlnk4:one:' + age + ':' + dk, v = store(key);
+  if(typeof v === 'number' && POOL[age][v] && getPrefs(age).dis.indexOf(v) === -1) return v;
+  v = pickQuick(age, dn, true);
+  if(v !== null) store(key, v);
+  return v;
+}
+function renderToday(){
+  resolveAge();
+  expireDeferred(age);
+  var now = new Date(), dn = dayNum(now), dk = dateKey(now), box = $('cards');
+  drawnDay = dk;
+  $('dateline').textContent = now.toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
+  renderWho();
+  renderStageLine();
+  box.innerHTML = '';
+  $('oldNote').hidden = !(dobMonths() !== null && dobMonths() >= 36);
+  $('singleBtn').hidden = false;
+  var single = isSingle(dk), one = single ? singlePick(dn, dk) : null;
+  if(single && one === null) single = false;
+  $('stageLine').hidden = single || !getActiveStage();
+  $('singleBtn').textContent = single ? 'رجّعي التلاتة' : 'يومك صعب؟ خليها حاجة واحدة بس';
+  if(single){
+    box.appendChild(activityCard(one, POOL[age][one][0], true));
+  } else {
+    var rec = getRec(age, dk), p = todayPicks(age, dn, dk), order = orderedTypes();
+    var has = function(t){ return p.items[t] !== null && p.items[t] !== undefined; };
+    var isDone = function(t){ return has(t) && rec.done.indexOf(p.items[t]) !== -1; };
+    var cur = focusType && has(focusType) ? focusType : order.filter(function(t){ return has(t) && !isDone(t); })[0];
+    if(cur) box.appendChild(activityCard(p.items[cur], cur, false));
+    else if(order.some(isDone)){ var ad = el('h2','alldone','خلصتوا حاجات النهاردة.'); ad.tabIndex = -1; box.appendChild(ad); $('singleBtn').hidden = true; }
+    var tiles = el('div','tiles' + (cur ? '' : ' three'));
+    order.forEach(function(t){
+      if(t === cur) return;
+      var tile;
+      if(!has(t)){
+        tile = btn('tile', null, function(){ noteTab = 'def'; go('notes'); });
+        tile.appendChild(metaLine(t, true));
+        tile.appendChild(el('b', null, 'كله مؤجل. شوفي المؤجل'));
+      } else {
+        tile = btn('tile' + (isDone(t) ? ' isdone' : ''), null, function(){
+          focusType = t; renderToday();
+          var n = document.querySelector('#cards h2'); if(n) n.focus({preventScroll:true});
+        });
+        var m = metaLine(t, isDone(t));
+        if(isDone(t)) m.appendChild(el('span', null, '✓ تمت'));
+        tile.appendChild(m);
+        tile.appendChild(el('b', null, POOL[age][p.items[t]][1]));
+      }
+      tiles.appendChild(tile);
+    });
+    box.appendChild(tiles);
+  }
+  var line = memoryLine(age, now);
+  $('memory').hidden = !line;
+  $('memory').textContent = line;
+  $('moodBox').hidden = !(now.getHours() >= 18 || getMood(dk));
+}
+function setMood(v){ store(moodKey(dateKey(new Date())), v); renderMood(); }
+
+/* ---------- الصحة ---------- */
+var VAX_MONTHS = [0, 1, 2, 4, 6, 9, 12, 18];
+function addMonths(d, m){
+  var r = new Date(d.getFullYear(), d.getMonth() + m, 1), last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+  r.setDate(Math.min(d.getDate(), last));
+  return r;
+}
+function vaxSummary(){
+  var s = vaxState(), dob = parseDay(getDob()), total = 0, done = 0, missed = 0, next = null;
+  var today = parseDay(dateKey(new Date()));
+  VAX.forEach(function(g, i){
+    var due = dob ? addMonths(dob, VAX_MONTHS[i]) : null;
+    var left = g.items.filter(function(it){ return !s[it[0]]; }).length;
+    total += g.items.length; done += g.items.length - left;
+    if(!due || !left) return;
+    if(due < today) missed += left; else if(!next) next = {g:g, due:due};
+  });
+  var out = [];
+  if(next) out.push('الجاي: ' + next.g.age + '، حوالي ' + fmtDate(dateKey(next.due)));
+  else if(done) out.push('متعلّم ' + toAr(done) + ' من ' + toAr(total) + ' جرعة');
+  if(missed) out.push(done ? 'فيه جرعات قبل كده مش متعلّمة «تم»' : 'علّمي الجرعات اللي أخدتها');
+  if(!out.length) out.push('علّمي الجرعات اللي أخدتها');
+  return out.join(' · ');
+}
+function renderHealth(){
+  var box = $('healthRows'), g = getGrowth();
+  box.innerHTML = '';
+  [
+    ['vax','التطعيمات', vaxSummary()],
+    ['growth','منحنى النمو', g.h && g.w ? 'آخر قياس: ' + toAr(g.h) + ' سم · ' + toAr(g.w) + ' كجم' : 'سجّلي الطول والوزن'],
+    ['file','ملف الزيارة','كل اللي الدكتور محتاجه في صفحة'],
+    ['info','دليل السن','جدول اليوم والأكل والمهارات: ' + AGE_LBL[age]],
+    ['momh','إنتي كمان','نفسيتك بعد الولادة، وإمتى تطلبي مساعدة']
+  ].forEach(function(r){
+    var b = btn('rowb', null, function(){ go(r[0]); }), s = el('span');
+    s.appendChild(el('b', null, r[1])); s.appendChild(el('small', null, r[2]));
+    b.appendChild(s); b.insertAdjacentHTML('beforeend', CHEV);
+    box.appendChild(b);
+  });
+}
+var infoAge = null;
+function renderInfo(){
+  var k = infoAge || age;
+  ['a','b','c','d'].forEach(function(x){ $('info-' + x).hidden = x !== k; });
+  document.querySelectorAll('#infoSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-age') === k ? 'true' : 'false'); });
+}
+function foldCard(c, open){
+  var h = c.querySelector('h2'); if(!h) return;
+  var d = el('details','card'), s = el('summary'), inn = el('div','in');
+  s.appendChild(h);
+  while(c.firstChild) inn.appendChild(c.firstChild);
+  d.appendChild(s); d.appendChild(inn); d.open = !!open;
+  c.parentNode.replaceChild(d, c);
+}
+function calcGrowth(){
+  var v = function(id){ return normNum($(id).value); }, dob = $('gDob').value, h = v('gH'), w = v('gW'), box = $('gOut');
+  box.innerHTML = '';
+  if(!dob || !h || !w){ box.appendChild(el('p','gmsg','محتاجة تاريخ الميلاد والطول والوزن.')); return; }
+  var g = {dob:dob, sex:$('gSex').value, h:h, w:w};
+  if(parseDay(dob) > new Date()){ showGrowth(g); return; }
+  store(gkey(), g);
+  showGrowth(g);
+  focusType = null;
+  renderToday();
+}
+
+/* ---------- دفترنا ---------- */
+var noteTab = 'diary';
+function renderNotes(){
+  ['diary','moments','def'].forEach(function(k){ $('note-' + k).hidden = k !== noteTab; });
+  document.querySelectorAll('#noteSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-n') === noteTab ? 'true' : 'false'); });
+  renderDiary(); renderMoments(); renderDeferred();
+}
+
+/* ---------- الإعداد ---------- */
+var su = null;
+function startSetup(){
+  var g = getGrowth(), s = store('dlnk2:sched') || {}, p = getProfile();
+  su = {step:1, dob:g.dob || '', sex:g.sex || 'f', band:p.band || '', byBand:!g.dob && !!p.band, wake:s.wake || '', nap:s.nap || '', sleep:s.sleep || '', stage:getActiveStage() || ''};
+  drawSetup();
+}
+function field(label, id, type, val, on){
+  var w = el('div'), l = el('label', null, label), i = el('input');
+  l.htmlFor = id; i.id = id; i.type = type; i.value = val;
+  i.addEventListener('input', function(){ on(i.value); });
+  i.addEventListener('change', function(){ on(i.value); });
+  w.appendChild(l); w.appendChild(i);
+  return w;
+}
+function options(list, val, one, on){
+  var w = el('div','opts' + (one ? ' one' : ''));
+  list.forEach(function(o){
+    var b = btn('opt', o[1], function(){
+      on(o[0]);
+      w.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+    if(o[2]) b.appendChild(el('small', null, o[2]));
+    b.setAttribute('aria-pressed', o[0] === val ? 'true' : 'false');
+    w.appendChild(b);
+  });
+  return w;
+}
+function saveAgePart(){
+  var g = getGrowth(), p = getProfile();
+  g.sex = su.sex;
+  if(su.byBand){ delete g.dob; p.band = su.band; } else { g.dob = su.dob; delete p.band; }
+  store(gkey(), g); store('dlnk4:profile', p);
+  resolveAge();
+}
+function drawSetup(err){
+  var box = $('setupBox'), edit = !!getProfile().ready;
+  box.innerHTML = '';
+  var head = el('div','phead');
+  head.appendChild(el('p','dots', 'خطوة ' + toAr(su.step) + ' من ٣'));
+  var h = el('h1', null, ['', 'مين هيلعب معاكي؟', 'يومكم بيمشي إزاي؟', 'إنتوا في مرحلة إيه؟'][su.step]); h.tabIndex = -1;
+  head.appendChild(h);
+  head.appendChild(el('p', null, ['', 'عشان الأنشطة تطلع على قد السن، وتكبر معاكم لوحدها.', 'عشان كل نشاط يبقى جنبه وقت مناسب. تقدري تعدّيها.', 'هيظهر لك منها خطوة صغيرة في شاشة النهاردة.'][su.step]));
+  box.appendChild(head);
+  function next(){ su.step++; drawSetup(); }
+  if(su.step === 1){
+    box.appendChild(options([['f','بنت'],['m','ولد']], su.sex, false, function(v){ su.sex = v; }));
+    if(su.byBand){
+      box.appendChild(el('p','lab','السن'));
+      box.appendChild(options(['a','b','c','d'].map(function(k){ return [k, AGE_LBL[k]]; }), su.band, false, function(v){ su.band = v; }));
+    } else {
+      var f = field('تاريخ الميلاد', 'suDob', 'date', su.dob, function(v){ su.dob = v; });
+      f.querySelector('input').max = dateKey(new Date());
+      box.appendChild(f);
+    }
+    if(err){ var e = el('p','err', err); e.setAttribute('role','alert'); box.appendChild(e); }
+    box.appendChild(btn('primary', 'التالي', function(){
+      if(su.byBand){ if(!su.band) return drawSetup('اختاري السن الأول.'); }
+      else {
+        var d = parseDay(su.dob);
+        if(!d) return drawSetup('اكتبي تاريخ الميلاد، أو اختاري السن بالتقريب.');
+        if(d > new Date()) return drawSetup('تاريخ الميلاد بعد النهاردة. راجعيه.');
+      }
+      saveAgePart(); next();
+    }));
+    box.appendChild(btn('quiet wide', su.byBand ? 'أكتب تاريخ الميلاد' : 'أختار السن بالتقريب', function(){ su.byBand = !su.byBand; drawSetup(); }));
+  } else if(su.step === 2){
+    box.appendChild(field('الصحيان', 'suWake', 'time', su.wake, function(v){ su.wake = v; }));
+    box.appendChild(field('القيلولة (اختياري)', 'suNap', 'time', su.nap, function(v){ su.nap = v; }));
+    box.appendChild(field('النوم بالليل', 'suSleep', 'time', su.sleep, function(v){ su.sleep = v; }));
+    if(err){ var e2 = el('p','err', err); e2.setAttribute('role','alert'); box.appendChild(e2); }
+    box.appendChild(btn('primary', 'التالي', function(){
+      if(!su.wake || !su.sleep) return drawSetup('اكتبي الصحيان والنوم، أو كمّلي من غير مواعيد.');
+      store('dlnk2:sched', {wake:su.wake, nap:su.nap, sleep:su.sleep}); next();
+    }));
+    box.appendChild(btn('quiet wide', 'كمّلي من غير مواعيد', function(){ su.wake = su.nap = su.sleep = ''; store('dlnk2:sched', {}); next(); }));
+  } else {
+    var list = STAGES.filter(function(s){ return stageFits(s.k) || s.k === su.stage; }).map(function(s){ return [s.k, s.t, s.age]; });
+    list.unshift(['', 'مفيش مرحلة معيّنة دلوقتي']);
+    box.appendChild(options(list, su.stage, true, function(v){ su.stage = v; }));
+    box.appendChild(btn('primary', edit ? 'احفظي' : 'يلا نبدأ', function(){
+      var p = getProfile(); p.ready = 1; store('dlnk4:profile', p);
+      setActiveStage(su.stage);
+      infoAge = null; focusType = null;
+      fillGrowthForm();
+      renderToday(); go('today');
+    }));
+  }
+  if(su.step > 1) box.appendChild(btn('quiet wide', 'رجوع', function(){ su.step--; drawSetup(); }));
+  else if(edit) box.appendChild(btn('quiet wide', 'إلغاء', function(){ go('today'); }));
+  window.scrollTo(0,0);
+  h.focus({preventScroll:true});
+}
+
+/* ---------- التنقل ---------- */
+var PARENT = {today:'today', stages:'stages', health:'health', notes:'notes', vax:'health', growth:'health', file:'health', info:'health', momh:'health', red:null, setup:null};
+var lastMain = 'today';
+function show(v){
+  if(!(v in PARENT)) v = 'today';
+  if(!getProfile().ready) v = 'setup';
+  document.body.classList.remove('visit');
+  $('visitBtn').style.display = 'block'; $('visitOff').style.display = 'none';
+  view = v;
+  $('toast').hidden = true;
+  Object.keys(PARENT).forEach(function(k){ $('view-' + k).hidden = k !== v; });
+  document.body.classList.toggle('setup', v === 'setup');
+  ['today','stages','health','notes'].forEach(function(k){
+    if(PARENT[v] === k) $('nav-' + k).setAttribute('aria-current','page'); else $('nav-' + k).removeAttribute('aria-current');
+  });
+  $('docBtn').hidden = v === 'red';
+  if(v !== 'red' && v !== 'setup') lastMain = v;
+  if(v === 'today'){ renderToday(); renderMood(); }
+  if(v === 'stages') renderStages();
+  if(v === 'health') renderHealth();
+  if(v === 'notes') renderNotes();
+  if(v === 'vax') renderVax();
+  if(v === 'info') renderInfo();
+  if(v === 'growth') fillGrowthForm();
+  if(v === 'file'){ fillFileForm(); renderFile(); }
+  if(v === 'setup') startSetup();
+  window.scrollTo(0,0);
+}
+function go(v){
+  if(view === v && !$('view-' + v).hidden){ show(v); return; }
+  show(v);
+  try{ if(location.hash !== '#' + v) history.pushState(null, '', '#' + v); }catch(e){}
+}
+function fromHash(){ return (location.hash || '').replace('#','') || 'today'; }
+window.addEventListener('popstate', function(){ show(fromHash()); });
+['today','stages','health','notes'].forEach(function(k){ $('nav-' + k).addEventListener('click', function(){ go(k); }); });
+document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click', function(){ go(b.getAttribute('data-back') || lastMain); }); });
+$('docBtn').addEventListener('click', function(){ go('red'); });
+$('whoBtn').addEventListener('click', function(){ go('setup'); });
+$('singleBtn').addEventListener('click', function(){ setSingle(!isSingle(dateKey(new Date()))); window.scrollTo(0,0); });
+document.querySelectorAll('#noteSeg button').forEach(function(b){ b.addEventListener('click', function(){ noteTab = b.getAttribute('data-n'); renderNotes(); }); });
+document.querySelectorAll('#infoSeg button').forEach(function(b){ b.addEventListener('click', function(){ infoAge = b.getAttribute('data-age'); renderInfo(); }); });
+document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ $(c.getAttribute('data-go')).scrollIntoView({block:'start'}); }); });
+$('mAdd').addEventListener('click', addMoment);
+$('mText').addEventListener('keydown', function(e){ if(e.key === 'Enter') addMoment(); });
+$('dSave').addEventListener('click', saveDiaryLine);
+$('dText').addEventListener('keydown', function(e){ if(e.key === 'Enter') saveDiaryLine(); });
+$('gCalc').addEventListener('click', calcGrowth);
+$('fSave').addEventListener('click', saveFile);
+$('visitBtn').addEventListener('click', toggleVisit);
+$('visitOff').addEventListener('click', toggleVisit);
+/* لو التطبيق فضل مفتوح لتاني يوم */
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden || view === 'setup' || !getProfile().ready) return;
+  if(drawnDay !== dateKey(new Date())){ focusType = null; renderDaily(); }
+  if(view === 'today') { renderToday(); renderMood(); }
+});
+
+document.querySelectorAll('.info-panel > .card, #view-info footer.sources').forEach(function(c){ foldCard(c, false); });
+$('mDate').value = dateKey(new Date());
+resolveAge();
+renderDaily();
+show(fromHash());
+</script>
+</body>
+</html>
