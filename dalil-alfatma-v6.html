@@ -231,7 +231,7 @@
 
   /* ================= v6: بُشرى، ألوان هادية ودافية ================= */
   :root{
-    --ink:#3B2D4F; --ink-soft:#6A5C7D; --mute:#8C7F9C; --bg:#FFF8F3; --card:#FFFFFF; --line:#F1E6EE;
+    --ink:#3B2D4F; --ink-soft:#6A5C7D; --mute:#75688A; --bg:#FFF8F3; --card:#FFFFFF; --line:#F1E6EE;
     --indigo:#5B3F8C; --indigo-2:#6E52A3; --plum:#5B3F8C; --lav:#EEE7FD; --lav-2:#DCD0FA;
     --red:#F08A7C; --gold:#F6C453; --teal:#24786A; --pink:#F4A7BF; --green:#8FCB9B; --sky:#8CC4EE;
     --sage:#24786A; --sage-soft:#E3F4EE; --terra:#B04A6B; --terra-soft:#FCE8EE; --warn:#B3261E; --warn-soft:#FDECEA;
@@ -491,27 +491,132 @@
   .focus .illw{box-shadow:0 6px 18px rgba(59,45,79,.10)}
   @media (min-width:720px){.home h1{font-size:34px}.heroart{width:190px}.glance{gap:12px}.hgrid{grid-template-columns:1fr 1fr 1fr}.htile.big{min-height:140px}}
   @media (max-width:350px){.heroart{width:104px}.home h1{font-size:23px}.trow{grid-template-columns:86px 1fr auto}.glance{grid-template-columns:1fr 1fr}}
+
+  /* ================= بُشرى: الهيرو، السجل، «ساعديني»، الليل ================= */
+  .hero.home{position:relative;padding:0;min-height:286px;display:flex;flex-direction:column;background:#FBDCE8;isolation:isolate;margin-bottom:0;border-radius:34px}
+  .hero.home::before{display:none}
+  .hscene{position:absolute;inset:0;z-index:-1} .hscene svg{display:block;width:100%;height:100%}
+  .home .hrow{padding:22px 22px 0;align-items:flex-start}
+  .home .htext{max-width:58%}
+  .home h1{font-size:30px;line-height:1.22;margin:2px 0 8px;font-weight:700}
+  .home .hi{color:#8E3353}
+  .home .dl{color:#54466A}
+  .heroact{margin-top:auto;padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap}
+  .hbal{min-height:48px;border-radius:999px;background:rgba(255,255,255,.94);padding:6px 16px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;color:var(--ink);box-shadow:var(--sh)}
+  .hbal i{display:inline-flex;gap:3px} .hbal i b{width:9px;height:9px;border-radius:50%;background:#E6DCF4} .hbal i b.on{background:#F07FA2} .hbal i b.mn{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #B04A6B}
+  .weekcard .past{margin:8px 0 0;font-size:14px}
+  .hero.home.nt .hi,.hero.home.nt .dl{color:#E3D8FA} .hero.home.nt h1{color:#fff}
+  .cloud{animation:drift 46s ease-in-out infinite alternate} @keyframes drift{to{transform:translateX(26px)}}
+
+  .quick{background:var(--card);border-radius:28px;box-shadow:var(--sh);margin:12px 0 0;padding:14px 10px 12px}
+  .qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .qb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;border-radius:20px;min-height:104px;font-size:15px;font-weight:600}
+  .qb .qi{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;transition:transform .25s var(--ease)} .qb:active .qi{transform:scale(.93)}
+  .qb .qi svg{width:32px;height:32px}
+  .qb small{font-size:12.5px;font-weight:500;color:var(--ink-soft);line-height:1.35;text-align:center}
+  .qi.q0{background:#FFE1DA;color:#A23C2C} .qi.q1{background:#E5DCFB;color:#5B3F8C} .qi.q2{background:#D8F1E8;color:#1F6A5D} .qi.q3{background:#5B3F8C;color:#fff}
+  .run{display:flex;align-items:center;gap:12px;background:var(--lav);border-radius:20px;padding:10px 10px 10px 12px;margin:0 2px 10px}
+  .run .rt{flex:1 1 auto;min-width:0} .run b{display:block;font-family:var(--disp);font-size:18px;line-height:1.4} .run small{font-size:13.5px;color:var(--ink-soft)}
+  .run .go,.wbtn{min-height:46px;padding:8px 18px;border-radius:999px;background:#5B3F8C;color:#fff;font-weight:600;flex:0 0 auto}
+  .run .qi{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto} .run .qi svg{width:23px;height:23px}
+  .run .qi::after{display:none}
+  .dayline{font-size:16px;line-height:1.85;color:var(--ink);background:none;margin:22px 6px 0;padding:0;text-align:center;font-family:var(--disp);font-weight:500;text-wrap:balance}
+
+  .optg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+  .optb{background:var(--card);border-radius:20px;box-shadow:var(--sh);min-height:72px;padding:12px 16px;text-align:start;font-weight:600;font-size:17px;line-height:1.4} .optb small{display:block;font-size:13.5px;font-weight:500;color:var(--ink-soft)}
+  .optb.sug{box-shadow:inset 0 0 0 2px #F4A7BF,var(--sh)}
+  .sits{display:grid;gap:8px} .sit{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:8px 8px 8px 16px;min-height:72px;text-align:start;font-weight:600;font-size:17px} .sit span{flex:1 1 auto} .sit .ill{width:92px;border-radius:14px;flex:0 0 auto}
+  .sit.red{background:var(--warn-soft);color:#7A2015;padding-inline-start:18px}
+  .wflags{background:var(--warn-soft);color:#7A2015;border-radius:20px;padding:14px 16px;margin:0 0 12px;font-size:15px} .wflags b{display:block;font-size:16.5px;margin:0 0 4px} .wflags ul{margin:0;padding-inline-start:18px} .wflags li{margin:0 0 3px} .wflags li::marker{color:var(--warn)}
+  .wstep{background:var(--card);border-radius:26px;box-shadow:var(--sh2);padding:20px;margin:0 0 14px} .wstep .wn{font-size:14px;font-weight:600;color:var(--terra);margin:0 0 6px} .wstep .wt{font-family:var(--disp);font-size:23px;font-weight:600;line-height:1.6;margin:0}
+  .wstep .wm{font-size:14px;color:var(--teal);font-weight:600;margin:10px 0 0}
+  .wacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px} .wacts .wbtn{border-radius:18px;min-height:54px;font-size:16.5px} .wbtn.alt{background:var(--lav);color:var(--plum)} .wbtn.wide{width:100%;border-radius:18px;min-height:54px;margin:0 0 10px}
+  a.wbtn{display:flex;align-items:center;justify-content:center;text-decoration:none} .wbtn.sos{background:var(--warn)}
+  .wprog{display:flex;gap:5px;margin:0 0 12px} .wprog i{flex:1;height:6px;border-radius:9px;background:#E6DCF4} .wprog i.on{background:#9F86E2}
+
+  .lstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px} .lst{border-radius:22px;padding:14px 12px;box-shadow:var(--sh)} .lst b{display:block;font-family:var(--disp);font-size:22px;line-height:1.3} .lst small{font-size:13.5px;color:var(--soft)}
+  .wkbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:128px;margin:10px 0 0} .wkb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--ink-soft)} .wkb i{display:block;width:100%;max-width:32px;min-height:4px;border-radius:9px;background:#B7A2EC} .wkb.now i{background:#5B3F8C} .wkb b{font-size:12px;font-weight:600;color:var(--ink)}
+  .lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:10px 14px;min-height:62px;border-top:1px solid var(--line)} .lrow:first-child{border-top:0} .lrow .qi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto} .lrow .qi svg{width:21px;height:21px} .lrow span.lt{flex:1 1 auto;min-width:0} .lrow b{display:block;font-weight:600;font-size:16px;line-height:1.5} .lrow small{font-size:13.5px;color:var(--ink-soft)}
+  .lform label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px} .lform input{width:100%}
+  .lform .err{color:var(--warn);font-weight:600;margin:10px 0 0}
+
+  .vnext{border-radius:28px;background:#DCEEFC;padding:20px;margin:0 0 12px;box-shadow:var(--sh)} .vnext .vd{font-family:var(--disp);font-size:29px;font-weight:700;line-height:1.35;margin:0} .vnext p{margin:2px 0 12px;color:#3F5E75}
+  .vnext .wbtn{width:100%;border-radius:18px}
+  .vaxgrp .vwhen{font-size:14.5px;color:var(--ink-soft);margin:-6px 0 10px} .vaxgrp .vwhen.late{color:var(--warn);font-weight:600}
+  .vdt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--teal);font-weight:600} .vdt input{min-height:44px;padding:4px 10px;font-size:14.5px;width:auto}
+  .wfeeds{display:grid;gap:8px;margin:0 0 14px} .wfeed{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:8px 16px;min-height:58px;font-weight:600} .wfeed.off b{text-decoration:line-through;color:var(--ink-soft);font-weight:500} .wfeed small{color:var(--ink-soft);font-weight:500;font-size:13.5px}
+  .gdelta{font-size:13.5px;color:var(--ink-soft);display:block;font-weight:500}
+  .ithumb .ill,.tthumb .ill{display:block;width:100%}
+  .nbtn{width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;color:var(--plum);flex:0 0 auto;margin-inline-start:auto} .nbtn svg{width:21px;height:21px}
+  @media (max-width:350px){.who::before{display:none}.who{padding-inline-start:12px;font-size:14px}.docbtn{padding-inline:10px;font-size:14px}.home h1{font-size:25px}.lst b{font-size:19px}.qb .qi{width:54px;height:54px}}
+  @media (min-width:720px){.hero.home{min-height:340px}.home h1{font-size:40px}.quick{padding:18px}.sits{grid-template-columns:1fr 1fr}}
+
+  @media (max-width:420px){.who svg{display:none}}
+
+  /* وضع الليل: غامق ودافي للرضعة الساعة ٣ الفجر */
+  body.night{--ink:#F3ECFA;--ink-soft:#C9BCDB;--mute:#B0A2C6;--bg:#1A1326;--card:#271D38;--line:#3A2E50;--plum:#CDBBFB;--lav:#382B52;--lav-2:#4A3A6A;--teal:#8FD9C5;--sage:#8FD9C5;--sage-soft:#23403A;--terra:#F5A9BF;--terra-soft:#43283A;--warn:#FFB4A9;--warn-soft:#46221F;--pink:#F4A7BF;--sh:0 1px 2px rgba(0,0,0,.3);--sh2:0 8px 24px rgba(0,0,0,.35);color-scheme:dark;background:var(--bg)}
+  body.night .bar{background:rgba(26,19,38,.9);border-color:var(--line)}
+  body.night :is(.who,.sclose,.pchip,.psteps li,.gwrap,.find input,input,select,textarea,.fchip,.chip,.opt,.vaxbox,.mini,.stage-btn,.tthumb,.ithumb,.optb,.filebtn){background:var(--card);color:var(--ink);border-color:#5A4A78}
+  body.night nav.tabs{background:rgba(39,29,56,.96)} body.night nav.tabs button:hover,body.night .rowb:hover,body.night .item>summary:hover{background:var(--lav)}
+  body.night .docbtn,body.night .pdoc,body.night .wflags,body.night .sit.red,body.night .flags .call,body.night .flags{color:#FFD5CE} body.night .docbtn{border-color:#6A3630}
+  body.night .c-red{background:#4B2B2C;--soft:#E9C2BB} body.night .c-teal{background:#1F433B;--soft:#B5DCD0} body.night .c-gold{background:#463719;--soft:#E3CF9E} body.night .c-pink{background:#48273A;--soft:#EDBFD0} body.night .c-green{background:#2C4226;--soft:#C2DDB4} body.night .c-sky{background:#233C51;--soft:#B6D5EC}
+  body.night :is(.focus .mot,.patch .mot,.hic,.cathead .mot,.safe,.tile .pin,.item .pin,.pbar){background:rgba(255,255,255,.12)} body.night :is(.safe,.item .safe){color:var(--ink);background:var(--warn-soft)}
+  body.night .hic{color:var(--ink)}
+  body.night .focus::before,body.night .cathead::before{border-color:rgba(255,255,255,.22)}
+  body.night :is(.focus .primary,.focus.c-gold .primary,.focus.c-pink .primary,.focus.c-green .primary,.focus.c-sky .primary,.fchip[aria-pressed="true"],.mini[aria-pressed="true"],.opt[aria-pressed="true"],.stage-btn,.step .go,.morebtn svg,.seg button[aria-pressed="true"],.patch.x){background:#CDBBFB;color:#241738;border-color:#CDBBFB}
+  body.night .stage.active .stage-btn{background:none;color:var(--plum)}
+  body.night .vaxbox[aria-pressed="true"]{background:#7B5FC0;border-color:#CDBBFB} body.night .mscheck[aria-pressed="true"] .box{background:#7B5FC0} body.night .mscheck .box{box-shadow:inset 0 0 0 2px #7A68A0}
+  body.night :is(.disc,.split,.bnote,.sev.doc){background:#3B2F1E;color:var(--ink)} body.night .sev.now{background:var(--warn-soft)}
+  body.night .comp{background:var(--card)} body.night .comp::after{display:none} body.night .comp .step{background:var(--lav)}
+  body.night .morebtn,body.night .calm{background:var(--lav);box-shadow:none}
+  body.night .bead,body.night .tdots i{background:#3A2E50;box-shadow:none} body.night .tdots i.xt,body.night .hbal i b{box-shadow:inset 0 0 0 1.5px #5A4A78}
+  body.night .ring .rt{stroke:#3A2E50}
+  body.night .ill,body.night .mouth,body.night .hscene{filter:brightness(.84)}
+  body.night .illw,body.night .how li::before{background:var(--card)} body.night .how li::before{background:var(--lav)}
+  body.night .hbal{background:rgba(39,29,56,.94)} body.night .vnext{background:#233C51} body.night .vnext p{color:#C6DEF0}
+  body.night .wbtn.alt{background:var(--lav)} body.night .wbtn.sos,body.night .call123{background:#A3281F;color:#fff} body.night .wprog i{background:#3A2E50} body.night .wprog i.on{background:#CDBBFB}
+  body.night .gchart .gl{stroke:#3A2E50} body.night .gchart .gband{fill:#3D3060} body.night .gchart .gp3{stroke:#6E5B99} body.night .gchart .gdot{fill:var(--card)}
+  body.night .tages li.now b{color:var(--terra)} body.night .blk .bg{fill:#2C2140} body.night .blk .no{stroke:#5A4A78}
+  body.night .moodbox .mopt:hover{background:var(--lav)} body.night .wkb.now i{background:#CDBBFB} body.night .wkb i{background:#7B66AE}
+  body.night .toast{background:#F3ECFA;color:#2A1E3C} body.night .toast button{color:#8E3353}
+  body.night .step:not(.comp .step),body.night .empty,body.night .plan{background:var(--card)}
+  body.night .sheet{background:rgba(0,0,0,.6)} body.night .qi.q3{background:#7B5FC0}
+  body.night .rowb,body.night .tile{color:var(--ink)}
+  body.night .vaxbox:not([aria-pressed="true"])::after{display:none}
+  body.night .find input{background:var(--card)}
+  body.night .home .kage{background:rgba(26,19,38,.55);color:#F3ECFA}
+  body.night .wc{opacity:.32} body.night .wc.on{opacity:1}
+  body.night .wc.c-red{background:#F59A86} body.night .wc.c-teal{background:#5DBFA3} body.night .wc.c-gold{background:#F6C453} body.night .wc.c-pink{background:#F08FAF} body.night .wc.c-green{background:#8FCB7B} body.night .wc.c-sky{background:#6FB3E8}
+  body.night :is(.patch .mot,.cathead .mot){background:#CFC3E2}
+  .ring .rs{font-size:13px} .tlegend{font-size:12.5px} .mouth .jaw{font-size:13px}
+  .why summary{min-height:44px;display:flex;align-items:center}
+  .hp{transform-box:view-box;transform-origin:0 100%} .hbal span{white-space:nowrap}
+  @media (min-width:600px){.hp{transform:scale(.74)}}
+  @media (max-width:350px){.hp{transform:scale(.8)} .hh{display:none} .hbal i b{width:5px;height:5px} .hbal i b.mn{width:9px;height:9px} .quick .qb small{font-size:12.5px}}
+  .stage .head .sart{flex:0 0 84px;border-radius:14px;overflow:hidden;line-height:0} .stage .head .sart .ill{width:84px;height:auto;display:block} .stage .head .hcol{flex:1 1 auto;min-width:0}
+  body.night .view .find input,body.night #pq,body.night #q{background:var(--card)!important;color:var(--ink);border-color:var(--line)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="bar"><button class="who" id="whoBtn" type="button" aria-describedby="whoHint"><span id="whoText"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><span id="whoHint" hidden>تعديل السن والمواعيد والمرحلة</span>
-<button class="docbtn" id="docBtn" type="button">إمتى الدكتور؟</button></header>
+<button class="nbtn" id="nightBtn" type="button" aria-label="وضع الليل" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10z"/></svg></button><button class="docbtn" id="docBtn" type="button">إمتى الدكتور؟</button></header>
 <main>
 <section class="view" id="view-today" hidden>
-<div class="hero home"><div class="hrow"><div class="htext"><p class="hi" id="greet">صباح الخير يا ماما</p><h1 id="kidHead" tabindex="-1">يوم جديد</h1><p class="kage" id="kidAge"></p><p class="dl" id="dateline"></p></div><div id="heroArt"></div></div>
-<p id="dailyText"></p>
-<p class="past" id="memory" hidden></p></div>
-<section class="bal" id="balance" aria-label="ميزان النهاردة"></section>
+<div class="hero home"><div class="hscene" id="heroArt"></div><div class="hrow"><div class="htext"><p class="hi" id="greet">صباح الخير يا ماما</p><h1 id="kidHead" tabindex="-1">يوم جديد</h1><p class="kage" id="kidAge"></p><p class="dl" id="dateline"></p></div></div>
+<div class="heroact"><button class="hbal" id="heroBal" type="button"></button></div></div>
+<section class="quick" id="quick" aria-label="سجّلي بسرعة"></section>
 <h2 class="sech">نشاط دلوقتي</h2>
 <div id="cards"></div>
-<div id="moreBox"></div>
 <button class="quiet wide" id="singleBtn" type="button"></button>
+<section class="bal" id="balance" aria-label="ميزان النهاردة"></section>
+<div id="moreBox"></div>
+<p class="dayline" id="dailyText"></p>
 <section class="comp" id="companion" aria-label="بُشرى معاكي"></section>
 <div class="step" id="stageLine" hidden></div>
 <div class="rows" id="careLine" hidden style="margin-top:14px"></div>
 <section id="healthGlance"></section>
-<section class="weekcard"><h2>أسبوعنا</h2><ul class="week" id="week" aria-label="لحاف آخر ٧ أيام"></ul></section>
+<section class="weekcard"><h2>أسبوعنا</h2><ul class="week" id="week" aria-label="لحاف آخر ٧ أيام"></ul><p class="past" id="memory" hidden></p></section>
 <p class="fine" id="oldNote" hidden>الأنشطة هنا مكتوبة لحد ٣ سنين.</p>
 <div class="moodbox" id="moodBox" hidden></div>
 </section>
@@ -542,12 +647,16 @@
 <div class="phead"><h1>المراحل</h1><p>في كل مرحلة: اللي تعمليه واللي تتجنبيه، والمشاكل اللي بتقابل الأمهات وحلها خطوة بخطوة، ومصادرها.</p></div>
 <div class="find askbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="pq" type="search" enterkeyhint="search" autocomplete="off" aria-label="دوّري على مشكلتك" placeholder="مشكلتك إيه؟ سنان، نوم، أكل، عياط…"></div><div id="pres" aria-live="polite" hidden></div><div id="stageList"></div>
 </section>
+<section class="view" id="view-log" hidden>
+<button class="back" type="button" data-back="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>النهاردة</button><div class="phead"><h1>سجل اليوم</h1></div><div id="logBox"></div></section>
+<section class="view" id="view-keep" hidden>
+<button class="back" type="button" data-back="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>دفترنا</button><div class="phead"><h1>حفظ وإعدادات</h1></div><div id="keepBox"></div></section>
 <section class="view" id="view-health" hidden>
 <div class="phead"><h1>الصحة</h1></div>
 <div class="rows" id="healthRows"></div>
 </section>
 <section class="view" id="view-notes" hidden>
-<div class="phead"><h1>دفترنا</h1></div>
+<div class="phead"><h1>دفترنا</h1></div><button class="quiet" id="keepBtn" type="button">نسخة احتياطية ووضع الليل</button>
 <div class="seg" id="noteSeg"><button type="button" data-n="quilt">اللحاف</button><button type="button" data-n="diary">سطر اليوم</button><button type="button" data-n="moments">لحظات</button><button type="button" data-n="def">المؤجل</button></div><div id="note-quilt"></div><div id="note-diary">
       <div class="mform">
         <label for="dText">سطر واحد للنهاردة</label>
@@ -2162,6 +2271,7 @@ var VAX = [
 function vaxState(){ return store('dlnk3:vax') || {}; }
 function fmtDate(iso){
   if(!iso) return '';
+  if(iso === 'old') return 'من غير تاريخ';
   var p = String(iso).split('-');
   if(p.length !== 3) return iso;
   var d = new Date(+p[0], +p[1] - 1, +p[2]);
@@ -2175,33 +2285,6 @@ function toggleVax(id){
   renderVax();
   renderFile();
 }
-function renderVax(){
-  var box = document.getElementById('vaxList');
-  if(!box) return;
-  box.innerHTML = '';
-  var s = vaxState();
-  VAX.forEach(function(g){
-    var card = el('div','vaxgrp');
-    card.appendChild(el('h3', null, g.age));
-    g.items.forEach(function(it, n){
-      var row = el('div','vaxrow' + (n === 0 ? ' first' : ''));
-      var b = el('button','vaxbox');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', s[it[0]] ? 'true' : 'false');
-      b.setAttribute('aria-label', 'تم — ' + it[1]);
-      b.addEventListener('click', function(){ toggleVax(it[0]); });
-      row.appendChild(b);
-      var t = el('div','vaxtxt');
-      t.appendChild(el('div','vaxname', it[1]));
-      t.appendChild(el('div','vaxmeta', it[2]));
-      if(s[it[0]]) t.appendChild(el('div','vaxdate','تم • ' + fmtDate(s[it[0]])));
-      row.appendChild(t);
-      card.appendChild(row);
-    });
-    box.appendChild(card);
-  });
-}
-
 /* ---------- الملف الطبي ---------- */
 function getFileData(){ return store('dlnk3:file') || {}; }
 function fillFileForm(){
@@ -2482,6 +2565,7 @@ function stageCard(st, active){
   });
   head.setAttribute('aria-expanded', open ? 'true' : 'false');
   var left = el('span','hcol');
+  var art = stageArt(st.k); if(art) addSvg(head, '<span class="sart">' + art + '</span>');
   left.appendChild(el('b', null, st.t));
   left.appendChild(el('span','age', (st.k === active ? 'مرحلتكم دلوقتي • ' : '') + st.age));
   head.appendChild(left);
@@ -2492,6 +2576,7 @@ function stageCard(st, active){
   var body = el('div','body'), done = getSteps(st.k).done;
   if(STAGE_ART[st.k]) addSvg(body, '<div class="illw sm">' + stageArt(st.k) + '</div>');
   if(st.ageNote) body.appendChild(el('p','agenote', st.ageNote));
+  if(st.k === 'wean' && ageMonths() >= STAGE_CFG.wean.min) body.appendChild(btn('wbtn wide', 'خطة الفطام: رضعة رضعة', openWean));
   function section(title, items, marks){
     if(!items || !items.length) return;
     body.appendChild(el('h4', null, title));
@@ -2730,41 +2815,6 @@ function kidName(){ var n = (getGrowth().name || '').trim(); return n; }
 function svgEl(html){ var d = el('div'); d.innerHTML = html; return d.firstChild; }
 
 /* ---------- البطاقة اللي فوق ---------- */
-function heroArt(night){
-  var sky = night
-    ? '<circle cx="168" cy="34" r="18" fill="#FFF3C4"/><circle cx="176" cy="28" r="16" fill="url(#hg)"/><circle cx="36" cy="30" r="2.2" fill="#fff"/><circle cx="58" cy="16" r="1.6" fill="#fff"/><circle cx="196" cy="70" r="1.8" fill="#fff"/>'
-    : '<circle cx="170" cy="34" r="19" fill="#FFD66B"/><g stroke="#FFD66B" stroke-width="3" stroke-linecap="round"><path d="M170 6v6M170 56v6M142 34h6M192 34h6M150 14l4 4M186 50l4 4M190 14l-4 4M154 50l-4 4"/></g>';
-  return '<svg class="heroart" viewBox="0 0 210 170" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9D9E6"/><stop offset="1" stop-color="#E9DFFB"/></linearGradient></defs>'
-    + sky
-    + '<path d="M18 170c4-44 34-72 80-72s76 28 80 72z" fill="#B7A2EC"/>'
-    + '<path d="M60 170c2-26 18-44 38-44s36 18 38 44z" fill="#9F86E2" opacity=".55"/>'
-    + '<circle cx="98" cy="66" r="27" fill="#F6C9A8"/>'
-    + '<path d="M70 70c-5-26 12-44 32-42 20 1 30 17 26 38-4-12-14-20-28-20-14 0-24 10-30 24z" fill="#5B3F8C"/>'
-    + '<circle cx="122" cy="34" r="11" fill="#5B3F8C"/>'
-    + '<path d="M86 70q4 4 8 0M104 70q4 4 8 0" stroke="#5B3F8C" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-    + '<path d="M93 82q5 4 10 0" stroke="#D9707E" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-    + '<circle cx="84" cy="78" r="4" fill="#F4A3B4" opacity=".7"/><circle cx="114" cy="78" r="4" fill="#F4A3B4" opacity=".7"/>'
-    + '<ellipse cx="96" cy="132" rx="46" ry="24" fill="#FFE1D6"/>'
-    + '<path d="M60 128c10-12 30-16 48-10" stroke="#FBC7B8" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    + '<circle cx="74" cy="116" r="17" fill="#F8D4B9"/>'
-    + '<path d="M60 112c2-10 10-15 18-14-4 2-6 6-5 10-4-2-9-1-13 4z" fill="#7A5A3E"/>'
-    + '<path d="M67 119q3 3 6 0M78 119q3 3 6 0" stroke="#5B3F8C" stroke-width="2" fill="none" stroke-linecap="round"/>'
-    + '<circle cx="66" cy="124" r="3" fill="#F4A3B4" opacity=".7"/>'
-    + '<path d="M40 150c18 14 82 16 110-6" stroke="#F6C9A8" stroke-width="13" fill="none" stroke-linecap="round"/>'
-    + '<path d="M150 92l5-5a4 4 0 0 1 6 6l-11 11-11-11a4 4 0 0 1 6-6z" fill="#F07F8F"/>'
-    + '<path d="M30 78l3-3a2.6 2.6 0 0 1 4 4l-7 7-7-7a2.6 2.6 0 0 1 4-4z" fill="#F6A8BA"/>'
-    + '</svg>';
-}
-function renderHero(){
-  var h = new Date().getHours(), night = h >= 19 || h < 5, nm = kidName();
-  var hi = h < 5 ? 'لسه صاحية يا ماما؟' : h < 12 ? 'صباح الخير يا ماما' : h < 17 ? 'نهارك حلو يا ماما' : 'مساء الخير يا ماما';
-  $('greet').textContent = hi;
-  var m = dobMonths();
-  $('kidHead').textContent = nm ? 'يوم جديد مع ' + nm : 'يوم جديد مع ' + childWord();
-  $('kidAge').textContent = m === null ? AGE_LBL[age] : (getGrowth().sex === 'm' ? 'عنده ' : 'عندها ') + monthsText(m);
-  $('heroArt').innerHTML = heroArt(night);
-}
-
 /* ---------- ميزان اليوم ---------- */
 function dayCounts(){
   var c = {}, rec = getRec(age, dateKey(new Date()));
@@ -2933,6 +2983,7 @@ function renderCompanion(){
   if(st){
     if(STAGE_ART[k]) addSvg(box, '<div class="illw sm cart">' + stageArt(k) + '</div>');
     box.appendChild(line);
+    if(k === 'wean' && ageMonths() >= STAGE_CFG.wean.min){ var wb = btn('morebtn', null, openWean); wb.appendChild(el('b', null, 'خطة الفطام بتاعتكم')); wb.appendChild(el('small', null, weanLine())); addSvg(wb, CHEV); box.appendChild(wb); }
     var pr = PROBS[k] || [];
     if(pr.length){
       box.appendChild(el('p', 'cq', 'واجهتك مشكلة النهاردة؟ اختاري، وأنا معاكي خطوة بخطوة:'));
@@ -3239,9 +3290,13 @@ function renderHist(g){
   var h = (g.hist || []).slice().sort(function(x, y){ return x.d < y.d ? 1 : -1; });
   if(!h.length) return null;
   var w = el('div', 'ghist'); w.appendChild(el('h3', null, 'القياسات اللي فاتت'));
-  h.slice(0, 8).forEach(function(x){
+  h.slice(0, 8).forEach(function(x, i){
     var r = el('div', 'frow'); r.appendChild(el('span', 'fk', fmtDate(x.d)));
-    r.appendChild(el('span', 'fv', toAr(x.h) + ' سم • ' + toAr(x.w) + ' كجم')); w.appendChild(r);
+    r.appendChild(el('span', 'fv', toAr(x.h) + ' سم • ' + toAr(x.w) + ' كجم'));
+    var p = h[i + 1];
+    if(p){ var gd = Math.round((+x.w - +p.w) * 1000), hd = Math.round((+x.h - +p.h) * 10) / 10, dn = dayNum(parseDay(x.d)) - dayNum(parseDay(p.d)), sg = function(v){ return v > 0 ? '+' : v < 0 ? '−' : ''; };
+      r.lastChild.appendChild(el('span', 'gdelta', sg(gd) + toAr(Math.abs(gd)) + ' جم، ' + sg(hd) + toAr(String(Math.abs(hd)).replace('.', '٫')) + ' سم في ' + toAr(dn) + ' يوم')); }
+    w.appendChild(r);
   });
   return w;
 }
@@ -3366,7 +3421,7 @@ var PROP = {
   rattle:function(x, y){ return sv('circle', {cx:x, cy:y - 22, r:7, fill:'#F6C453'}) + limb(x, y - 15, x, y - 2, '#9F86E2', 3.5) + sv('circle', {cx:x, cy:y - 22, r:2.4, fill:'#fff'}); },
   toy:function(x, y){ return '<path d="M' + x + ' ' + (y - 26) + 'l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#F6C453"/>'; },
   cushion:function(x, y){ return '<rect x="' + (x - 22) + '" y="' + (y - 14) + '" width="44" height="14" rx="7" fill="#DCD0FA"/><rect x="' + (x - 16) + '" y="' + (y - 26) + '" width="32" height="13" rx="6.5" fill="#FBD9E6"/>'; },
-  blanket:function(x, y){ return '<path d="M' + (x - 20) + ' ' + (y - 2) + 'q4-14 20-14t20 14z" fill="#FFE1D6"/><path d="M' + (x - 12) + ' ' + (y - 6) + 'l4-4M' + (x - 2) + ' ' + (y - 8) + 'l4-4M' + (x + 8) + ' ' + (y - 6) + 'l4-4" stroke="#F4A7BF" stroke-width="2" stroke-linecap="round"/>'; },
+  blanket:function(x, y){ return '<rect x="' + (x - 19) + '" y="' + (y - 9) + '" width="38" height="9" rx="4" fill="#8CC4EE"/><rect x="' + (x - 17) + '" y="' + (y - 18) + '" width="34" height="9" rx="4" fill="#F4A7BF"/><rect x="' + (x - 18) + '" y="' + (y - 27) + '" width="36" height="9" rx="4" fill="#FFF3D4" stroke="#F6C453" stroke-width="1.4"/><path d="M' + (x + 8) + ' ' + (y - 25) + 'v5M' + (x + 8) + ' ' + (y - 16) + 'v5M' + (x + 8) + ' ' + (y - 7) + 'v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'; },
   box:function(x, y){ return '<rect x="' + (x - 15) + '" y="' + (y - 20) + '" width="30" height="20" rx="3" fill="#E9C9A0"/><path d="M' + (x - 15) + ' ' + (y - 20) + 'l6-6h18l6 6" fill="#F2D9B8"/>'; },
   phone:function(x, y){ return '<rect x="' + (x - 6) + '" y="' + (y - 22) + '" width="12" height="20" rx="3" fill="#F59A86"/><rect x="' + (x - 4) + '" y="' + (y - 19) + '" width="8" height="10" rx="1.5" fill="#fff"/>'; },
   shoes:function(x, y){ return '<path d="M' + (x - 16) + ' ' + (y - 1) + 'v-8q0-4 4-4h3q1 5 8 6 3 1 3 6z" fill="#8CC4EE"/><path d="M' + (x + 2) + ' ' + (y - 1) + 'v-8q0-4 4-4h3q1 5 8 6 3 1 3 6z" fill="#8CC4EE"/>'; },
@@ -3470,7 +3525,7 @@ function babyPose(it, t){
 function scene(it){
   if(SCN[it.uid]) return SCN[it.uid];
   var t = it.t + ' ' + it.d + ' ' + (it.need || ''), col = CAT[it.cat].col, out = it.cat === 'out' || /جنينه|جنينة|حديقة|مشوار|الشارع|برّه/.test(t);
-  var bp = babyPose(it, t), props = findProps(it.t + ' ' + (it.need || '') + ' ' + it.d, 2), id = 'sg' + (++scnN);
+  var bp = babyPose(it, t), props = propsFor(it, it.t + ' ' + (it.need || '') + ' ' + it.d, 2), id = 'sg' + (++scnN);
   if(out){ props = props.filter(function(p){ return p !== 'leaf'; }); }
   if(!props.length && CATPROP[it.cat]) props = [CATPROP[it.cat]];
   var lie = /صدرك|على صدر/.test(t);
@@ -3921,7 +3976,7 @@ var NEWLIB = [
 ["talk",30,37,1,0,2,"اسمك إيه؟","العبوا لعبة التعارف: «أنا اسمي ماما، وإنتي اسمك إيه؟». CDC بتستنى إنها تقول اسمها لما تتسأل حوالين ٣ سنين.","","وتيتا اسمها إيه؟","cdcMs",""],
 ["talk",24,37,1,1,10,"احكي لي الحكاية","بعد ما تقري لها كتاب، اسأليها «حصل إيه؟» وهي تحكي من الصور.","كتاب","تكمّل الحكاية بنهاية جديدة.","",""],
 ["social",0,6,1,0,2,"ابتسامة قصاد ابتسامة","قرّبي وشك منها وابتسمي واستني. لما تبتسم، ابتسمي وقولي «حبيبتي!».","","طلّعي أصوات مضحكة مع الابتسامة.","",""],
-["social",2,7,1,1,3,"مين في المراية؟","شيليها قدام المراية وشاوري: «دي إنتي، ودي ماما».","مراية","حرّكي إيدها وإنتي بتسمّي.","",""],
+["social",2,7,1,1,3,"أهلاً يا اللي في المراية","شيليها قدام المراية وشاوري: «دي إنتي، ودي ماما».","مراية","حرّكي إيدها وإنتي بتسمّي.","",""],
 ["social",3,9,1,1,3,"فين ماما؟","غطي وشك بفوطة صغيرة وقولي «فين ماما؟»، وشيلي الفوطة وقولي «أهو!».","فوطة صغيرة","حطي الفوطة على وشها خفيف وهي تشيلها، وإنتي ماسكة الطرف.","","b"],
 ["social",4,9,1,0,3,"ضحكة البطن","انفخي على بطنها نفخة خفيفة واستني ضحكتها، وبعدين استنيها «تطلب» تاني بنظرة أو صوت.","","","",""],
 ["social",6,12,1,0,3,"صفقة سقفة","العبوا «صفقة» وغنّي، وساعديها تصقف. CDC بتستنى ألعاب زي دي حوالين سنة.","","وقّفي واستنيها تكمّل.","cdcMs",""],
@@ -3962,7 +4017,7 @@ var NEWLIB = [
 ["senses",12,24,1,1,5,"عالي وواطي","اخبطي معلقة على حلة، وعلى كوباية بلاستيك، وعلى كرتونة: أصوات مختلفة. سمّي «عالي» و«واطي».","معلقة وحاجات من المطبخ","غمّضي عينها وتخمّن.","",""],
 ["senses",12,30,1,1,10,"من كوباية لكوباية","في طشت فيه شوية مية، تنقل المية من كوباية لكوباية.","طشت صغير ومية وكوبايات","قمع صغير.","","w"],
 ["senses",24,37,1,1,5,"كيس اللمس","حطي حاجات في كيس قماش، تحط إيدها وتخمّن من غير ما تبص.","كيس قماش و٤ حاجات","تطلّع الحاجة اللي بتقوليها.","","b"],
-["art",0,6,1,0,3,"رقصة في حضنك","شيليها كويس وارقصي بهدوء على أغنية، مرة بسرعة ومرة بالراحة.","","وقّفي لما الأغنية توقف.","",""],
+["art",0,6,1,0,3,"رقصة في حضنك","شيليها وإيدك ساندة راسها، واتمايلي بالراحة على أغنية هادية.","","وقّفي لما الأغنية توقف.","",""],
 ["art",6,12,1,1,3,"طبلة الحلة","حلة مقلوبة ومعلقة خشب: اخبطوا مع بعض على إيقاع أغنية.","حلة ومعلقة خشب","بسرعة وبالراحة.","",""],
 ["art",12,24,1,0,3,"الرقصة الواقفة","شغّلي أغنية وارقصوا، ولما توقفيها تقفوا زي التماثيل.","","","",""],
 ["art",15,37,1,1,5,"بصمة الإيد","لون أصابع للأطفال على إيدها، وتطبع على ورقة.","ألوان أصابع للأطفال وورق","اعملوا من البصمة شجرة.","","p"],
@@ -3990,13 +4045,66 @@ var NEWLIB = [
 ];
 LIB.push.apply(LIB, NEWLIB);
 
+/* ---------- دفعة تالتة من الأنشطة (بتتضاف في آخر المكتبة برضه) ---------- */
+var LIB3 = [
+["think",0,4,1,1,2,"كارت أبيض وأسود","قرّبي من وشها كارت عليه خطوط أو دواير سودا على أبيض، على بعد شبر تقريباً، وسيبيها تبص براحتها.","ورقة بيضا وقلم أسود","بدّلي الكارت بواحد تاني وشوفي هتبص أكتر لأنهي.","",""],
+["think",1,6,1,0,3,"نفس الأغنية قبل الرضعة","غنّي نفس الجملة كل مرة قبل ما ترضّعيها. مع الأيام ممكن تلاقيها بتهدى أول ما تسمعها، عشان عرفت إيه اللي جاي.","","اعملي جملة تانية للحمام.","",""],
+["think",2,7,1,1,3,"ركلة تعمل صوت","وهي على ضهرها، خلي رجلها قريبة من ورق بيخشخش وإنتي ماسكاه. تركل، يعمل صوت، وتكتشف إن هي السبب.","ورق بيخشخش","استني شوية وشوفي هتركل تاني لوحدها؟","","b"],
+["think",7,14,1,1,3,"الكوباية المقلوبة","حطي لعبة أكبر من بقها تحت كوباية شفافة وسيبيها تحاول ترفعها.","كوباية بلاستيك شفافة ولعبة","استخدمي كوباية مش شفافة وهي شايفاكي.","",""],
+["think",9,18,1,1,3,"شدّي الفوطة","حطي لعبة على آخر فوطة صغيرة قدامها، وسيبيها تكتشف إنها لو شدّت الفوطة اللعبة هتيجي.","فوطة صغيرة ولعبة","حطي اللعبة جنب الفوطة مش عليها، وشوفي هتعمل إيه.","","b"],
+["think",14,26,2,1,5,"بيت لكل حاجة","طبق للمعالق وطبق للكوبايات، وهي توزّع كل حاجة في بيتها.","معالق وكوبايات بلاستيك وطبقين","زوّدي نوع تالت.","",""],
+["think",20,37,2,1,5,"نص الصورة","اطوي صورة كبيرة من مجلة نصين ووريها نص واحد: «ده إيه؟»، وبعدين افتحيها.","صورة كبيرة من مجلة","وريها حتة أصغر.","",""],
+["think",28,37,3,1,8,"خريطة أوضتنا","ارسموا سوا الأوضة من فوق: السرير هنا والباب هنا، وحطي علامة على مكان لعبة مخبية.","ورقة وقلم","هي اللي تخبي وترسم العلامة.","",""],
+["fine",0,4,1,0,2,"صباعي في كفك","حطي صباعك في كفها وسيبيها تقفل عليه، وكلّميها وإنتوا ماسكين في بعض.","","صباع في كل إيد.","",""],
+["fine",1,5,1,1,3,"قماشة في الإيد","لمّسي كفها بطرف قماشة ناعمة لحد ما تفتح إيدها وتمسكها، وإنتي ماسكة الطرف التاني.","قماشة ناعمة","جرّبي قماشة ملمسها مختلف.","","b"],
+["fine",10,18,1,1,5,"كور الشراب في العلبة","كور شرابات كبيرة وعلبة مفتوحة: تحط واحدة ورا واحدة وتفضّيها وتعيد.","شرابات ملفوفة وعلبة","علبة فتحتها أصغر.","",""],
+["fine",16,28,2,1,5,"ورق الهدايا","قطّعوا ورق كبير بإيديكم وكوّروه، وارموه في السبت.","ورق وسبت","كور أصغر بصوابعها بس، وإنتي معاها.","","p"],
+["fine",22,37,2,1,5,"دبّسي المشابك على الكرتونة","مشابك غسيل سهلة وحرف كرتونة: تفتح المشبك وتثبّته، وصوابعك مع صوابعها في الأول.","مشابك غسيل وكرتونة","ثبّتي مشبك على كل لون.","",""],
+["fine",26,37,2,1,5,"لفّي الهدية","لعبة وورقة كبيرة: تلفّها وتلزقها، وبعدين تهديها لحد في البيت.","ورقة كبيرة وشريط ورق","تختار هي اللعبة والحد اللي هياخدها.","",""],
+["social",0,3,1,0,2,"نفَسك ونفَسها","وهي صاحية في حضنك، خدي نفس بطيء واحكي لها بصوت واطي. الهدوء ليكم إنتوا الاتنين.","","زوّدي دندنة هادية.","",""],
+["social",0,4,1,0,3,"صوت بابا","بابا أو تيتا أو أي حد من البيت يشيلها ويحكي لها يومه بصوت هادي وهي باصة في وشه.","","نفس الحكاية كل يوم في نفس الوقت.","",""],
+["social",5,11,1,0,3,"هات بوسة وطير","قرّبي وشك ببطء وقولي «هاجي... هاجي...» وبوسي خدها، وبعدين استني تطلبها بنظرة أو صوت.","","سكتة أطول قبل البوسة.","",""],
+["social",11,20,1,1,3,"نسلّم على الصور","قدام صور العيلة: «صباح الخير يا تيتا»، ولوّحوا لكل واحد.","صور العيلة","هي تختار هتسلّم على مين.","",""],
+["social",16,30,1,0,3,"شكراً يا ماما","ناوليها حاجة وقولي «اتفضلي»، ولما ترجعها قولي «شكراً». مرة ورا مرة بالضحك.","","تقدّم حاجة لحد تاني في البيت.","",""],
+["social",26,37,2,0,5,"وزير اليوم","النهاردة هي المسؤولة عن حاجة صغيرة: تنادي الناس على الأكل أو توزّع المناديل.","","تختار هي مهمة بكرة.","",""],
+["focus",4,10,1,1,3,"اللعبة اللي بتمشي","حرّكي لعبة ملونة ببطء على الأرض من اليمين للشمال وسيبي عينيها تمشي معاها.","لعبة ملونة","عدّيها ورا مخدة وشوفي هتستناها الناحية التانية؟","",""],
+["focus",5,12,1,0,2,"اسمها من بعيد","نادي اسمها بهدوء من ورا ضهرها، ولما تلف ابتسمي لها جامد.","","همس، أو من ناحية تانية.","",""],
+["focus",8,16,1,1,3,"الكورة وراحت","دحرجي كورة لحد ما تستخبى ورا الكنبة واسألي «راحت فين؟» واستنيها تدوّر.","كورة","بدّلي الناحية اللي بتستخبى فيها.","",""],
+["focus",10,20,1,1,5,"صفحة صفحة","كتاب سميك: هي تقلّب وإنتي تقولي كلمة واحدة عن كل صفحة، على سرعتها هي.","كتاب صفحاته سميكة","اسأليها عن حاجة في الصفحة وتشاور.","",""],
+["focus",14,26,1,1,3,"استني... يلا!","وقّفي عربية لعبة على كتاب مايل وقولي «استني... استني... يلا!» وسيبوها تنزل.","عربية لعبة وكتاب","هي اللي تقول يلا.","",""],
+["focus",20,37,2,0,3,"تمثال الثانية","قفوا من غير حركة لحد ما تعدّي ٣، وبعدين اتنفضوا كلكم.","","عدّي لحد ٥ و٧.","",""],
+["focus",27,37,2,1,5,"عدّي الخبطات","اخبطي على الترابيزة مرتين أو تلاتة وهي تعيد نفس العدد.","ترابيزة","خبطة بطيئة وخبطة سريعة بالترتيب.","",""],
+["senses",0,3,1,0,2,"حضن بالراحة","حطي إيدك مفرودة ودافية على صدرها أو ضهرها من غير حركة، دقيقة كاملة، وهي صاحية.","","همهمة هادية مع اللمسة.","",""],
+["senses",1,6,1,0,3,"شباك الصبح","اقفوا جنب الشباك وفرّجيها على النور والضل، من غير شمس مباشرة في عينيها، وقولي لها اللي شايفاه.","","نفس الشباك بالليل: إيه اللي اتغير؟","",""],
+["senses",5,12,1,1,3,"دافي وفاتر","معلقتين بلاستيك، واحدة من مية فاترة وواحدة على حرارة الأوضة. جرّبيهم على إيدك الأول، وبعدين لمّسيهم كفها.","معلقتين بلاستيك ومية فاترة","سمّي الإحساس كل مرة.","","w"],
+["senses",10,24,1,1,5,"سلة ريحة","ليمون ونعناع وقشر برتقان: شمّوا واحدة واحدة وقولي اسمها. الزيوت العطرية لأ.","ليمون ونعناع وقشر برتقان","غمّضوا وخمّنوا.","",""],
+["senses",18,37,1,1,8,"طريق الرجلين","فوطة، مخدة، سجادة، كرتونة: امشوا عليهم حافيين واحكوا إحساس كل واحدة.","فوطة ومخدة وسجادة وكرتونة","ترتّبهم من الأنعم للأخشن.","","e"],
+["pretend",6,12,1,1,3,"العروسة بتسلّم","حرّكي دبدوب يقرّب منها ويقول «أهلاً» بصوت مضحك، ويستخبى ويرجع.","دبدوب أو شراب في إيدك","الدبدوب يطلب منها حاجة تديهاله.","",""],
+["pretend",7,14,1,1,3,"مممم، طعمه حلو","كوباية فاضية: اعملي إنك بتشربي وقولي «مممم»، وناوليها تجرّب.","كوباية بلاستيك فاضية","تشرّب الدبدوب.","",""],
+["pretend",13,24,1,1,5,"الدبدوب بيلبس","شراب أو طاقية للدبدوب، وهي تلبّسه وتقلّعه.","دبدوب وشراب","يلبس عشان نازلين مشوار.","",""],
+["pretend",22,37,1,1,8,"محطة الصيانة","فرشة ناشفة وفوطة: نصلّح العربيات ونغسلها ونسلّمها لصاحبها.","عربيات لعبة وفوطة","تكتب «إيصال» خربشة.","",""],
+["pretend",28,37,2,0,5,"المذيعة","اعملي معاها لقاء: «معانا النهاردة ضيفة مهمة، أكلتي إيه؟»، وبعدين بدّلوا الأدوار.","","تعمل نشرة عن يومكم.","",""],
+["art",0,6,1,0,3,"دندنة تهويدة العيلة","غنّي لها أغنية كانت بتتغنى لك وإنتي صغيرة، بصوت واطي وهي في حضنك.","","سجّلي كلماتها في «لحظات».","",""],
+["art",8,18,1,1,5,"رسمة الزبادي","نقطة زبادي سادة على صينية الأكل وترسم بصوابعها.","زبادي سادة وصينية","لونين: زبادي ومهروس خضار.","","c"],
+["art",14,26,1,1,5,"شمع على ورقة لازقة","الزقي الورقة على الترابيزة من أطرافها، وشمعتين تخان من ألوان الأطفال، وخربشوا سوا.","ورقة وألوان شمع تخينة","خط طويل وخط قصير.","","p"],
+["art",24,37,2,1,8,"رسم على الموسيقى","شغّلي حاجة هادية وارسموا خطوط ناعمة، وبعدين حاجة سريعة وارسموا نقط.","ورق وألوان","هي اللي تختار اللون للصوت.","","p"],
+["self",7,13,1,1,3,"أمسك الفوطة","بعد الأكل ادّيها فوطة مبلولة تمسح إيديها، وإنتي تكمّلي.","فوطة صغيرة","تمسح بقها.","",""],
+["self",16,30,1,1,3,"الكوباية على الصينية","تشيل كوباية بلاستيك فاضية من الترابيزة للحوض بإيديها الاتنين.","كوباية بلاستيك","فيها شوية مية.","",""],
+["self",26,37,2,1,5,"شنطة المشوار","قبل ما تنزلوا: مية، منديل، ولعبة. هي تجهّزهم وتتأكد إنهم جوه.","شنطة صغيرة","ترسموا قايمة صغيرة تمشي عليها.","",""],
+["out",0,8,1,0,8,"صوت الشارع من البلكونة","وهي في حضنك وإنتي قاعدة بعيد عن السور، اسمعوا الأصوات وسمّي كل صوت.","","اسكتي واستني صوت جديد.","",""],
+["out",3,12,1,1,8,"بطانية على النجيلة","بطانية في الضل، وهي على بطنها أو قاعدة، تبص على الورق والناس وإنتي جنبها.","بطانية","حطيها ناحية تانية تشوف حاجة مختلفة.","sun",""],
+["out",9,18,1,0,8,"نمشي بسرعتها","في مكان آمن، سيبيها هي اللي تختار الاتجاه وامشوا وراها خطوة خطوة.","","وقفة عند كل حاجة تشاور عليها.","",""],
+["move",7,14,1,1,5,"فوق وتحت الترابيزة","لعبة على كرسي واطي وثابت: تشدّ نفسها وتقف وتنزل تاني، وإيدك وراها.","لعبة وكرسي ثابت","بدّلي مكان اللعبة على طول الكرسي.","",""]
+];
+LIB.push.apply(LIB, LIB3);
+
 /* ---------- مراحل جديدة ---------- */
 STAGES.push({ k:'cry', t:'العياط والمغص في الشهور الأولى', age:'من أسابيع لحد ٣–٤ شهور',
   ageNote:'NHS: المغص بيبدأ غالباً لما البيبي يكون عنده كام أسبوع، وبيخلص على ٣ لـ٤ شهور.',
   readyT:'علامات المغص',
   ready:['بتعيط أكتر من ٣ ساعات في اليوم، ٣ أيام في الأسبوع، لمدة أسبوع على الأقل، وهي غير كده بصحة كويسة (NHS).','العياط بيزيد العصر وبالليل (NHS).','صعب تهدى، بتقفل إيديها، وشها يحمر، تشد رجليها لبطنها أو تقوّس ضهرها، وبطنها فيها غازات (NHS).'],
   steps:['اتأكدي الأول من الجوع والحفاضة والغازات (NHS).','شيليها واحضنيها وهزّيها بالراحة (NHS).','خليها مفرودة لفوق شوية وهي بترضع، وطلّعي الغازات بعدها (NHS).','جرّبي حمام دافي أو صوت هادي في الخلفية زي الراديو (NHS).','كمّلي الرضاعة عادي، ومش لازم تغيّري أكلك (NHS).','اطلبي مساعدة من حد في البيت، وخدي نفسك (NHS).'],
-  avoid:['نقط المغص والأعشاب والبروبيوتيك: NHS بتقول مفيش دليل إنها بتنفع.','تدليك العمود الفقري أو «تظبيط الجمجمة»: مفيش دليل، وممكن يأذيها (NHS).'],
+  avoid:['هزّ البيبي بعنف ممنوع تماماً، مهما وصل التعب: بيأذي المخ (NHS).','نقط المغص والأعشاب والبروبيوتيك: NHS بتقول مفيش دليل إنها بتنفع.','تدليك العمود الفقري أو «تظبيط الجمجمة»: مفيش دليل، وممكن يأذيها (NHS).'],
   doc:['طوارئ فوراً: عياط ضعيف، أو حاد وعالي، أو مش شبه عياطها العادي. ثقي في إحساسك (NHS).','الطبيب: لو مفيش حاجة نافعة، أو مش قادرة تستحملي، أو وزنها مش بيزيد، أو لسه مستمر بعد ٤ شهور (NHS).'],
   src:['nhsColic'] });
 STAGES.push({ k:'bf', t:'الرضاعة الطبيعية ومشاكلها', age:'من أول يوم',
@@ -4094,7 +4202,7 @@ var PROBS = {
     ['بتعيط ومش عارفة ليه',['اتأكدي من الجوع والحفاضة والغازات (NHS).','شيليها واحضنيها، وهزّيها بالراحة (NHS).','حمام دافي، أو صوت هادي في الخلفية (NHS).'],'عياط ضعيف، أو حاد وعالي، أو مش شبه عياطها: طوارئ فوراً (NHS).','nhsColic'],
     ['الغازات بعد الرضعة',['خليها مفرودة لفوق شوية وهي بترضع (NHS).','طلّعي الغازات بعد الرضعة (NHS).'],'',
      'nhsColic'],
-    ['أنا تعبت',['المغص بيضايق، بس غالباً مش خطير وبيعدّي مع الوقت (NHS).','اطلبي مساعدة من العيلة أو الصحاب (NHS).','لو مش قادرة تستحملي، ده سبب كفاية تكلّمي الطبيب (NHS).'],'',
+    ['أنا تعبت',['حطيها في سريرها في أمان، واقفلي الباب، وابعدي ١٠ دقايق تهدي فيهم، وبعدين ارجعي لها (NHS).','ممنوع هزّها بعنف أبداً، لأنه بيأذي المخ (NHS).','المغص بيضايق، بس غالباً مش خطير وبيعدّي مع الوقت (NHS).','اطلبي مساعدة من العيلة أو الصحاب (NHS).','لو مش قادرة تستحملي، ده سبب كفاية تكلّمي الطبيب (NHS).'],'',
      'nhsColic']
   ],
   bf:[
@@ -4193,6 +4301,10 @@ LIB.forEach(function(x, n){
   });
 });
 ['a','b','c','d'].forEach(function(a){ IDX[a] = {}; META[a].forEach(function(it, i){ IDX[a][it.uid] = i; }); });
+/* مكرر مع نشاط قديم: بيفضل في مكانه عشان السجل، بس ما بيظهرش ولا بيتقترح */
+var DUP = {'مسّاج بعد الحمام':1, 'بطنها على صدرك':1, 'إيه اللي اختفى؟':1, 'عالي وواطي':1, 'ألو؟':1, 'المطعم':1, 'إيدك في الكم':1, 'من إيد لإيد':1, 'دوّري على اللون':1}, SEENT = {};
+ITEMS.forEach(function(it){ if(DUP[it.t] && SEENT[it.t]) it.off = true; SEENT[it.t] = 1; });
+ITEMS = ITEMS.filter(function(it){ return !it.off; });
 function nowMonths(){ return Math.min(36, ageMonths()); }
 function fitsNow(it){ var m = nowMonths(); return m >= it.min && m < it.max; }
 function owned(){ return store('dlnk5:own') || {}; }
@@ -4200,7 +4312,7 @@ function owned(){ return store('dlnk5:own') || {}; }
 /* ---------- الاختيار اليومي من المكتبة كلها ---------- */
 function eligible(a, i){
   var it = META[a][i];
-  if(!it || !fitsNow(it)) return false;
+  if(!it || it.off || !fitsNow(it)) return false;
   if(!it.old && CAT[it.cat].care) return false;
   return it.mat !== 2 || !!owned()[it.need];
 }
@@ -4400,7 +4512,7 @@ function renderToday(){
           focusType = t; renderToday();
           var n = document.querySelector('#cards h2'); if(n){ n.focus({preventScroll:true}); n.scrollIntoView({block:'center'}); }
         });
-        addSvg(tile, '<span class="tthumb">' + scene(it) + '</span>'); tile.appendChild(metaLine(t, false, it, isDone(t))); tile.appendChild(el('b', null, it.t));
+        addSvg(tile, '<span class="tthumb">' + thumb(it) + '</span>'); tile.appendChild(metaLine(t, false, it, isDone(t))); tile.appendChild(el('b', null, it.t));
       }
       tiles.appendChild(tile);
     });
@@ -4409,7 +4521,7 @@ function renderToday(){
   var line = memoryLine(age, now);
   $('memory').hidden = !line; $('memory').textContent = line;
   $('moodBox').hidden = !(now.getHours() >= 18 || getMood(dk));
-  renderHero(); renderBalance(); renderMore(); renderCompanion(); renderHealthGlance();
+  renderHero(); renderQuick(); renderBalance(); renderMore(); renderCompanion(); renderHealthGlance();
 }
 function renderStageLine(){
   var box = $('stageLine'), k = getActiveStage(), st = k ? stageByKey(k) : null;
@@ -4447,7 +4559,7 @@ function ageText(it){
 }
 function itemRow(it, withPin){
   var d = el('details','item'), s = el('summary'), tt = el('span','tt'), n = doneCounts().n[it.uid] || 0, m = el('span','meta');
-  addSvg(s, '<span class="ithumb">' + scene(it) + '</span>');
+  addSvg(s, '<span class="ithumb">' + thumb(it) + '</span>');
   tt.appendChild(el('b', null, it.t));
   if(!fitsNow(it) || libAge === 'all') m.appendChild(el('span', null, ageText(it)));
   if(it.mins) m.appendChild(el('span', null, minsText(it.mins)));
@@ -4626,7 +4738,7 @@ function renderNotes(){
   document.querySelectorAll('#noteSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-n') === noteTab ? 'true' : 'false'); });
   renderQuilt(); renderDiary(); renderMoments(); renderDeferred();
 }
-var PARENT = {teeth:'health', ms:'health', today:'today', lib:'lib', cat:'lib', shop:'lib', plan:'lib', care:'lib', stages:'stages', health:'health', notes:'notes', vax:'health', growth:'health', file:'health', info:'health', momh:'health', red:null, setup:null};
+var PARENT = {log:'today', keep:'notes', teeth:'health', ms:'health', today:'today', lib:'lib', cat:'lib', shop:'lib', plan:'lib', care:'lib', stages:'stages', health:'health', notes:'notes', vax:'health', growth:'health', file:'health', info:'health', momh:'health', red:null, setup:null};
 var NAVS = ['today','lib','stages','health','notes'];
 function show(v){
   var m = /^cat-(\w+)$/.exec(v); if(m){ if(CAT[m[1]]) libCat = m[1]; v = 'cat'; }
@@ -4642,7 +4754,7 @@ function show(v){
   $('docBtn').hidden = v === 'red';
   if(v !== 'red' && v !== 'setup') lastMain = v;
   if(v !== 'setup') { resolveAge(); renderWho(); }
-  var R = {today:function(){ renderToday(); renderMood(); }, lib:renderLib, cat:renderCat, shop:renderShop, plan:renderPlan, care:renderCare, stages:renderStages, health:renderHealth, notes:renderNotes, vax:renderVax, info:renderInfo, growth:fillGrowthForm, teeth:renderTeeth, ms:renderMs, file:function(){ fillFileForm(); renderFile(); }, setup:startSetup};
+  var R = {log:renderLog, keep:renderKeep, today:function(){ renderToday(); renderMood(); }, lib:renderLib, cat:renderCat, shop:renderShop, plan:renderPlan, care:renderCare, stages:renderStages, health:renderHealth, notes:renderNotes, vax:renderVax, info:renderInfo, growth:fillGrowthForm, teeth:renderTeeth, ms:renderMs, file:function(){ fillFileForm(); renderFile(); }, setup:startSetup};
   if(R[v]) R[v]();
   window.scrollTo(0,0);
 }
@@ -4652,6 +4764,408 @@ function go(v){
   show(v);
   try{ if(location.hash !== hashOf(v)) history.pushState(null, '', hashOf(v)); }catch(e){}
 }
+
+
+/* ================= الهيرو: مشهد بيتغيّر مع الوقت ومع سن الطفل ================= */
+function heroPeriod(){ var h = new Date().getHours(); return h >= 19 || h < 5 ? 'n' : h < 8 ? 'd' : h >= 16 ? 's' : 'm'; }
+function heroScene(p){
+  var sky = {d:['#FFD9C7','#FBD3E4','#E6DBFB'], m:['#D9ECFD','#FBE3EE','#FFE9D9'], s:['#F6C3CF','#FBD2BC','#FFE3B8'], n:['#2B1E4A','#46316F','#7A5AA6']}[p];
+  var hill = p === 'n' ? ['#5B4590','#4A3879','#3B2C64'] : ['#D9CBF8','#C3EADB','#A9DDC8'], x = 'xMinYMax slice';
+  var m = nowMonths(), s = '<svg viewBox="0 0 390 300" preserveAspectRatio="' + x + '" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset=".55" stop-color="' + sky[1] + '"/><stop offset="1" stop-color="' + sky[2] + '"/></linearGradient></defs><rect width="390" height="300" fill="url(#hsky)"/>';
+  if(p === 'n'){
+    s += '<path d="M66 26a26 26 0 1 0 26 38 21 21 0 0 1-26-38z" fill="#FFEFB8"/>';
+    [[130,34,2],[160,70,1.6],[24,96,1.8],[40,22,1.5],[118,88,1.4],[372,24,1.8],[186,28,1.3],[350,120,1.5]].forEach(function(c){ s += sv('circle', {cx:c[0], cy:c[1], r:c[2], fill:'#fff'}); });
+  } else {
+    var sy = p === 'm' ? 50 : 78;
+    s += sv('circle', {cx:70, cy:sy, r:46, fill:'#FFE49A', opacity:.35}) + sv('circle', {cx:70, cy:sy, r:28, fill:'#FFD25E'});
+    s += '<g class="cloud" fill="#fff" opacity=".85"><path d="M108 74a13 13 0 0 1 4-25 18 18 0 0 1 34 4 11 11 0 0 1 4 21z"/><path d="M-8 122a9 9 0 0 1 3-17 13 13 0 0 1 24 3 8 8 0 0 1 3 14z"/></g>';
+  }
+  s += '<path d="M0 214q90-52 200-16t190-22v124H0z" fill="' + hill[0] + '"/><path d="M0 244q120-34 230-6t160-14v76H0z" fill="' + hill[1] + '"/><path d="M0 268q110-16 210-2t180-6v40H0z" fill="' + hill[2] + '"/>';
+  [[300,226],[336,238],[362,222],[268,244]].forEach(function(f, i){ s += limb(f[0], f[1] + 14, f[0], f[1] + 2, p === 'n' ? '#7C66B4' : '#6FBF9F', 2.4) + sv('circle', {cx:f[0], cy:f[1], r:5, fill:['#F59A86','#F6C453','#F08FAF','#fff'][i]}) + sv('circle', {cx:f[0], cy:f[1], r:2, fill:i === 1 ? '#fff' : '#F6C453'}); });
+  /* الطفل بيكبر في الرسمة مع السن: حضن، بعدين قاعد، بعدين واقف */
+  s += '<g class="hp"><g transform="' + (m < 6 ? 'translate(-86 4) scale(1.62)' : 'translate(-54 26) scale(1.45)') + '">';
+  if(m < 6) s += mom('hold', 110, [0, 0]);
+  else { var b = baby(m < 12 ? 'sit' : 'stand', 74); s += mom('sit', 134, [m < 12 ? 100 : 94, m < 12 ? FLOOR - 24 : FLOOR - 44]) + b.svg; if(m < 12) s += PROP.blocks(42, FLOOR); }
+  s += '</g><path d="M' + (m < 6 ? '168 128' : '196 134') + 'l5-5a4 4 0 0 1 6 6l-11 11-11-11a4 4 0 0 1 6-6z" fill="#F07F8F" class="hh"/></g>';
+  return s + '</svg>';
+}
+function renderHero(){
+  var h = new Date().getHours(), p = heroPeriod(), sc = document.body.classList.contains('night') ? 'n' : p, nm = kidName(), m = dobMonths(), c = dayCounts(), L = balLimits();
+  $('greet').textContent = h < 5 ? 'لسه صاحية يا ماما؟' : h < 12 ? 'صباح الخير يا ماما' : h < 17 ? 'نهارك حلو يا ماما' : 'مساء الخير يا ماما';
+  $('kidHead').textContent = (p === 'n' ? 'ليلة هادية مع ' : 'يوم جديد مع ') + (nm || childWord());
+  $('kidAge').textContent = m === null ? AGE_LBL[age] : (getGrowth().sex === 'm' ? 'عنده ' : 'عندها ') + monthsText(m);
+  $('heroArt').innerHTML = heroScene(sc);
+  document.querySelector('.hero.home').classList.toggle('nt', sc === 'n');
+  var b = $('heroBal'); b.innerHTML = '';
+  var txt = L.single ? (c.total ? 'يوم هادي، وتمّ' : 'النهاردة حاجة واحدة') : c.total >= L.max ? 'وصلتوا للأقصى، كفاية' : c.total >= L.min ? 'عدّيتوا الأقل، والأقصى ' + toAr(L.max) : (c.total ? 'عملتوا ' + toAr(c.total) + '، والأقل ' : 'أقل حاجة النهاردة ') + toAr(L.min);
+  b.appendChild(el('span', null, txt));
+  if(!L.single){ var d = '<i aria-hidden="true">'; for(var k = 1; k <= L.max; k++) d += '<b class="' + (k <= c.total ? 'on' : '') + (k === L.min ? ' mn' : '') + '"></b>'; addSvg(b, d + '</i>'); }
+}
+
+/* «فرشة سنانها واسعة» للشعر مشط، مش فرشة سنان */
+function propsFor(it, txt, n){ return findProps(txt, n).map(function(p){ return p === 'brush' && it.cat === 'hair' ? 'comb' : p; }); }
+/* صورة صغيرة بتبيّن الحاجة اللي هتلعبوا بيها، مش نفس المشهد كل مرة */
+var THM = {};
+function thumb(it){
+  if(THM[it.uid]) return THM[it.uid];
+  var col = CAT[it.cat].col, c = BGC[col] || BGC.pink, t = it.t + ' ' + it.d + ' ' + (it.need || ''), pr = propsFor(it, it.t + ' ' + (it.need || ''), 1);
+  if(!pr.length && CATPROP[it.cat] && /hands|clean|think|focus|art/.test(it.cat) && ITEMS.indexOf(it) % 2) pr = [CATPROP[it.cat]];
+  var s = '<svg class="ill" viewBox="0 0 96 72" aria-hidden="true"><rect width="96" height="72" fill="' + c[0] + '"/><ellipse cx="48" cy="62" rx="40" ry="7" fill="' + c[1] + '"/>';
+  if(pr.length) s += '<g transform="translate(48 61) scale(' + (pr[0] === 'bubbles' ? 1.05 : 1.62) + ')">' + PROP[pr[0]](pr[0] === 'tape' ? -2 : pr[0] === 'shapes' ? -4 : 0, 0) + '</g>';
+  else { var bp = babyPose(it, t), hold = bp === 'held'; s += '<g transform="' + (hold ? 'translate(-62 -84) scale(1.05)' : bp === 'stand' ? 'translate(-38 -56) scale(.86)' : 'translate(-52 -86) scale(1.05)') + '">' + (hold ? '<g transform="translate(18 6)">' + babyHeld(96, FLOOR - 16) + '</g>' : baby(bp, bp === 'stand' ? 100 : 95).svg) + '</g>'; }
+  return (THM[it.uid] = s + '</svg>');
+}
+
+/* ================= سجل الرضاعة والنوم والحفاضات ================= */
+var LK = {
+  feed:{t:'رضاعة', q:'q0', ic:'<path d="M9 9h6l1.500 3v7a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7z"/><path d="M9 9V7h6v2M10.500 7c0-2 .5-4 1.500-4s1.500 2 1.500 4M8 14.500h4"/>'},
+  sleep:{t:'نوم', q:'q1', ic:'<path d="M19 14.500A7.500 7.500 0 1 1 10.500 5a6 6 0 0 0 8.500 9.500z"/><path d="M15 4h4l-4 4.500h4"/>'},
+  nappy:{t:'حفاضة', q:'q2', ic:'<path d="M3.500 7h17v3.500c-3.500.3-6 2.700-6.500 6.500H10c-.5-3.800-3-6.200-6.500-6.500z"/><path d="M3.500 10.500h4M20.500 10.500h-4"/>'},
+  help:{t:'ساعديني', q:'q3', ic:'<path d="M12 11.500 9.500 9a2.300 2.300 0 0 1 2.500-3.600A2.300 2.300 0 0 1 14.500 9z"/><path d="M4 14.500h3l3 2h3.500a1.500 1.500 0 0 1 0 3H9M7 20.500l2 .5h5.500l6-3.500a1.500 1.500 0 0 0-1.600-2.600L15.500 17"/>'}
+};
+var LV = {left:'شمال', right:'يمين', bottle:'بزازة', food:'أكل', wet:'بلل', dirty:'براز', both:'الاتنين'};
+function lic(k){ return '<span class="qi ' + LK[k].q + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LK[k].ic + '</svg></span>'; }
+function getLog(){ var l = store('dlnk6:log'); return Array.isArray(l) ? l : []; }
+function putLog(l){ l.sort(function(a, b){ return b.s - a.s; }); store('dlnk6:log', l); }
+function nowTs(){ return new Date().getTime(); }
+function logAdd(k, v, s, e){ var l = getLog(), id = nowTs() + '-' + l.length + '-' + Math.floor(Math.random() * 1000); l.push({id:id, k:k, v:v || '', s:s, e:e}); putLog(l); return id; }
+function logSet(id, f){ var l = getLog(); l.forEach(function(x){ if(x.id === id) f(x); }); putLog(l); }
+function logDel(id){ var l = getLog(), x = l.filter(function(y){ return y.id === id; })[0]; putLog(l.filter(function(y){ return y.id !== id; })); return x; }
+function running(k){ return getLog().filter(function(x){ return x.k === k && !x.e; })[0]; }
+function lastOf(k){ return getLog().filter(function(x){ return x.k === k && x.e; })[0]; }
+function durText(ms){
+  var m = Math.max(0, Math.floor(ms / 60000)), h = Math.floor(m / 60), r = m % 60;
+  if(m < 1) return 'أقل من دقيقة';
+  var hs = h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : toAr(h) + (h < 11 ? ' ساعات' : ' ساعة'), ms2 = r === 1 ? 'دقيقة' : r === 2 ? 'دقيقتين' : toAr(r) + (r < 11 ? ' دقايق' : ' دقيقة');
+  return !h ? ms2 : !r ? hs : hs + ' و' + ms2;
+}
+function agoTs(t){ var d = nowTs() - t; return d < 60000 ? 'دلوقتي' : d < 86400000 ? 'من ' + durText(d < 3600000 ? d : Math.round(d / 1800000) * 1800000).replace(/ و٣٠ دقيقة/, ' ونص') : 'من ' + (d < 172800000 ? 'يوم' : toAr(Math.floor(d / 86400000)) + ' أيام'); }
+function clock(t){ return new Date(t).toLocaleTimeString('ar-EG', {hour:'numeric', minute:'2-digit'}); }
+function refreshLog(){ if(view === 'today') renderQuick(); if(view === 'log') renderLog(); }
+function undoAdd(id, msg){ refreshLog(); toast(msg, function(){ logDel(id); refreshLog(); }); }
+function entryText(x){ return LK[x.k].t + (x.v ? ': ' + LV[x.v] : ''); }
+
+function renderQuick(){
+  var box = $('quick'); box.innerHTML = '';
+  ['sleep', 'feed'].forEach(function(k){
+    var r = running(k); if(!r) return;
+    var w = el('div', 'run'); addSvg(w, lic(k));
+    var t = el('div', 'rt'), long = nowTs() - r.s > (k === 'sleep' ? 14 : 2) * 3600000;
+    t.appendChild(el('b', null, (k === 'sleep' ? (getGrowth().sex === 'm' ? 'نايم ' : 'نايمة ') : 'رضعة ' + LV[r.v] + ' ') + (nowTs() - r.s < 60000 ? 'دلوقتي' : 'من ' + durText(nowTs() - r.s))));
+    t.appendChild(el('small', null, long ? 'شكلها اتنسيت. دوسي «خلصت» وعدّلي الوقت.' : 'بدأت ' + clock(r.s)));
+    w.appendChild(t);
+    w.appendChild(btn('go', k === 'sleep' ? (getGrowth().sex === 'm' ? 'صحي' : 'صحيت') : 'خلصت', function(){
+      logSet(r.id, function(x){ x.e = nowTs(); }); refreshLog();
+      if(long) openEntry(r.id); else toast('اتسجلت: ' + durText(nowTs() - r.s) + '.', function(){ logSet(r.id, function(x){ x.e = 0; }); refreshLog(); });
+    }));
+    box.appendChild(w);
+  });
+  var row = el('div', 'qrow');
+  ['feed', 'sleep', 'nappy', 'help'].forEach(function(k){
+    var l = LK[k], b = btn('qb', null, function(){
+      if(k === 'help') openHelp(); else if(k === 'feed') openFeed(); else if(k === 'nappy') openNappy();
+      else if(running('sleep')) toast('النومة شغالة. دوسي «صحيت» لما تصحى.');
+      else undoAdd(logAdd('sleep', '', nowTs(), 0), 'النومة بدأت. نومة هنية.');
+    });
+    addSvg(b, lic(k)); b.appendChild(el('span', null, l.t));
+    var z = k !== 'help' && lastOf(k);
+    b.appendChild(el('small', null, k === 'help' ? 'دلوقتي حالاً' : running(k) ? 'شغالة' : z ? agoTs(z.e) : 'سجّلي'));
+    row.appendChild(b);
+  });
+  box.appendChild(row);
+  if(getLog().length) box.appendChild(btn('quiet wide', 'سجل اليوم والأسبوع', function(){ go('log'); }));
+}
+function openFeed(){
+  var last = getLog().filter(function(x){ return x.k === 'feed' && (x.v === 'left' || x.v === 'right'); })[0], sug = last ? (last.v === 'left' ? 'right' : 'left') : null;
+  openSheet('هترضع منين؟', last ? 'المرة اللي فاتت كانت ' + LV[last.v] : '', function(b){
+    var g = el('div', 'optg');
+    ['right', 'left', 'bottle', 'food'].forEach(function(v){
+      var o = btn('optb' + (v === sug ? ' sug' : ''), LV[v], function(){
+        closeSheet(); var t = nowTs(), r = running('feed');
+        if(r) logSet(r.id, function(x){ x.e = t; });
+        if(v === 'left' || v === 'right') undoAdd(logAdd('feed', v, t, 0), 'العدّاد شغال.'); else undoAdd(logAdd('feed', v, t, t), 'اتسجلت.');
+      });
+      o.appendChild(el('small', null, v === sug ? 'دورها المرة دي' : v === 'left' || v === 'right' ? 'بعدّاد وقت' : 'من غير عدّاد')); g.appendChild(o);
+    });
+    b.appendChild(g);
+    b.appendChild(btn('quiet wide', 'فاتت من شوية؟ ضيفيها بوقتها', function(){ openEntry(null, 'feed'); }));
+  });
+}
+function openNappy(){
+  openSheet('الحفاضة فيها إيه؟', '', function(b){
+    var g = el('div', 'optg');
+    ['wet', 'dirty', 'both'].forEach(function(v){ g.appendChild(btn('optb', LV[v], function(){ closeSheet(); var t = nowTs(); undoAdd(logAdd('nappy', v, t, t), 'اتسجلت.'); })); });
+    b.appendChild(g);
+    b.appendChild(btn('quiet wide', 'فاتت من شوية؟ ضيفيها بوقتها', function(){ openEntry(null, 'nappy'); }));
+  });
+}
+function toLocal(t){ var d = new Date(t); return dateKey(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function openEntry(id, kind){
+  var x = id ? getLog().filter(function(y){ return y.id === id; })[0] : null, k = x ? x.k : kind || 'feed', v = x ? x.v : '';
+  openSheet(x ? 'تعديل: ' + LK[k].t : 'حاجة فاتت', '', function(b){
+    var f = el('div', 'lform');
+    function draw(){
+      f.innerHTML = '';
+      if(!x) f.appendChild(options([['feed', 'رضاعة'], ['sleep', 'نوم'], ['nappy', 'حفاضة']], k, false, function(n){ k = n; v = ''; draw(); }));
+      var vals = k === 'feed' ? ['right', 'left', 'bottle', 'food'] : k === 'nappy' ? ['wet', 'dirty', 'both'] : [];
+      if(vals.length){ if(!v) v = vals[0]; f.appendChild(el('label', null, 'النوع')); f.appendChild(options(vals.map(function(n){ return [n, LV[n]]; }), v, false, function(n){ v = n; draw(); })); }
+      var timed = k === 'sleep' || v === 'left' || v === 'right';
+      var l1 = el('label', null, timed ? 'بدأت' : 'الوقت'), i1 = el('input'); i1.type = 'datetime-local'; i1.id = 'enS'; l1.htmlFor = 'enS'; i1.value = toLocal(x ? x.s : nowTs() - (timed ? 1800000 : 0)); f.appendChild(l1); f.appendChild(i1);
+      var i2 = null;
+      if(timed){ var l2 = el('label', null, 'خلصت'); i2 = el('input'); i2.type = 'datetime-local'; i2.id = 'enE'; l2.htmlFor = 'enE'; i2.value = toLocal(x && x.e ? x.e : nowTs()); f.appendChild(l2); f.appendChild(i2); }
+      var er = el('p', 'err'); er.hidden = true; er.setAttribute('role', 'alert'); f.appendChild(er);
+      var sv2 = btn('wbtn wide', 'احفظي', function(){
+        var s = new Date(i1.value).getTime(), e = i2 ? new Date(i2.value).getTime() : s, bad = isNaN(s) || isNaN(e) ? 'اكتبي الوقت كامل.' : s > nowTs() || e > nowTs() + 60000 ? 'الوقت ده لسه ما جاش.' : e < s ? 'النهاية قبل البداية.' : e - s > 86400000 ? 'أكتر من ٢٤ ساعة؟ راجعي الوقت.' : '';
+        if(bad){ er.textContent = bad; er.hidden = false; return; }
+        if(x) logSet(x.id, function(y){ y.s = s; y.e = e; y.v = v; }); else logAdd(k, v, s, e);
+        closeSheet(); refreshLog(); toast('اتحفظت.');
+      }); sv2.style.marginTop = '16px'; f.appendChild(sv2);
+      if(x) f.appendChild(btn('quiet wide', 'امسحيها', function(){ var o = logDel(x.id); closeSheet(); refreshLog(); toast('اتمسحت.', function(){ var l = getLog(); l.push(o); putLog(l); refreshLog(); }); }));
+    }
+    draw(); b.appendChild(f);
+  });
+}
+function dayStat(d){
+  var a = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), z = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(), r = {feed:0, food:0, nappy:0, wet:0, sleep:0, any:false};
+  getLog().forEach(function(x){
+    var e = x.e || Math.min(nowTs(), z);
+    if(x.k === 'sleep'){ var o = Math.min(e, z) - Math.max(x.s, a); if(o > 0){ r.sleep += o; r.any = true; } return; }
+    if(x.s < a || x.s >= z) return; r.any = true;
+    if(x.k === 'nappy'){ r.nappy++; if(x.v !== 'dirty') r.wet++; } else if(x.v === 'food') r.food++; else r.feed++;
+  });
+  return r;
+}
+function hShort(ms){ var h = ms / 3600000; return toAr(h ? (Math.round(h * 10) / 10) : 0).replace('.', '٫'); }
+function renderLog(){
+  var box = $('logBox'), t = dayStat(new Date()); box.innerHTML = '';
+  var st = el('div', 'lstats');
+  [['c-red', toAr(t.feed), 'رضعات' + (t.food ? '، وأكل ' + toAr(t.food) : '')], ['c-sky', hShort(t.sleep) + ' س', 'نوم النهاردة'], ['c-teal', toAr(t.nappy), 'حفاضات، ' + toAr(t.wet) + ' فيها بلل']].forEach(function(r){ var c = el('div', 'lst ' + r[0]); c.appendChild(el('b', null, r[1])); c.appendChild(el('small', null, r[2])); st.appendChild(c); });
+  box.appendChild(st);
+  box.appendChild(btn('wbtn alt wide', 'ضيفي حاجة فاتت', function(){ openEntry(null, 'feed'); }));
+  if(!getLog().length){ box.appendChild(el('p', 'empty', 'لسه مفيش حاجة متسجلة. من شاشة النهاردة، دوسة واحدة تسجّل رضعة أو نومة أو حفاضة.')); return; }
+  var c2 = el('div', 'card'); c2.appendChild(el('h2', null, 'ساعات النوم آخر ٧ أيام'));
+  var days = []; for(var i = 6; i >= 0; i--){ var d = dayBack(i); days.push([d, dayStat(d)]); }
+  var mx = Math.max(3600000, Math.max.apply(null, days.map(function(x){ return x[1].sleep; }))), w = el('div', 'wkbars');
+  w.setAttribute('role', 'img'); w.setAttribute('aria-label', days.map(function(x){ return x[0].toLocaleDateString('ar-EG', {weekday:'long'}) + ' ' + hShort(x[1].sleep) + ' ساعة'; }).join('، '));
+  days.forEach(function(x, n){ var k = el('div', 'wkb' + (n === 6 ? ' now' : '')), bar = el('i'); bar.style.height = Math.round(x[1].sleep / mx * 74) + 'px'; k.appendChild(el('b', null, x[1].sleep ? hShort(x[1].sleep) : 'ـ')); k.appendChild(bar); k.appendChild(el('span', null, n === 6 ? 'اليوم' : x[0].toLocaleDateString('ar-EG', {weekday:'short'}).replace('ال', ''))); w.appendChild(k); });
+  c2.appendChild(w); c2.appendChild(el('p', 'fine', 'ده اللي اتسجل بس، ولو نسيتي حاجة الرقم هيبقى أقل من الحقيقي.')); box.appendChild(c2);
+  for(var j = 0; j < 7; j++){
+    var dk = dateKey(dayBack(j)), list = getLog().filter(function(x){ return dateKey(new Date(x.s)) === dk; });
+    if(!list.length) continue;
+    box.appendChild(el('h2', 'sech', j === 0 ? 'النهاردة' : j === 1 ? 'امبارح' : dayBack(j).toLocaleDateString('ar-EG', {weekday:'long'})));
+    var rs = el('div', 'rows');
+    list.forEach(function(x){ var b = btn('lrow', null, function(){ openEntry(x.id); }); addSvg(b, lic(x.k)); var s = el('span', 'lt'); s.appendChild(el('b', null, entryText(x))); s.appendChild(el('small', null, clock(x.s) + (!x.e ? '، لسه شغالة' : x.e > x.s ? '، ' + durText(x.e - x.s) : ''))); b.appendChild(s); addSvg(b, CHEV.replace('<svg', '<svg width="20" height="20"')); rs.appendChild(b); });
+    box.appendChild(rs);
+  }
+}
+
+/* ================= «ساعديني دلوقتي»: حل واحد في المرة، وبيفتكر اللي نفع ================= */
+SSRC.nhsCry = 'https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/'; SLBL.nhsCry = 'NHS • تهدئة الطفل اللي بيعيط';
+SSRC.nhsTan = 'https://www.nhs.uk/baby/babys-development/behaviour/temper-tantrums/'; SLBL.nhsTan = 'NHS • نوبات الغضب';
+/* k، العنوان، من شهر، لحد، رسمة المرحلة، علامات خطر، خطوات، مصدر، [مرحلة، رقم المشكلة] */
+var SITS = [
+  {k:'cry', t:'بتعيط ومش عارفة ليه', a:0, z:12, art:'cry', src:'nhsCry', to:'cry',
+   red:['تشنجات، أو مرتخية، أو صعب تصحيها','جلدها أو شفايفها زرقا أو رمادي أو باهتة','صعوبة أو سرعة شديدة في النفس','ترجيع شديد متكرر، أو طفح ما بيختفيش لما تضغطي عليه','حرارتها عالية أو واطية، أو مفيش حفاضة مبلولة من ٨ ساعات'],
+   steps:['شوفي الأساس: جعانة؟ الحفاضة؟ محتاجة تتكرع؟ ولو بترضّعي، قدّمي لها الصدر.','شيليها قريبة منك، واتمشي بيها واتمايلي بالراحة، وكلّميها أو غنّي.','صوت هادي في الخلفية، أو حاجة تبص عليها أو تسمعها، زي شخشيخة.','مسّدي ضهرها بالراحة لفوق وتحت، وهي على صدرك أو على بطنها على رجلك.','جرّبي حمام دافي. فيه أطفال بيهدوا فوراً، وفيه اللي بيعيط أكتر، ساعتها وقّفي.','ممكن كتر الهز والغنا مصحّيها. نيّميها على ضهرها في سريرها في هدوء.'],
+   end:'لو لسه بتعيط ومش بتهدى، أو العياط مش شبه عياطها العادي، ده ممكن يكون تعب. كلّمي الطبيب دلوقتي.'},
+  {k:'sleep', t:'مش عايزة تنام', a:0, z:37, art:'sleep', src:'nhsSleep', to:'sleep', red:[],
+   steps:['وطّي النور، ووطّي صوتك، ومن غير لعب.','اعملي نفس الترتيب الهادي: غيار، هدوم النوم، حكاية، وحضن.','غنّي لها تهويدة بصوت واطي وإنتي ثابتة في مكانك.','حطيها في سريرها على ضهرها وهي نعسانة، وإيدك عليها شوية.','لو صحيت بالليل: رضعة أو غيار لو محتاجة، وبعدها على السرير على طول.'],
+   end:'فيه ليالي بتبقى صعبة، وده بيحصل. لو مشكلة النوم مستمرة، اتكلمي مع الطبيب.'},
+  {k:'tan', t:'نوبة غضب', a:12, z:37, art:'tantrum', src:'nhsTan', to:'tantrum', red:[],
+   steps:['خدي نفس، وخلي صوتك هادي. الزعيق مش بيوقف النوبة.','جعانة ولا تعبانة؟ ممكن يكون ده الحل كله.','لو لسه في أولها، لفتي نظرها بسرعة: «بصي! قطة!».','لو قلتي لأ، ثبّتي عليها. ما ترجعيش فيها، وبلاش رشوة بحلويات.','اتأكدي إنها في مكان مش هتأذي فيه نفسها، واستني جنبها لحد ما تعدّي.','لو هي زعلانة أكتر ما هي متعصبة، وإنتي هادية، احضنيها وطمّنيها.'],
+   end:'عدّت أو هتعدّي. النوبات شائعة في السن ده، وبتقل لما الكلام يزيد.'},
+  {k:'eat', t:'رافضة الأكل', a:6, z:37, art:'picky', src:'nhsFussy', to:'picky', red:[],
+   steps:['ما تغصبيهاش. قدّمي حتة صغيرة وسيبيها تجرّب بإيدها.','كلي معاها من نفس الأكل، والكلام على السفرة خفيف.','غيّري الشكل: مبشور بدل مسلوق، أو حتت تمسكها بإيدها.','شيلي الطبق بهدوء من غير تعليق، وجرّبي نفس الأكلة يوم تاني.','بصي على اليوم: سناكس كتير؟ ولا تعبانة وجعانة زيادة؟'],
+   end:'لو نشيطة ووزنها بيزيد، غالباً واخدة كفايتها. لو قلقانة على وزنها أو بترفض الشرب كمان، كلّمي الطبيب.'},
+  {k:'teeth', t:'سنانها وجعاها', a:3, z:33, art:'teeth', src:'nhsTeeth', to:'teeth', red:[],
+   steps:['حلقة عض نضيفة. لو نوعها ينفع يتبرد: التلاجة بس، مش الفريزر.','اغسلي إيدك ودلّكي اللثة بصباعك بالراحة.','لو بدأت أكل: حاجة تعض عليها زي خضار أو فاكهة، وإنتي جنبها طول الوقت.','حضن ولعب ينسّيها شوية.','امسحي الريالة بالراحة عشان جلدها ما يتهيجش.'],
+   end:'لو حرارتها ٣٨ أو أكتر أو عندها إسهال، ما تحسبيهاش سنان. افتحي «إمتى الدكتور؟».'},
+  {k:'me', t:'أنا اللي تعبت', a:0, z:37, art:'bf', src:'nhsCry', to:null, red:[],
+   steps:['حطيها في سريرها على ضهرها في أمان، واقفلي الباب، وروحي أوضة تانية.','حددي وقت، ١٠ دقايق مثلاً. اشربي مية وخدي نفس بطيء، وبعدين ارجعي لها.','كلّمي حد دلوقتي: جوزك، أختك، صاحبتك. قولي «محتاجاكي ساعة».','لما هي تنام، نامي أو اقعدي. البيت يستنى.'],
+   end:'لو الإحساس ده بيتكرر أو تقيل عليكي، ده سبب كفاية تتكلمي مع طبيب.'}
+];
+function getWorks(){ return store('dlnk6:works') || {}; }
+function openHelp(){
+  openSheet('إيه اللي بيحصل دلوقتي؟', 'هنجرّب حاجة واحدة في المرة', function(b){
+    var g = el('div', 'sits'), m = nowMonths();
+    var r = btn('sit red', 'سخنة، أو حاسة إن فيه حاجة غلط', function(){ closeSheet(); go('red'); }); g.appendChild(r);
+    SITS.forEach(function(s){ if(m < s.a || m >= s.z) return; var x = btn('sit', null, function(){ openSit(s.k); }); x.appendChild(el('span', null, s.t)); addSvg(x, stageArt(s.art)); g.appendChild(x); });
+    b.appendChild(g);
+    b.appendChild(btn('quiet wide', 'مشكلة تانية؟ دوّري في كل المراحل', function(){ closeSheet(); go('stages'); $('pq').focus(); }));
+  });
+}
+function srcLine(k){ var p = el('p', 'src'); p.appendChild(document.createTextNode('المصدر: ')); var a = el('a', null, SLBL[k]); a.href = SSRC[k]; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); return p; }
+function openSit(k){
+  var s = SITS.filter(function(x){ return x.k === k; })[0], w = getWorks()[k] || {}, n = 0;
+  var ord = s.steps.map(function(t, i){ return i; }).sort(function(x, y){ return (w[y] || 0) - (w[x] || 0) || x - y; });
+  var ready = !s.red.length;
+  openSheet(s.t, '', function(b){
+    function foc(q){ var h = b.querySelector(q); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } $('sheetIn').scrollTop = 0; }
+    function draw(){
+      b.innerHTML = '';
+      if(!ready){
+        var f = el('div', 'wflags'), u = el('ul'); f.appendChild(el('b', null, 'قبل أي حاجة: فيه علامة من دول؟')); s.red.forEach(function(x){ u.appendChild(el('li', null, x)); }); f.appendChild(u); b.appendChild(f);
+        var ca = el('a', 'wbtn sos wide', 'أيوه، اتصلي بالإسعاف ١٢٣'); ca.href = 'tel:123'; b.appendChild(ca);
+        b.appendChild(btn('wbtn alt wide', 'لأ، مفيش. نبدأ', function(){ ready = true; draw(); foc('.wt'); })); b.appendChild(srcLine(s.src)); return;
+      }
+      if(k === 'cry' || k === 'me'){ var sh = el('div', 'wflags'); sh.appendChild(el('span', null, 'مهما وصل التعب، ممنوع هزّها بعنف: بيأذي المخ. لو أعصابك تعبت، حطيها في سريرها في أمان وابعدي ١٠ دقايق.')); b.appendChild(sh); }
+      if(n >= ord.length){
+        var e = el('div', 'wstep'); e.appendChild(el('p', 'wt', s.end)); b.appendChild(e);
+        b.appendChild(btn('wbtn wide', 'إمتى الدكتور؟', function(){ closeSheet(); go('red'); }));
+        b.appendChild(btn('wbtn alt wide', 'نجرّب من الأول', function(){ n = 0; draw(); foc('.wt'); }));
+        if(k === 'me') b.appendChild(btn('quiet wide', 'نفسيتك بعد الولادة', function(){ closeSheet(); go('momh'); }));
+      } else {
+        var i = ord[n], pr = '<div class="wprog" aria-hidden="true">'; for(var q = 0; q < ord.length; q++) pr += '<i class="' + (q <= n ? 'on' : '') + '"></i>'; addSvg(b, pr + '</div>');
+        var c = el('div', 'wstep'); c.appendChild(el('p', 'wn', 'جرّبي دي، ' + toAr(n + 1) + ' من ' + toAr(ord.length))); c.appendChild(el('p', 'wt', s.steps[i]));
+        if(w[i]) c.appendChild(el('p', 'wm', w[i] === 1 ? 'نفعت معاكي قبل كده' : 'نفعت معاكي ' + (w[i] === 2 ? 'مرتين' : toAr(w[i]) + ' مرات')));
+        b.appendChild(c);
+        var a = el('div', 'wacts');
+        a.appendChild(btn('wbtn', 'نفعت', function(){ var all = getWorks(), o = all[k] || (all[k] = {}); o[i] = (o[i] || 0) + 1; store('dlnk6:works', all); closeSheet(); toast('الحمد لله. هبدأ لك بيها المرة الجاية.'); }));
+        a.appendChild(btn('wbtn alt', 'لسه، اللي بعدها', function(){ n++; draw(); foc('.wt'); }));
+        b.appendChild(a);
+      }
+      if(s.to) b.appendChild(btn('quiet wide', 'كل اللي يخص «' + stageByKey(s.to).t + '»', function(){ closeSheet(); openStage(s.to); }));
+      b.appendChild(srcLine(s.src));
+    }
+    draw();
+  });
+}
+
+/* ================= خطة الفطام: رضعة رضعة ================= */
+var WF = ['أول ما تصحى', 'قبل القيلولة', 'بعد القيلولة', 'العصر', 'قبل النوم', 'بالليل'];
+function getWean(){ var w = store('dlnk6:wean'); return w && Array.isArray(w.feeds) ? w : {feeds:[], ok:true}; }
+function weanLine(){
+  var w = getWean(); if(!w.feeds.length) return 'اختاري رضعات اليوم، ونشيلهم واحدة واحدة';
+  var l = w.feeds.filter(function(f){ return !f.off; }).length;
+  return !l ? 'خلصتوا كل الرضعات' : 'شيلتوا ' + toAr(w.feeds.length - l) + '، فاضل ' + toAr(l) + (w.ok ? '' : '. مستنيين تستقروا');
+}
+function openWean(){
+  openSheet('خطة الفطام', 'على مهلكم، رضعة واحدة في المرة', function(b){
+    function save(w){ store('dlnk6:wean', w); draw(); if(view === 'today') renderCompanion(); }
+    function draw(){
+      var w = getWean(); b.innerHTML = '';
+      if(!w.feeds.length){
+        var pick = []; b.appendChild(el('p', 'cq', 'بترضع إمتى في اليوم؟ علّمي كل الرضعات:'));
+        var g = el('div', 'pchips'); WF.forEach(function(n){ var c = btn('mini', n, function(){ var i = pick.indexOf(n); if(i === -1) pick.push(n); else pick.splice(i, 1); c.setAttribute('aria-pressed', i === -1 ? 'true' : 'false'); go1.disabled = !pick.length; }); c.setAttribute('aria-pressed', 'false'); g.appendChild(c); }); b.appendChild(g);
+        var go1 = btn('wbtn wide', 'اعملي الخطة', function(){ save({feeds:WF.filter(function(n){ return pick.indexOf(n) !== -1; }).map(function(n){ return {n:n, off:''}; }), ok:true}); }); go1.disabled = true; b.appendChild(go1); b.appendChild(srcLine('nhsStop')); return;
+      }
+      var left = w.feeds.filter(function(f){ return !f.off; }), off = w.feeds.filter(function(f){ return f.off; }).sort(function(x, y){ return x.off < y.off ? 1 : -1; });
+      var c1 = el('div', 'wstep');
+      if(!w.ok && off.length){
+        var dd = dayNum(new Date()) - dayNum(parseDay(off[0].off));
+        c1.appendChild(el('p', 'wn', 'شيلتوا «' + off[0].n + '» ' + agoText(dd))); c1.appendChild(el('p', 'wt', 'صدرك مرتاح، واتعوّدتوا على اليوم من غيرها؟')); b.appendChild(c1);
+        var a = el('div', 'wacts');
+        a.appendChild(btn('wbtn', 'أيوه، استقرينا', function(){ w.ok = true; save(w); }));
+        a.appendChild(btn('wbtn alt', 'لسه', function(){ toast('خدوا وقتكم. مفيش عدد أيام محدد، والتدريج بيمنع الاحتقان.'); })); b.appendChild(a);
+        b.appendChild(btn('quiet wide', 'صدري محتقن أو وجعني', function(){ openProb('wean', 0); }));
+      } else if(left.length){
+        c1.appendChild(el('p', 'wn', off.length ? 'مستقرين. جاهزين للي بعدها' : 'البداية')); c1.appendChild(el('p', 'wt', 'هتشيلي أنهي رضعة؟ مش فارقة أنهي الأول، اختاري الأسهل على يومكم.')); b.appendChild(c1);
+      } else { c1.appendChild(el('p', 'wt', 'خلصتوا كل الرضعات. رحلة طويلة وعدّت، وحضنكم مكمّل.')); b.appendChild(c1); }
+      if(left.length && nowMonths() < 12) b.appendChild(el('p', 'bnote', 'لسه أقل من سنة: كل رضعة تتشال، مكانها لبن صناعي، في بزازة أو كوباية لو أكبر من ٦ شهور (NHS).'));
+      var l = el('div', 'wfeeds'); l.style.marginTop = '14px';
+      w.feeds.forEach(function(f){
+        var r = el('div', 'wfeed' + (f.off ? ' off' : '')); r.appendChild(el('b', null, f.n));
+        if(f.off) r.appendChild(btn('mini', 'رجّعيها', function(){ f.off = ''; w.ok = true; save(w); }));
+        else if(w.ok) r.appendChild(btn('mini', 'نشيلها', function(){ f.off = dateKey(new Date()); w.ok = false; save(w); }));
+        else r.appendChild(el('small', null, 'مكمّلة'));
+        l.appendChild(r);
+      }); b.appendChild(l);
+      b.appendChild(btn('quiet wide', 'ابدئي الخطة من جديد', function(){ var o = JSON.parse(JSON.stringify(w)); save({feeds:[], ok:true}); toast('الخطة اتمسحت.', function(){ save(o); }); }));
+      b.appendChild(srcLine('nhsStop'));
+    }
+    draw();
+  });
+}
+
+/* ================= التطعيمات بالتواريخ ================= */
+function vaxDue(i){ var d = parseDay(getDob()); return d ? addMonths(d, VAX_MONTHS[i]) : null; }
+function renderVax(){
+  var box = $('vaxList'), s = vaxState(), today = parseDay(dateKey(new Date())), next = -1; box.innerHTML = '';
+  VAX.forEach(function(g, i){ var d = vaxDue(i); if(next === -1 && d && d >= today && g.items.some(function(x){ return !s[x[0]]; })) next = i; });
+  if(!getDob()){ var nb = el('div', 'vnext'); nb.appendChild(el('p', 'vd', 'امتى المعاد الجاي؟')); nb.appendChild(el('p', null, 'اكتبي تاريخ الميلاد، وهنحسب لك كل المواعيد.')); nb.appendChild(btn('wbtn', 'اكتبي تاريخ الميلاد', function(){ go('setup'); })); box.appendChild(nb); }
+  if(next !== -1){
+    var due = vaxDue(next), n = dayNum(due) - dayNum(today), c = el('div', 'vnext');
+    c.appendChild(el('p', 'vd', 'تطعيم ' + VAX[next].age + ' ' + (n === 0 ? 'النهاردة' : n === 1 ? 'بكرة' : n === 2 ? 'بعد يومين' : 'بعد ' + toAr(n) + (n < 11 ? ' أيام' : ' يوم'))));
+    c.appendChild(el('p', null, 'حوالي ' + fmtDate(dateKey(due)) + ': ' + VAX[next].items.filter(function(x){ return !s[x[0]]; }).map(function(x){ return x[1].split(' —')[0]; }).join('، ')));
+    c.appendChild(btn('wbtn', 'ضيفي المواعيد لتقويم الموبايل', function(){ saveFileAs('bushra-vaccines.ics', 'text/calendar', vaxIcs()); toast('افتحي الملف اللي نزل، واختاري «إضافة».'); })); box.appendChild(c);
+  }
+  var lates = [], anyDone = Object.keys(s).length > 0;
+  VAX.forEach(function(g, i){ var d = vaxDue(i); if(d && d < today) g.items.forEach(function(x){ if(!s[x[0]]) lates.push(x[0]); }); });
+  function markOld(ids){ var z = vaxState(), o = JSON.parse(JSON.stringify(z)); ids.forEach(function(x){ z[x] = 'old'; }); store('dlnk3:vax', z); renderVax(); renderFile(); toast('اتعلّموا. ضيفي التواريخ من الكارت لو عارفاها.', function(){ store('dlnk3:vax', o); renderVax(); renderFile(); }); }
+  if(!anyDone && lates.length){
+    var fc = el('div', 'vnext'); fc.appendChild(el('p', 'vd', 'أخدت كل اللي فات؟')); fc.appendChild(el('p', null, 'علّميهم مرة واحدة، أو راجعيهم واحد واحد تحت من كارت التطعيم.'));
+    fc.appendChild(btn('wbtn', 'أيوه، أخدتهم كلهم', function(){ markOld(lates); })); box.appendChild(fc);
+  }
+  VAX.forEach(function(g, i){
+    var card = el('div', 'vaxgrp'), d = vaxDue(i), left = g.items.filter(function(x){ return !s[x[0]]; }), late = d && d < today && left.length;
+    card.appendChild(el('h3', null, g.age));
+    if(d) card.appendChild(el('p', 'vwhen' + (late && anyDone ? ' late' : ''), !left.length ? 'كلها تمت' : late && !anyDone ? 'كان معادها حوالي ' + fmtDate(dateKey(d)) : late ? 'كان معادها حوالي ' + fmtDate(dateKey(d)) + '. أخدتها؟ علّميها. فاتت؟ اسألي الوحدة الصحية.' : 'حوالي ' + fmtDate(dateKey(d))));
+    g.items.forEach(function(it, n){
+      var row = el('div', 'vaxrow' + (n === 0 ? ' first' : '')), b = el('button', 'vaxbox'), v = s[it[0]];
+      b.type = 'button'; b.setAttribute('aria-pressed', v ? 'true' : 'false'); b.setAttribute('aria-label', 'تم، ' + it[1]); b.addEventListener('click', function(){ toggleVax(it[0]); }); row.appendChild(b);
+      var t = el('div', 'vaxtxt'); t.appendChild(el('div', 'vaxname', it[1])); t.appendChild(el('div', 'vaxmeta', it[2]));
+      if(v){ var w = el('label', 'vdt', 'تمت يوم'), inp = el('input'); inp.type = 'date'; inp.value = v === 'old' ? '' : v; inp.max = dateKey(new Date()); inp.addEventListener('change', function(){ var z = vaxState(); if(inp.value && inp.value <= inp.max){ z[it[0]] = inp.value; store('dlnk3:vax', z); renderFile(); } }); w.appendChild(inp); t.appendChild(w); }
+      row.appendChild(t); card.appendChild(row);
+    });
+    if(late && left.length > 1) card.appendChild(btn('quiet', 'أخدتهم كلهم', function(){ markOld(left.map(function(x){ return x[0]; })); }));
+    box.appendChild(card);
+  });
+}
+function icsFold(l){ var out = '', n = 0; Array.from(l).forEach(function(c){ var k = unescape(encodeURIComponent(c)).length; if(n + k > 73){ out += '\r\n '; n = 1; } out += c; n += k; }); return out; }
+function vaxIcs(){
+  var s = vaxState(), today = parseDay(dateKey(new Date())), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bushra//AR', 'CALSCALE:GREGORIAN'], f = function(d){ return dateKey(d).replace(/-/g, ''); };
+  VAX.forEach(function(g, i){
+    var d = vaxDue(i), left = g.items.filter(function(x){ return !s[x[0]]; }); if(!d || d < today || !left.length) return;
+    var e = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    L.push('BEGIN:VEVENT', 'UID:bushra-vax-' + i + '-' + f(d) + '@bushra', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + f(d), 'DTEND;VALUE=DATE:' + f(e), icsFold('SUMMARY:تطعيم ' + g.age), icsFold('DESCRIPTION:' + left.map(function(x){ return x[1]; }).join('\\, ') + '\\nالمعاد تقريبي. راجعي الوحدة الصحية وخدي معاكي شهادة الميلاد أو كارت التطعيم.'), 'BEGIN:VALARM', 'ACTION:DISPLAY', icsFold('DESCRIPTION:بكرة تطعيم ' + g.age), 'TRIGGER:-PT14H', 'END:VALARM', 'END:VEVENT');
+  });
+  L.push('END:VCALENDAR'); return L.join('\r\n') + '\r\n';
+}
+function saveFileAs(name, type, text){ var u = URL.createObjectURL(new Blob([text], {type:type + ';charset=utf-8'})), a = el('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }
+
+/* ================= نسخة احتياطية ووضع الليل ================= */
+function allKeys(){ var o = {}; try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(/^dlnk\d/.test(k)) o[k] = localStorage.getItem(k); } }catch(e){} return o; }
+function putAll(o){ Object.keys(allKeys()).forEach(function(k){ localStorage.removeItem(k); }); Object.keys(o).forEach(function(k){ localStorage.setItem(k, o[k]); }); }
+function renderKeep(){
+  var box = $('keepBox'), last = store('dlnk6:bk'), nt = nightMode(); box.innerHTML = '';
+  var a = el('div', 'card'); a.appendChild(el('h2', null, 'نسخة احتياطية'));
+  a.appendChild(el('p', null, 'كل حاجة متسجلة على الموبايل ده بس. لو اتغيّر الموبايل أو اتمسحت بيانات المتصفح، هتضيع. نزّلي نسخة وابعتيها لنفسك.'));
+  a.appendChild(el('p', 'gmsg', last ? 'آخر نسخة: ' + fmtDate(last) : 'لسه ما نزّلتيش نسخة.'));
+  a.appendChild(btn('wbtn wide', 'نزّلي نسخة', function(){ store('dlnk6:bk', dateKey(new Date())); saveFileAs('bushra-' + dateKey(new Date()) + '.json', 'application/json', JSON.stringify({app:'bushra', v:1, at:new Date().toISOString(), data:allKeys()})); renderKeep(); toast('النسخة نزلت في ملفات الموبايل.'); }));
+  var lb = el('label', 'wbtn alt wide', 'رجّعي نسخة قديمة'), inp = el('input'); lb.style.display = 'flex'; lb.style.alignItems = 'center'; lb.style.justifyContent = 'center'; lb.style.cursor = 'pointer'; lb.style.position = 'relative';
+  inp.type = 'file'; inp.accept = '.json,application/json'; inp.id = 'bkFile'; inp.style.cssText = 'position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer';
+  inp.addEventListener('change', function(){ var f = inp.files[0]; if(!f) return; var r = new FileReader(); r.onload = function(){ readBackup(String(r.result)); inp.value = ''; }; r.onerror = function(){ toast('الملف ما اتفتحش.'); }; r.readAsText(f); });
+  lb.appendChild(inp); a.appendChild(lb);
+  var prev = null; try{ prev = localStorage.getItem('bushra:prev'); }catch(e){}
+  if(prev) a.appendChild(btn('quiet wide', 'رجّعي اللي كان قبل آخر استرجاع', function(){ var o = JSON.parse(prev); putAll(o); localStorage.removeItem('bushra:prev'); location.hash = '#today'; location.reload(); }));
+  box.appendChild(a);
+  var c = el('div', 'card'); c.appendChild(el('h2', null, 'وضع الليل')); c.appendChild(el('p', null, 'شاشة غامقة ودافية، عشان رضعة الفجر ما تصحّيكيش زيادة.'));
+  c.appendChild(options([['off', 'نهاري'], ['on', 'ليلي'], ['auto', 'لوحده ٨م–٦ص']], nt, false, function(v){ store('dlnk6:night', v); applyNight(); }));
+  box.appendChild(c);
+}
+function readBackup(txt){
+  var o = null; try{ o = JSON.parse(txt); }catch(e){}
+  var ok = o && o.app === 'bushra' && o.data && typeof o.data === 'object', ks = ok ? Object.keys(o.data) : [];
+  if(ok) ok = ks.length > 0 && ks.every(function(k){ if(!/^dlnk\d[\w:-]*/.test(k) || typeof o.data[k] !== 'string') return false; try{ JSON.parse(o.data[k]); return true; }catch(e){ return false; } });
+  if(!ok){ toast('ده مش ملف نسخة من بُشرى.'); return; }
+  openSheet('ترجّعي النسخة دي؟', o.at ? 'اتعملت يوم ' + fmtDate(String(o.at).slice(0, 10)) : '', function(b){
+    b.appendChild(el('p', 'cq', 'اللي على الموبايل دلوقتي هيتبدّل باللي في النسخة. ولو غيّرتي رأيك، هتلاقي زرار يرجّع اللي كان.'));
+    b.appendChild(btn('wbtn wide', 'رجّعي النسخة', function(){ try{ localStorage.setItem('bushra:prev', JSON.stringify(allKeys())); putAll(o.data); }catch(e){ var p = localStorage.getItem('bushra:prev'); if(p) putAll(JSON.parse(p)); toast('مساحة المتصفح مش كفاية. ما اتغيّرش حاجة.'); return; } location.hash = '#today'; location.reload(); }));
+    b.appendChild(btn('quiet wide', 'لأ، سيبيها', closeSheet));
+  });
+}
+function nightMode(){ var v = store('dlnk6:night'); return v === 'on' || v === 'auto' ? v : 'off'; }
+function applyNight(){
+  var h = new Date().getHours(), m = nightMode(), on = m === 'on' || (m === 'auto' && (h >= 20 || h < 6));
+  document.body.classList.toggle('night', on); document.querySelector('meta[name="theme-color"]').content = on ? '#1A1326' : '#FFF8F3';
+  $('nightBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+  if(view === 'today') renderHero();
+}
+$('nightBtn').addEventListener('click', function(){ store('dlnk6:night', document.body.classList.contains('night') ? 'off' : 'on'); applyNight(); if(view === 'keep') renderKeep(); });
+$('heroBal').addEventListener('click', function(){ $('balance').scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); });
+$('keepBtn').addEventListener('click', function(){ go('keep'); });
+setInterval(function(){ if(document.hidden || !getProfile().ready) return; applyNight(); if(view === 'today' && $('sheet').hidden) renderQuick(); }, 30000);
+applyNight();
 
 window.addEventListener('popstate', function(){ show(fromHash()); });
 NAVS.forEach(function(k){ $('nav-' + k).addEventListener('click', function(){ go(k); }); });
