@@ -476,6 +476,19 @@
   .toast{background:var(--ink);bottom:calc(96px + env(safe-area-inset-bottom));border-radius:18px} .toast button{color:#FFD3E0}
   .call123{background:var(--warn)}
 
+  /* الرسومات */
+  .illw{border-radius:22px;overflow:hidden;margin:8px 0 14px;background:#fff;box-shadow:0 4px 14px rgba(91,63,140,.08);position:relative;z-index:1}
+  .illw.sm{max-width:320px;margin-inline:auto} .illw.cart{max-width:230px}
+  .ill{display:block;width:100%;height:auto}
+  .item .illw{max-width:360px}
+  .how{list-style:none;counter-reset:h;padding:0;margin:0 0 12px}
+  .how li{counter-increment:h;position:relative;padding-inline-start:36px;margin:0 0 8px;font-size:16px;line-height:1.75}
+  .how li::before{content:counter(h, arabic-indic);position:absolute;inset-inline-start:0;top:1px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--plum);font-weight:700;font-size:13.5px;display:grid;place-items:center;font-family:var(--disp)}
+  .item .how li::before{background:var(--lav)}
+  .tile:has(.tthumb),.tile:not(:has(.mot)):has(.tthumb){grid-template-columns:96px 1fr;--soft:var(--ink-soft)}
+  .tthumb{grid-row:1/3;width:96px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(91,63,140,.08)} .tthumb .ill{display:block;width:100%;height:auto}
+  .ithumb{flex:0 0 auto;width:72px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line)} .ithumb .ill{display:block;width:100%;height:auto}
+  .focus .illw{box-shadow:0 6px 18px rgba(59,45,79,.10)}
   @media (min-width:720px){.home h1{font-size:34px}.heroart{width:190px}.glance{gap:12px}.hgrid{grid-template-columns:1fr 1fr 1fr}.htile.big{min-height:140px}}
   @media (max-width:350px){.heroart{width:104px}.home h1{font-size:23px}.trow{grid-template-columns:86px 1fr auto}.glance{grid-template-columns:1fr 1fr}}
 </style>
@@ -2477,6 +2490,7 @@ function stageCard(st, active){
   card.appendChild(head);
 
   var body = el('div','body'), done = getSteps(st.k).done;
+  if(STAGE_ART[st.k]) addSvg(body, '<div class="illw sm">' + stageArt(st.k) + '</div>');
   if(st.ageNote) body.appendChild(el('p','agenote', st.ageNote));
   function section(title, items, marks){
     if(!items || !items.length) return;
@@ -2887,6 +2901,7 @@ function renderMore(){
   if(L.single || c.total < L.min) return;
   if(c.total >= L.max){
     var calm = el('div', 'calm');
+    addSvg(calm, '<div class="illw sm">' + miniScene({pose:'held', col:'sky', bub:'music'}) + '</div>');
     calm.appendChild(el('b', null, 'كفاية كده النهاردة'));
     calm.appendChild(el('p', null, 'عملتوا ' + toAr(c.total) + ' أنشطة. سيبيها تلعب على راحتها، وخدي إنتي كمان نفسك.'));
     box.appendChild(calm);
@@ -2916,6 +2931,7 @@ function renderCompanion(){
   ht.appendChild(el('h2', null, st ? st.t : 'إنتوا في مرحلة إيه؟'));
   h.appendChild(ht); box.appendChild(h);
   if(st){
+    if(STAGE_ART[k]) addSvg(box, '<div class="illw sm cart">' + stageArt(k) + '</div>');
     box.appendChild(line);
     var pr = PROBS[k] || [];
     if(pr.length){
@@ -2946,6 +2962,7 @@ function probBody(k, i, box){
 }
 function openProb(k, i){
   openSheet(PROBS[k][i][0], stageByKey(k).t, function(b){
+    if(STAGE_ART[k]) addSvg(b, '<div class="illw sm">' + stageArt(k) + '</div>');
     probBody(k, i, b);
     var others = el('div', 'pchips');
     PROBS[k].forEach(function(p, j){ if(j !== i) others.appendChild(btn('pchip sm', p[0], function(){ openProb(k, j); })); });
@@ -3227,6 +3244,303 @@ function renderHist(g){
     r.appendChild(el('span', 'fv', toAr(x.h) + ' سم • ' + toAr(x.w) + ' كجم')); w.appendChild(r);
   });
   return w;
+}
+
+/* ================= v6: رسومات كرتونية للأنشطة =================
+   كل نشاط بيترسم من شخصيات وحاجات جاهزة: الأم، والبيبي في وضعه حسب السن والنشاط،
+   والحاجات اللي النشاط محتاجها (كورة، كتاب، مراية...). مفيش صور من برّه. */
+var ILC = {skin:'#F6C9A8', bskin:'#F8D4B9', hair:'#5B3F8C', bhair:'#7A5A3E', dress:'#B7A2EC', dress2:'#9F86E2', suit:'#F4A7BF', suit2:'#EE8FAF', ink:'#5B3F8C', cheek:'#F4A3B4', mouth:'#D9707E'};
+var FLOOR = 140;
+function sv(n, a, inner){ var s = '<' + n; for(var k in a) s += ' ' + k + '="' + a[k] + '"'; return s + (inner === undefined ? '/>' : '>' + inner + '</' + n + '>'); }
+function face(x, y, r, look){
+  var dx = (look || 0) * r * 0.16, e = r * 0.4, w = r * 0.32, ey = y - r * 0.02, sw = Math.max(1.4, r * 0.12).toFixed(1);
+  var arc = function(cx){ return 'M' + (cx - w / 2).toFixed(1) + ' ' + ey.toFixed(1) + 'q' + (w / 2).toFixed(1) + ' ' + (w * 0.55).toFixed(1) + ' ' + w.toFixed(1) + ' 0'; };
+  return '<path d="' + arc(x - e + dx) + arc(x + e + dx) + '" stroke="' + ILC.ink + '" stroke-width="' + sw + '" fill="none" stroke-linecap="round"/>'
+    + '<path d="M' + (x + dx - w / 2).toFixed(1) + ' ' + (y + r * 0.4).toFixed(1) + 'q' + (w / 2).toFixed(1) + ' ' + (w * 0.5).toFixed(1) + ' ' + w.toFixed(1) + ' 0" stroke="' + ILC.mouth + '" stroke-width="' + sw + '" fill="none" stroke-linecap="round"/>'
+    + sv('circle', {cx:(x - e - r * 0.12 + dx).toFixed(1), cy:(y + r * 0.32).toFixed(1), r:(r * 0.15).toFixed(1), fill:ILC.cheek, opacity:.75})
+    + sv('circle', {cx:(x + e + r * 0.12 + dx).toFixed(1), cy:(y + r * 0.32).toFixed(1), r:(r * 0.15).toFixed(1), fill:ILC.cheek, opacity:.75});
+}
+function limb(x1, y1, x2, y2, c, w){ return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + c + '" stroke-width="' + (w || 7) + '" stroke-linecap="round" fill="none"/>'; }
+function curl(x1, y1, cx, cy, x2, y2, c, w){ return '<path d="M' + x1 + ' ' + y1 + 'Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y2 + '" stroke="' + c + '" stroke-width="' + (w || 7) + '" stroke-linecap="round" fill="none"/>'; }
+
+/* ---------- الأم ---------- */
+function momHead(x, y, look){
+  return '<path d="M' + (x - 17) + ' ' + (y + 6) + 'c-3-16 6-27 18-27s20 10 17 26c-4-9-10-13-18-13s-13 5-17 14z" fill="' + ILC.hair + '"/>'
+    + sv('circle', {cx:x, cy:y, r:16, fill:ILC.skin})
+    + '<path d="M' + (x - 16) + ' ' + (y - 2) + 'c0-12 8-19 17-19 10 0 16 7 16 17-5-7-10-10-17-10-7 0-12 4-16 12z" fill="' + ILC.hair + '"/>'
+    + sv('circle', {cx:x + 12, cy:y - 19, r:7, fill:ILC.hair}) + face(x, y + 2, 15, look);
+}
+function mom(pose, x, hand){
+  var s = '';
+  if(pose === 'stand'){
+    s += limb(x - 7, 118, x - 9, FLOOR - 1, ILC.skin, 6) + limb(x + 7, 118, x + 9, FLOOR - 1, ILC.skin, 6);
+    s += '<path d="M' + (x - 14) + ' 70C' + (x - 22) + ' 90 ' + (x - 28) + ' 112 ' + (x - 30) + ' 122H' + (x + 30) + 'C' + (x + 28) + ' 112 ' + (x + 22) + ' 90 ' + (x + 14) + ' 70Z" fill="' + ILC.dress + '"/>';
+    s += curl(x - 12, 78, x - 26, 96, hand[0], hand[1], ILC.skin, 6) + limb(x + 12, 78, x + 20, 104, ILC.skin, 6);
+    s += momHead(x, 50, -1);
+    return s;
+  }
+  if(pose === 'lie'){
+    s += sv('ellipse', {cx:x, cy:FLOOR - 9, rx:62, ry:11, fill:ILC.dress});
+    s += sv('ellipse', {cx:x - 36, cy:FLOOR - 6, rx:24, ry:6, fill:ILC.dress2});
+    s += '<g transform="rotate(-70 ' + (x + 66) + ' ' + (FLOOR - 16) + ')">' + momHead(x + 66, FLOOR - 16, 0) + '</g>';
+    s += curl(x + 30, FLOOR - 18, x + 6, FLOOR - 38, x - 10, FLOOR - 30, ILC.skin, 6);
+    return s;
+  }
+  /* قاعدة على الأرض */
+  s += sv('ellipse', {cx:x, cy:FLOOR - 4, rx:40, ry:9, fill:ILC.dress2});
+  s += '<path d="M' + (x - 34) + ' ' + (FLOOR - 4) + 'C' + (x - 34) + ' ' + (FLOOR - 32) + ' ' + (x - 20) + ' ' + (FLOOR - 50) + ' ' + x + ' ' + (FLOOR - 50) + 'C' + (x + 20) + ' ' + (FLOOR - 50) + ' ' + (x + 34) + ' ' + (FLOOR - 32) + ' ' + (x + 34) + ' ' + (FLOOR - 4) + 'Z" fill="' + ILC.dress + '"/>';
+  if(pose === 'hold'){
+    s += babyHeld(x - 4, FLOOR - 30);
+    s += curl(x + 20, FLOOR - 42, x + 10, FLOOR - 10, x - 24, FLOOR - 26, ILC.skin, 7);
+    s += curl(x - 20, FLOOR - 42, x - 34, FLOOR - 30, x - 22, FLOOR - 18, ILC.skin, 7);
+  } else {
+    s += curl(x - 20, FLOOR - 44, x - 30, FLOOR - 30, hand[0], hand[1], ILC.skin, 7);
+    s += curl(x + 20, FLOOR - 44, x + 30, FLOOR - 26, x + 18, FLOOR - 16, ILC.skin, 7);
+  }
+  s += momHead(x, FLOOR - 68, pose === 'hold' ? -0.5 : -1);
+  return s;
+}
+
+/* ---------- البيبي ---------- */
+function bHead(x, y, r, look){
+  return sv('circle', {cx:x, cy:y, r:r, fill:ILC.bskin})
+    + '<path d="M' + (x - r * 0.92).toFixed(1) + ' ' + (y - r * 0.15).toFixed(1) + 'A' + (r * 0.95).toFixed(1) + ' ' + (r * 0.95).toFixed(1) + ' 0 0 1 ' + (x + r * 0.92).toFixed(1) + ' ' + (y - r * 0.15).toFixed(1) + 'Q' + x + ' ' + (y - r * 0.62).toFixed(1) + ' ' + (x - r * 0.92).toFixed(1) + ' ' + (y - r * 0.15).toFixed(1) + 'z" fill="' + ILC.bhair + '"/>'
+    + '<path d="M' + (x - 2) + ' ' + (y - r + 1).toFixed(1) + 'c1-5 7-6 8-2-3-1-5 0-5 3" stroke="' + ILC.bhair + '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + face(x, y + 1, r, look);
+}
+function babyHeld(x, y){
+  return sv('ellipse', {cx:x + 6, cy:y + 6, rx:20, ry:12, fill:'#FFE1D6'}) + bHead(x - 14, y, 11, 1);
+}
+function baby(pose, x){
+  var s = '', F = FLOOR, h;
+  if(pose === 'back'){
+    s += sv('ellipse', {cx:x, cy:F - 1, rx:40, ry:6, fill:'#fff', opacity:.8});
+    s += limb(x - 12, F - 12, x - 20, F - 30, ILC.bskin, 7) + limb(x - 4, F - 12, x - 6, F - 32, ILC.bskin, 7);
+    s += sv('ellipse', {cx:x, cy:F - 10, rx:18, ry:9, fill:ILC.suit});
+    s += limb(x + 2, F - 16, x - 2, F - 32, ILC.bskin, 6) + limb(x + 10, F - 16, x + 14, F - 32, ILC.bskin, 6);
+    s += bHead(x + 22, F - 13, 11, -1);
+    return {svg:s, hand:[x + 2, F - 32], top:F - 36};
+  }
+  if(pose === 'tummy'){
+    s += sv('ellipse', {cx:x, cy:F - 1, rx:40, ry:6, fill:'#fff', opacity:.8});
+    s += limb(x + 14, F - 7, x + 28, F - 6, ILC.bskin, 7);
+    s += sv('ellipse', {cx:x + 4, cy:F - 9, rx:20, ry:9, fill:ILC.suit});
+    s += limb(x - 10, F - 12, x - 22, F - 4, ILC.bskin, 6);
+    s += bHead(x - 20, F - 26, 11, -1);
+    return {svg:s, hand:[x - 24, F - 4], top:F - 40};
+  }
+  if(pose === 'crawl'){
+    s += limb(x + 12, F - 14, x + 18, F - 2, ILC.suit2, 8) + limb(x - 10, F - 14, x - 14, F - 2, ILC.bskin, 6);
+    s += '<path d="M' + (x - 18) + ' ' + (F - 18) + 'c6-12 30-12 36-2 2 6-4 10-18 10s-20-2-18-8z" fill="' + ILC.suit + '"/>';
+    s += limb(x - 4, F - 14, x - 6, F - 2, ILC.bskin, 6);
+    s += bHead(x - 24, F - 28, 11, -1);
+    return {svg:s, hand:[x - 8, F - 2], top:F - 42};
+  }
+  if(pose === 'stand'){
+    s += limb(x - 5, F - 24, x - 6, F - 2, ILC.bskin, 6) + limb(x + 5, F - 24, x + 6, F - 2, ILC.bskin, 6);
+    s += '<rect x="' + (x - 12) + '" y="' + (F - 46) + '" width="24" height="26" rx="10" fill="' + ILC.suit + '"/>';
+    s += limb(x - 10, F - 40, x - 18, F - 28, ILC.bskin, 5) + limb(x + 10, F - 40, x + 18, F - 50, ILC.bskin, 5);
+    s += bHead(x, F - 58, 12, 1);
+    return {svg:s, hand:[x - 19, F - 27], hand2:[x + 19, F - 51], top:F - 72};
+  }
+  /* قاعدة */
+  s += sv('ellipse', {cx:x, cy:F - 4, rx:17, ry:6, fill:ILC.suit2});
+  s += sv('ellipse', {cx:x, cy:F - 18, rx:13, ry:15, fill:ILC.suit});
+  s += limb(x - 10, F - 24, x - 20, F - 16, ILC.bskin, 5) + limb(x + 10, F - 24, x + 18, F - 14, ILC.bskin, 5);
+  s += bHead(x, F - 42, 12, 1);
+  return {svg:s, hand:[x - 21, F - 15], top:F - 56};
+}
+
+/* ---------- الحاجات ---------- */
+var PROP = {
+  ball:function(x, y){ return sv('circle', {cx:x, cy:y - 10, r:10, fill:'#F59A86'}) + '<path d="M' + (x - 10) + ' ' + (y - 10) + 'h20M' + x + ' ' + (y - 20) + 'c-6 6-6 14 0 20" stroke="#fff" stroke-width="2" fill="none"/>'; },
+  blocks:function(x, y){ return '<rect x="' + (x - 14) + '" y="' + (y - 12) + '" width="12" height="12" rx="2" fill="#F6C453"/><rect x="' + (x) + '" y="' + (y - 12) + '" width="12" height="12" rx="2" fill="#5DBFA3"/><rect x="' + (x - 7) + '" y="' + (y - 24) + '" width="12" height="12" rx="2" fill="#9F86E2"/>'; },
+  book:function(x, y){ return '<path d="M' + (x - 16) + ' ' + (y - 22) + 'l16 4 16-4v18l-16 4-16-4z" fill="#fff" stroke="#9F86E2" stroke-width="2" stroke-linejoin="round"/><path d="M' + x + ' ' + (y - 18) + 'v18" stroke="#9F86E2" stroke-width="2"/>' + sv('circle', {cx:x - 8, cy:y - 12, r:3, fill:'#F59A86'}) + sv('circle', {cx:x + 8, cy:y - 12, r:3, fill:'#5DBFA3'}); },
+  mirror:function(x, y){ return sv('ellipse', {cx:x, cy:y - 16, rx:11, ry:15, fill:'#DCEEFC', stroke:'#F6C453', 'stroke-width':3}) + '<path d="M' + (x - 4) + ' ' + (y - 24) + 'l6-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'; },
+  cup:function(x, y){ return '<path d="M' + (x - 7) + ' ' + (y - 16) + 'h14l-2 16h-10z" fill="#5DBFA3"/>' + sv('ellipse', {cx:x, cy:y - 16, rx:7, ry:2.4, fill:'#BFE8DB'}); },
+  pot:function(x, y){ return '<path d="M' + (x - 14) + ' ' + (y - 14) + 'h28v8a6 6 0 0 1-6 6h-16a6 6 0 0 1-6-6z" fill="#B9BCC9"/><rect x="' + (x - 16) + '" y="' + (y - 16) + '" width="32" height="4" rx="2" fill="#9EA2B3"/>' + limb(x + 6, y - 22, x + 18, y - 34, '#C79A6B', 4); },
+  spoon:function(x, y){ return sv('ellipse', {cx:x, cy:y - 5, rx:13, ry:5, fill:'#fff', stroke:'#F4A7BF', 'stroke-width':2}) + sv('ellipse', {cx:x, cy:y - 7, rx:8, ry:2.4, fill:'#FFE7A8'}) + limb(x + 8, y - 12, x + 20, y - 24, '#9F86E2', 3); },
+  crayon:function(x, y){ return '<rect x="' + (x - 18) + '" y="' + (y - 4) + '" width="36" height="4" rx="1" fill="#fff" stroke="#E7DEF3"/><path d="M' + (x - 10) + ' ' + (y - 3) + 'q6-6 12 0t10 0" stroke="#F59A86" stroke-width="2" fill="none"/>' + '<rect x="' + (x + 8) + '" y="' + (y - 20) + '" width="5" height="16" rx="1.5" fill="#5DBFA3" transform="rotate(25 ' + (x + 10) + ' ' + (y - 12) + ')"/>'; },
+  tub:function(x, y){ return '<path d="M' + (x - 22) + ' ' + (y - 16) + 'h44l-4 16h-36z" fill="#8CC4EE"/>' + sv('ellipse', {cx:x, cy:y - 16, rx:22, ry:4, fill:'#CFE7FA'}) + sv('circle', {cx:x - 8, cy:y - 22, r:3, fill:'#fff', opacity:.9}) + sv('circle', {cx:x + 4, cy:y - 26, r:2.2, fill:'#fff', opacity:.9}); },
+  teddy:function(x, y){ return sv('circle', {cx:x - 6, cy:y - 30, r:4, fill:'#C79A6B'}) + sv('circle', {cx:x + 6, cy:y - 30, r:4, fill:'#C79A6B'}) + sv('ellipse', {cx:x, cy:y - 9, rx:9, ry:10, fill:'#C79A6B'}) + sv('circle', {cx:x, cy:y - 24, r:8, fill:'#D9AE80'}) + sv('circle', {cx:x, cy:y - 22, r:2, fill:'#5B3F8C'}); },
+  rattle:function(x, y){ return sv('circle', {cx:x, cy:y - 22, r:7, fill:'#F6C453'}) + limb(x, y - 15, x, y - 2, '#9F86E2', 3.5) + sv('circle', {cx:x, cy:y - 22, r:2.4, fill:'#fff'}); },
+  toy:function(x, y){ return '<path d="M' + x + ' ' + (y - 26) + 'l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#F6C453"/>'; },
+  cushion:function(x, y){ return '<rect x="' + (x - 22) + '" y="' + (y - 14) + '" width="44" height="14" rx="7" fill="#DCD0FA"/><rect x="' + (x - 16) + '" y="' + (y - 26) + '" width="32" height="13" rx="6.5" fill="#FBD9E6"/>'; },
+  blanket:function(x, y){ return '<path d="M' + (x - 20) + ' ' + (y - 2) + 'q4-14 20-14t20 14z" fill="#FFE1D6"/><path d="M' + (x - 12) + ' ' + (y - 6) + 'l4-4M' + (x - 2) + ' ' + (y - 8) + 'l4-4M' + (x + 8) + ' ' + (y - 6) + 'l4-4" stroke="#F4A7BF" stroke-width="2" stroke-linecap="round"/>'; },
+  box:function(x, y){ return '<rect x="' + (x - 15) + '" y="' + (y - 20) + '" width="30" height="20" rx="3" fill="#E9C9A0"/><path d="M' + (x - 15) + ' ' + (y - 20) + 'l6-6h18l6 6" fill="#F2D9B8"/>'; },
+  phone:function(x, y){ return '<rect x="' + (x - 6) + '" y="' + (y - 22) + '" width="12" height="20" rx="3" fill="#F59A86"/><rect x="' + (x - 4) + '" y="' + (y - 19) + '" width="8" height="10" rx="1.5" fill="#fff"/>'; },
+  shoes:function(x, y){ return '<path d="M' + (x - 16) + ' ' + (y - 1) + 'v-8q0-4 4-4h3q1 5 8 6 3 1 3 6z" fill="#8CC4EE"/><path d="M' + (x + 2) + ' ' + (y - 1) + 'v-8q0-4 4-4h3q1 5 8 6 3 1 3 6z" fill="#8CC4EE"/>'; },
+  brush:function(x, y){ return '<rect x="' + (x - 2) + '" y="' + (y - 24) + '" width="4" height="22" rx="2" fill="#5DBFA3"/><rect x="' + (x - 4) + '" y="' + (y - 30) + '" width="8" height="7" rx="2" fill="#fff" stroke="#8CC4EE"/>'; },
+  comb:function(x, y){ return '<rect x="' + (x - 12) + '" y="' + (y - 14) + '" width="24" height="6" rx="3" fill="#F4A7BF"/><path d="M' + (x - 10) + ' ' + (y - 8) + 'v6M' + (x - 5) + ' ' + (y - 8) + 'v6M' + x + ' ' + (y - 8) + 'v6M' + (x + 5) + ' ' + (y - 8) + 'v6M' + (x + 10) + ' ' + (y - 8) + 'v6" stroke="#F4A7BF" stroke-width="2"/>'; },
+  tape:function(x, y){ return '<path d="M' + (x - 34) + ' ' + (y - 2) + 'q14-6 24 0t24 0t24 0" stroke="#F6C453" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 5"/>'; },
+  stairs:function(x, y){ return '<path d="M' + (x - 22) + ' ' + y + 'v-10h14v-10h14v-10h14v30z" fill="#E9C9A0"/>'; },
+  clothes:function(x, y){ return '<path d="M' + (x - 14) + ' ' + (y - 22) + 'l8-4h12l8 4-3 7-5-2v15h-12v-15l-5 2z" fill="#8FCB9B"/>'; },
+  beads:function(x, y){ return '<path d="M' + (x - 20) + ' ' + (y - 6) + 'q20 -16 40 0" stroke="#9F86E2" stroke-width="1.6" fill="none"/>' + [-14, -5, 5, 14].map(function(d, i){ return sv('circle', {cx:x + d, cy:y - 11 - (i % 3 ? 2 : 0), r:4, fill:['#F59A86', '#F6C453', '#5DBFA3', '#8CC4EE'][i]}); }).join(''); },
+  jar:function(x, y){ return '<rect x="' + (x - 9) + '" y="' + (y - 20) + '" width="18" height="20" rx="4" fill="#DCEEFC"/><rect x="' + (x - 10) + '" y="' + (y - 24) + '" width="20" height="6" rx="2" fill="#F59A86"/>'; },
+  dough:function(x, y){ return '<path d="M' + (x - 16) + ' ' + (y - 2) + 'c0-10 8-14 16-12 10-4 18 4 16 12z" fill="#F4A7BF"/>' + sv('circle', {cx:x + 18, cy:y - 5, r:4, fill:'#8FCB9B'}); },
+  car:function(x, y){ return '<path d="M' + (x - 16) + ' ' + (y - 6) + 'v-6l6-6h14l6 6h6v6z" fill="#F59A86"/>' + sv('circle', {cx:x - 8, cy:y - 4, r:4, fill:'#5B3F8C'}) + sv('circle', {cx:x + 10, cy:y - 4, r:4, fill:'#5B3F8C'}); },
+  bubbles:function(x, y){ return [[0, -30, 8], [12, -44, 6], [-10, -48, 5], [16, -24, 4]].map(function(b){ return sv('circle', {cx:x + b[0], cy:y + b[1], r:b[2], fill:'#fff', 'fill-opacity':.5, stroke:'#8CC4EE', 'stroke-width':1.6}); }).join(''); },
+  hat:function(x, y){ return sv('ellipse', {cx:x, cy:y - 4, rx:16, ry:4, fill:'#F6C453'}) + '<path d="M' + (x - 9) + ' ' + (y - 4) + 'q0-14 9-14t9 14z" fill="#F6C453"/>' + limb(x - 9, y - 7, x + 9, y - 7, '#F59A86', 3); },
+  leaf:function(x, y){ return '<path d="M' + (x - 10) + ' ' + (y - 4) + 'c0-12 12-18 22-18-2 12-8 20-22 18z" fill="#8FCB7B"/><path d="M' + (x - 10) + ' ' + (y - 4) + 'l14-12" stroke="#5E9E52" stroke-width="1.6"/>'; },
+  bag:function(x, y){ return '<rect x="' + (x - 11) + '" y="' + (y - 18) + '" width="22" height="18" rx="4" fill="#9F86E2"/><path d="M' + (x - 5) + ' ' + (y - 18) + 'q5-8 10 0" stroke="#9F86E2" stroke-width="2.6" fill="none"/>'; },
+  colors:function(x, y){ return ['#F59A86', '#F6C453', '#5DBFA3', '#8CC4EE', '#9F86E2'].map(function(c, i){ return '<rect x="' + (x - 20 + i * 8) + '" y="' + (y - 22 + (i % 2) * 3) + '" width="6" height="20" rx="2" fill="' + c + '"/>'; }).join(''); },
+  puzzle:function(x, y){ return '<path d="M' + (x - 16) + ' ' + (y - 2) + 'v-16h8a4 4 0 1 1 8 0h8v16z" fill="#F6C453"/><path d="M' + (x - 2) + ' ' + (y - 2) + 'v-10a4 4 0 1 0 0-6v-0" fill="none"/>' + '<rect x="' + (x + 2) + '" y="' + (y - 14) + '" width="14" height="12" rx="2" fill="#5DBFA3"/>'; },
+  frame:function(x, y){ return '<rect x="' + (x - 14) + '" y="' + (y - 26) + '" width="28" height="24" rx="3" fill="#fff" stroke="#F4A7BF" stroke-width="2.4"/>' + sv('circle', {cx:x - 4, cy:y - 17, r:3.5, fill:'#F6C453'}) + '<path d="M' + (x - 11) + ' ' + (y - 5) + 'l7-8 5 5 4-3 6 6z" fill="#8FCB7B"/>'; },
+  shapes:function(x, y){ return sv('circle', {cx:x - 13, cy:y - 7, r:7, fill:'#F59A86'}) + '<path d="M' + (x - 2) + ' ' + y + 'l7-14 7 14z" fill="#F6C453"/><rect x="' + (x + 14) + '" y="' + (y - 13) + '" width="12" height="12" rx="2" fill="#8CC4EE"/>'; },
+  cards:function(x, y){ return '<rect x="' + (x - 16) + '" y="' + (y - 22) + '" width="16" height="20" rx="3" fill="#fff" stroke="#9F86E2" stroke-width="2" transform="rotate(-10 ' + (x - 8) + ' ' + (y - 12) + ')"/><rect x="' + (x) + '" y="' + (y - 22) + '" width="16" height="20" rx="3" fill="#fff" stroke="#F59A86" stroke-width="2" transform="rotate(8 ' + (x + 8) + ' ' + (y - 12) + ')"/>' + sv('circle', {cx:x + 8, cy:y - 12, r:3.5, fill:'#F59A86'}) + '<path d="M' + (x - 11) + ' ' + (y - 9) + 'l3-6 3 6z" fill="#9F86E2"/>'; },
+  flower:function(x, y){ return limb(x, y, x, y - 18, '#7FBF6E', 3) + [0, 72, 144, 216, 288].map(function(a){ var r = a * Math.PI / 180; return sv('circle', {cx:(x + Math.cos(r) * 6).toFixed(1), cy:(y - 24 + Math.sin(r) * 6).toFixed(1), r:4.5, fill:'#F4A7BF'}); }).join('') + sv('circle', {cx:x, cy:y - 24, r:3.5, fill:'#F6C453'}); },
+  crown:function(x, y){ return '<path d="M' + (x - 14) + ' ' + (y - 4) + 'v-16l7 7 7-10 7 10 7-7v16z" fill="#F6C453"/>'; },
+  hand:function(x, y){ return '<path d="M' + (x - 8) + ' ' + (y - 2) + 'v-14a2.5 2.5 0 0 1 5 0v-4a2.5 2.5 0 0 1 5 0v4a2.5 2.5 0 0 1 5 0v6a2.5 2.5 0 0 1 5 0v4c0 6-4 8-10 8h-2c-4 0-8-2-8-4z" fill="' + ILC.bskin + '" stroke="#E8B696" stroke-width="1.2"/>'; },
+  moon:function(x, y){ return '<path d="M' + (x + 4) + ' ' + (y - 34) + 'a14 14 0 1 0 10 22 11 11 0 0 1-10-22z" fill="#F6C453"/>' + sv('circle', {cx:x - 14, cy:y - 40, r:1.8, fill:'#F6C453'}) + sv('circle', {cx:x + 16, cy:y - 44, r:1.4, fill:'#F6C453'}); },
+  hearts:function(x, y){ return '<path d="M' + x + ' ' + (y - 14) + 'l5-5a3.5 3.5 0 0 1 5 5l-10 10-10-10a3.5 3.5 0 0 1 5-5z" fill="#F07F8F"/>'; }
+};
+/* كلمات تجيب كل حاجة (بتتطبّع بـ norm) */
+var PROPKW = [
+  ['tub', 'ميه مياه حمام حوض طشت حنفيه'], ['mirror', 'مرايه'], ['book', 'كتاب قصه حكايه البوم كتب'], ['blocks', 'مكعب مكعبات برج'],
+  ['ball', 'كوره كور شرابات ملفوفه'], ['cup', 'كوبايه كوبايات كوب'], ['pot', 'حله طبله طبل ايقاع فرقه'], ['spoon', 'معلقه طبق زبادي لقمه وجبه شوكه اكل'],
+  ['crayon', 'قلم الوان ورق ارسم خربش رسم بصمه لزق'], ['teddy', 'عروسه دبدوب'], ['rattle', 'شخليله'], ['cushion', 'مخده مخدات كنبه'],
+  ['blanket', 'بطانيه فوطه قماش قماشه'], ['box', 'كرتونه علبه صندوق سبت كيس'], ['bag', 'شنطه'], ['phone', 'تليفون'], ['shoes', 'جزمه شراب'],
+  ['brush', 'سنان معجون لثه'], ['comb', 'شعر تسريح سرحي مشط'], ['tape', 'شريط خط'], ['stairs', 'سلم سلمه'], ['clothes', 'هدوم تلبس بنطلون جاكيت كم'],
+  ['beads', 'مكرونه خرز خيط'], ['jar', 'برطمان برطمانات غطا'], ['dough', 'عجينه صلصال'], ['car', 'عربيه'], ['bubbles', 'فقاقيع صابون'],
+  ['puzzle', 'بازل'], ['colors', 'لون الوان احمر اخضر اصفر ازرق'], ['frame', 'صور صوره صورتها'], ['shapes', 'اشكال شكل دايره مثلث مربع'], ['cards', 'كروت كارت'],
+  ['flower', 'ورده ورد زرع'], ['crown', 'تاج ملكه'], ['hand', 'ضوافر صوابع صباع ايد ايديها ايدك'], ['hat', 'برنيطه قبعه شمس'], ['leaf', 'ورق شجر شجره جنينه'], ['toy', 'لعبه لعبتها']
+];
+var PROPIDX = null;
+function propIdx(){
+  if(PROPIDX) return PROPIDX;
+  PROPIDX = PROPKW.map(function(p){ return [p[0], norm(p[1]).split(' ')]; });
+  return PROPIDX;
+}
+function findProps(txt, max){
+  var t = ' ' + norm(txt).replace(/[^\u0600-\u06FFa-z0-9]+/g, ' ') + ' ', out = [];
+  propIdx().forEach(function(p){
+    if(out.length >= max) return;
+    for(var i = 0; i < p[1].length; i++){ var w = p[1][i]; if(w && t.indexOf(' ' + w) !== -1){ out.push(p[0]); return; } }
+  });
+  return out;
+}
+
+/* ---------- خلفية ---------- */
+var BGC = {red:['#FFE7E1', '#FFD3C8'], teal:['#E1F5EE', '#C6EADD'], gold:['#FFF3D4', '#FFE4A3'], pink:['#FDE6EE', '#FAD0DF'], green:['#EAF6E1', '#D3ECC2'], sky:['#E4F2FD', '#C9E3F8']};
+function bg(col, out, id){
+  var c = BGC[col] || BGC.pink, s = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="' + c[0] + '"/></linearGradient></defs>';
+  s += '<rect width="240" height="160" rx="22" fill="url(#' + id + ')"/>';
+  if(out){
+    s += sv('circle', {cx:205, cy:30, r:14, fill:'#FFD66B'});
+    s += '<path d="M0 ' + (FLOOR - 6) + 'q60-16 120-4t120-6V160H0z" fill="#CDE9B8"/>';
+    s += '<rect x="20" y="' + (FLOOR - 46) + '" width="7" height="34" rx="3" fill="#C79A6B"/>' + sv('circle', {cx:23, cy:FLOOR - 52, r:17, fill:'#8FCB7B'}) + sv('circle', {cx:34, cy:FLOOR - 44, r:11, fill:'#A6D78F'});
+  } else {
+    s += sv('circle', {cx:38, cy:34, r:16, fill:c[1], opacity:.55}) + sv('circle', {cx:206, cy:22, r:9, fill:c[1], opacity:.6});
+    s += '<path d="M190 40l3-3a2.4 2.4 0 0 1 3.4 3.4l-6.4 6.4-6.4-6.4a2.4 2.4 0 0 1 3.4-3.4z" fill="#F4A7BF" opacity=".8"/>';
+    s += sv('ellipse', {cx:120, cy:FLOOR + 4, rx:116, ry:14, fill:c[1], opacity:.7});
+  }
+  return s;
+}
+function bubble(x, y, kind){
+  var music = kind === 'music', heart = kind === 'heart', txt = !music && !heart ? (kind || 'أ ب') : '';
+  var w = txt ? Math.max(40, Math.min(120, txt.length * 8.5 + 18)) : 40, l = x - w / 2;
+  var inner = music
+    ? '<path d="M' + (x - 6) + ' ' + (y + 4) + 'v-12l12-3v12" stroke="#9F86E2" stroke-width="2.2" fill="none"/>' + sv('circle', {cx:x - 8, cy:y + 5, r:3, fill:'#9F86E2'}) + sv('circle', {cx:x + 4, cy:y + 2, r:3, fill:'#9F86E2'})
+    : heart ? '<path d="M' + x + ' ' + (y + 6) + 'l-8-8a3.6 3.6 0 0 1 8-3 3.6 3.6 0 0 1 8 3z" fill="#F07F8F"/>'
+    : '<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="' + (txt.length > 8 ? 13 : 15) + '" font-weight="700" fill="#5B3F8C" font-family="DalilText,sans-serif">' + txt.replace(/[<>&"]/g, '') + '</text>';
+  return '<path d="M' + (l + 8) + ' ' + (y - 13) + 'h' + (w - 16) + 'a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-' + (w / 2 - 8) + 'l8 7v-7h-' + (w / 2 - 8 + 8) + 'a8 8 0 0 1-8-8v-12a8 8 0 0 1 8-8z" fill="#fff" stroke="#E4DAFB" stroke-width="1.5"/>' + inner;
+}
+function motion(x, y, kind){
+  if(kind === 'roll') return '<path d="M' + (x + 26) + ' ' + (y - 8) + 'q-12-14-26-6" stroke="#9F86E2" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/><path d="M' + (x + 2) + ' ' + (y - 18) + 'l-4 5 6 2" stroke="#9F86E2" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  return '<path d="M' + (x - 6) + ' ' + y + 'q-6-6 0-12M' + (x - 12) + ' ' + (y + 2) + 'q-8-8 0-16" stroke="#9F86E2" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>';
+}
+
+/* ---------- تركيب المشهد ---------- */
+var SCN = {}, scnN = 0;
+var CATPROP = {hair:'comb', hands:'hand', clean:'tub', move:'ball', fine:'blocks', think:'shapes', focus:'cards', talk:'book', social:'teddy', pretend:'crown', senses:'flower', art:'crayon', self:'clothes', out:'flower'};
+function quoteOf(d){ var m = /«([^»]{1,14})»/.exec(d); return m ? m[1] : null; }
+function babyPose(it, t){
+  var mid = (it.min + Math.min(it.max, 37)) / 2, nm = nowMonths();
+  var m = fitsNow(it) ? nm : mid;
+  if(/بطن|بطنها/.test(t)) return 'tummy';
+  if(/ضهر|ضهرها/.test(t) && m < 8) return 'back';
+  if(/شيليها|شيلها|حضنك|دراعك|ترقص.*حضن|رقصه في حضن/.test(t) && m < 12) return 'held';
+  if(/تحبي|تزحف|يحبي|زحف|حبو/.test(t) && m < 16) return 'crawl';
+  if(/تمشي|تنط|تجري|تشوط|نطوا|امشي|مساكه|سلم|تقف|ارقصوا|ترمي/.test(t)) return m < 9 ? 'sit' : 'stand';
+  if(m < 4) return 'back';
+  if(m < 10) return 'sit';
+  if(m < 13) return /move|out/.test(it.cat) ? 'crawl' : 'sit';
+  return /move|out|self/.test(it.cat) ? 'stand' : 'sit';
+}
+function scene(it){
+  if(SCN[it.uid]) return SCN[it.uid];
+  var t = it.t + ' ' + it.d + ' ' + (it.need || ''), col = CAT[it.cat].col, out = it.cat === 'out' || /جنينه|جنينة|حديقة|مشوار|الشارع|برّه/.test(t);
+  var bp = babyPose(it, t), props = findProps(it.t + ' ' + (it.need || '') + ' ' + it.d, 2), id = 'sg' + (++scnN);
+  if(out){ props = props.filter(function(p){ return p !== 'leaf'; }); }
+  if(!props.length && CATPROP[it.cat]) props = [CATPROP[it.cat]];
+  var lie = /صدرك|على صدر/.test(t);
+  var s = '<svg class="ill" viewBox="0 0 240 160" role="img" aria-label="رسمة توضيحية: ' + it.t.replace(/"/g, '') + '">' + bg(col, out, id);
+  if(lie){
+    s += mom('lie', 132, [0, 0]);
+    s += '<g transform="translate(0 -22)">' + baby('tummy', 120).svg + '</g>';
+    s += bubble(180, 58, 'heart') + '</svg>';
+    return (SCN[it.uid] = s);
+  }
+  var momPose = bp === 'held' ? 'hold' : bp === 'stand' && /move|out/.test(it.cat) ? 'stand' : 'sit', bx = 96, mx = 172;
+  if(bp === 'held'){
+    s += mom('hold', 140, [0, 0]);
+    if(props[0]) s += PROP[props[0]](70, FLOOR);
+    if(/غني|اغنيه|أغنية|ارقص|ترقص|رقص|مزيكا/.test(t)) s += bubble(92, 46, 'music'); else if(/talk|social/.test(it.cat)) s += bubble(92, 46, 'heart');
+    s += '</svg>';
+    return (SCN[it.uid] = s);
+  }
+  var b = baby(bp, bx);
+  var hand = momPose === 'stand' ? [b.hand2 ? b.hand2[0] + 6 : bx + 18, b.hand2 ? b.hand2[1] : FLOOR - 50] : [bx + 30, FLOOR - 22];
+  s += mom(momPose, mx, hand);
+  /* الحاجة الأساسية قدام البيبي، والتانية ورا */
+  var hp = {rattle:1, spoon:0, cup:1, phone:1, brush:1, comb:1};
+  if(props[1]) s += PROP[props[1]](bx + 34, FLOOR);
+  if(props[0]){
+    if(props[0] === 'tape') s += PROP.tape(bx, FLOOR + 6);
+    else if(props[0] === 'stairs') s += PROP.stairs(bx - 50, FLOOR);
+    else if(hp[props[0]] && bp !== 'back' && bp !== 'tummy') s += PROP[props[0]](b.hand[0] - 2, b.hand[1] + 6);
+    else s += PROP[props[0]](bx - 46, FLOOR);
+  }
+  s += b.svg;
+  if(props[0] === 'ball' && /move|out/.test(it.cat)) s += motion(bx - 46, FLOOR - 4, 'roll');
+  else if(bp === 'back' && /move/.test(it.cat)) s += motion(bx - 18, FLOOR - 28, 'kick');
+  var q = quoteOf(it.d), bx2 = Math.min(mx - 30, 230 - (q ? Math.min(120, q.length * 8.5 + 18) / 2 : 20));
+  if(/غني|اغنيه|أغنية|ارقص|رقص|مزيكا|ايقاع/.test(norm(t))) s += bubble(mx - 40, 34, 'music');
+  else if(q && /talk|social|think|focus|pretend|self|senses|hair|hands|clean|art/.test(it.cat)) s += bubble(bx2, 30, q);
+  else if(it.cat === 'talk') s += bubble(mx - 40, 34, /سمّي|سمي|كلمه|كلمتها|اسم/.test(norm(t)) ? 'أ ب' : 'heart');
+  else if(it.cat === 'social') s += bubble(mx - 40, 34, 'heart');
+  else if(it.cat === 'think' || it.cat === 'focus') s += bubble(mx - 40, 34, '؟');
+  s += '</svg>';
+  return (SCN[it.uid] = s);
+}
+/* مشهد بسيط لحاجات غير الأنشطة */
+function miniScene(opts){
+  var id = 'sg' + (++scnN), s = '<svg class="ill" viewBox="0 0 240 160" aria-hidden="true">' + bg(opts.col || 'pink', !!opts.out, id);
+  if(opts.pose === 'held') s += mom('hold', 140, [0, 0]);
+  else {
+    var b = baby(opts.pose || 'sit', 96);
+    s += mom(opts.mom || 'sit', 172, [126, FLOOR - 22]);
+    (opts.props || []).forEach(function(p, i){ s += PROP[p](i ? 130 : 50, FLOOR); });
+    s += b.svg;
+  }
+  if(opts.bub) s += bubble(opts.pose === 'held' ? 92 : 132, 34, opts.bub);
+  return s + '</svg>';
+}
+var STAGE_ART = {
+  cf:{pose:'sit', props:['spoon', 'cup'], col:'gold'}, wean:{pose:'sit', props:['cup'], col:'pink', bub:'heart'}, sleep:{pose:'back', props:['moon', 'blanket'], col:'sky', bub:'ز ز'},
+  potty:{pose:'stand', props:['tub'], col:'teal'}, teeth:{pose:'sit', props:['brush', 'rattle'], col:'pink'}, tantrum:{pose:'stand', props:['hearts'], col:'red', bub:'heart'},
+  picky:{pose:'sit', props:['spoon', 'cup'], col:'green'}, speech:{pose:'sit', props:['book'], col:'teal', bub:'أ ب'}, biting:{pose:'stand', props:['teddy'], col:'gold', bub:'heart'},
+  nursery:{pose:'stand', props:['bag', 'teddy'], col:'sky', mom:'stand'}, cry:{pose:'held', col:'pink', bub:'music'}, bf:{pose:'held', col:'red', bub:'heart'}
+};
+function stageArt(k){ var o = STAGE_ART[k]; return o ? miniScene(o) : ''; }
+
+/* خطوات «إزاي» من وصف النشاط */
+function howSteps(d){
+  var parts = String(d).split(/(?<=[.!؟?])\s+/).map(function(x){ return x.trim(); }).filter(Boolean);
+  if(parts.length < 2){ var p = el('p', null, d); return p; }
+  var ol = el('ol', 'how');
+  parts.forEach(function(x){ ol.appendChild(el('li', null, x)); });
+  return ol;
 }
 
 var lastMain = 'today';
@@ -4022,10 +4336,10 @@ function upText(it){ return (doneCounts().n[it.uid] || 0) >= 2 ? 'عملتوها
 function activityCard(idx, type, single){
   var it = META[age][idx], done = getRec(age, dateKey(new Date())).done.indexOf(idx) !== -1, a = age;
   var c = el('article','focus c-' + CAT[it.cat].col);
-  addSvg(c, motif(it.cat));
   c.appendChild(metaLine(type, single, it));
   var h = el('h2', null, it.t); h.tabIndex = -1; c.appendChild(h);
-  c.appendChild(el('p', null, it.d));
+  addSvg(c, '<div class="illw">' + scene(it) + '</div>');
+  c.appendChild(howSteps(it.d));
   if(needText(it)) c.appendChild(el('p','need', needText(it)));
   safeNodes(it, c);
   if(it.up && (doneCounts().n[it.uid] || 0) >= 2) c.appendChild(el('p', null, upText(it)));
@@ -4072,7 +4386,7 @@ function renderToday(){
     var isDone = function(t){ return has(t) && rec.done.indexOf(p.items[t]) !== -1; };
     var cur = focusType && has(focusType) ? focusType : order.filter(function(t){ return has(t) && !isDone(t); })[0];
     if(cur) box.appendChild(activityCard(p.items[cur], cur, false));
-    else if(order.some(isDone)){ var ad = el('h2','alldone','خلصتوا التلاتة، وعدّيتوا الحد الأدنى.'); ad.tabIndex = -1; box.appendChild(ad); $('singleBtn').hidden = true; }
+    else if(order.some(isDone)){ addSvg(box, '<div class="illw sm">' + miniScene({pose:'stand', props:['hearts', 'ball'], col:'green', bub:'heart'}) + '</div>'); var ad = el('h2','alldone','خلصتوا التلاتة، وعدّيتوا الحد الأدنى.'); ad.tabIndex = -1; box.appendChild(ad); $('singleBtn').hidden = true; }
     var tiles = el('div','tiles' + (cur ? '' : ' three'));
     order.forEach(function(t){
       if(t === cur) return;
@@ -4086,7 +4400,7 @@ function renderToday(){
           focusType = t; renderToday();
           var n = document.querySelector('#cards h2'); if(n){ n.focus({preventScroll:true}); n.scrollIntoView({block:'center'}); }
         });
-        addSvg(tile, motif(it.cat, isDone(t) ? 'pin c-' + CAT[it.cat].col : '')); tile.appendChild(metaLine(t, false, it, isDone(t))); tile.appendChild(el('b', null, it.t));
+        addSvg(tile, '<span class="tthumb">' + scene(it) + '</span>'); tile.appendChild(metaLine(t, false, it, isDone(t))); tile.appendChild(el('b', null, it.t));
       }
       tiles.appendChild(tile);
     });
@@ -4133,7 +4447,7 @@ function ageText(it){
 }
 function itemRow(it, withPin){
   var d = el('details','item'), s = el('summary'), tt = el('span','tt'), n = doneCounts().n[it.uid] || 0, m = el('span','meta');
-  if(withPin) addSvg(s, motif(it.cat, 'pin c-' + CAT[it.cat].col));
+  addSvg(s, '<span class="ithumb">' + scene(it) + '</span>');
   tt.appendChild(el('b', null, it.t));
   if(!fitsNow(it) || libAge === 'all') m.appendChild(el('span', null, ageText(it)));
   if(it.mins) m.appendChild(el('span', null, minsText(it.mins)));
@@ -4145,7 +4459,7 @@ function itemRow(it, withPin){
   return d;
 }
 function itemBody(it){
-  var b = el('div','ib'); b.appendChild(el('p', null, it.d));
+  var b = el('div','ib'); addSvg(b, '<div class="illw">' + scene(it) + '</div>'); b.appendChild(howSteps(it.d));
   if(needText(it)) b.appendChild(el('p', null, needText(it) + '.'));
   safeNodes(it, b);
   if(it.up) b.appendChild(el('p','up', upText(it)));
