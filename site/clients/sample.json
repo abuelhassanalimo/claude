@@ -10,7 +10,7 @@
   "addr": "مدينة نصر، القاهرة",
   "sep": true,
   "txt": "furqan",
-  "snd": "nature",
+  "snd": "bg",
   "guest": "",
   "pray": "مصلى للرجال ومصلى للسيدات داخل القاعة",
   "prog": [
@@ -33,5 +33,22 @@
   ],
   "men": "المدخل الرئيسي",
   "lad": "مدخل خاص منفصل",
-  "map": ""
+  "map": "",
+  "ds": "",
+  "pal": "",
+  "font": "",
+  "rec": "rahman",
+  "sec": [
+    "aya",
+    "cd",
+    "when",
+    "prog",
+    "adab",
+    "rsvp",
+    "wish",
+    "end"
+  ],
+  "wm": "wa",
+  "nash": "",
+  "tx": {}
 }

@@ -12,60 +12,100 @@ const frame2 = (x, y, w, h, c = G) => `<g fill="none" stroke="${c}"><rect x="${x
 const mark = (R, c = G, w = 1.6) => `<path d="${star(8, R, R * .765)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
 const crescent = (R, c) => `<path d="M${f(R * .34)} ${f(-R * .94)}A${R} ${R} 0 1 0 ${f(R * .94)} ${f(R * .34)}A${f(R * .8)} ${f(R * .8)} 0 1 1 ${f(R * .34)} ${f(-R * .94)}Z" fill="${c}"/>`;
 const olive = (n, c1, c2, fr) => { let s = `<path d="M0 0C30-12 ${n * 12}-20 ${n * 20 + 8}-8" fill="none" stroke="${c2}" stroke-width="2.4" stroke-linecap="round"/>`; for (let i = 0; i < n; i++) { const x = 12 + i * 20, y = -5 - 9 * Math.sin(i / n * Math.PI); s += at(x, y, `<path d="M0 0C5-13 17-19 30-19C25-7 13 1 0 0Z" fill="${i % 2 ? c1 : c2}"/>`, 1, -14) + at(x + 5, y + 1, `<path d="M0 0C5 13 17 17 29 15C23 5 12-1 0 0Z" fill="${i % 2 ? c2 : c1}"/>`, .92, 10); if (i % 2) s += `<ellipse cx="${x + 11}" cy="${y + 9}" rx="4.4" ry="6" fill="${fr}"/>`; } return s; };
-const title = (t, y, size, fill, font, x = 200) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${t.length > 9 ? size * .8 : size}" fill="${fill}" style="font-family:${font}" direction="rtl">${t}</text>`;
-const lg = (id, stops, v = 'x1="0" y1="0" x2="0" y2="1"') => `<linearGradient id="${id}" ${v}>${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a == null ? '' : ` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
 
-/* ===== كتب كتاب: غلاف كتاب ===== */
-const katb = t => ({ full: svg(`<defs>${lg('kc', [[0, '#000', .3], [1, '#000', 0]], 'x1="1" y1="0" x2="0" y2="0"')}</defs>
-  <rect width="400" height="800" fill="#3d4d6b"/>${frame2(26, 26, 348, 748)}${at(200, 292, mark(24))}
-  ${title(t, 386, 54, '#f3e8cf', "'Aref Ruqaa',serif")}<path d="M150 424H250" stroke="${G}"/>
-  <rect x="360" width="40" height="800" fill="url(#kc)"/>`) });
+let uid = 0;
+const LG = (stops, v = 'x1="0" y1="0" x2="0" y2="1"') => { const id = 'g' + ++uid; return [id, `<defs><linearGradient id="${id}" ${v}>${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a == null ? '' : ` stop-opacity="${a}"`}/>`).join('')}</linearGradient></defs>`]; };
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 
-/* ===== فرح: باب داخل عقد ===== */
-const HOLE = 'M58 800V352C58 240 128 214 200 142C272 214 342 240 342 352V800Z';
-const farah = t => ({
-  leaves: svg(`<rect width="400" height="800" fill="#2e5049"/>${[[74, 118], [208, 118]].map(([x, w]) => frame2(x, 250, w, 520) + at(x + w / 2, 420, mark(17))).join('')}
-  <path d="M200 0V800" stroke="#1f3833" stroke-width="3"/>${[184, 216].map(x => `<circle cx="${x}" cy="556" r="4" fill="${G}"/><circle cx="${x}" cy="570" r="11" fill="none" stroke="${G}" stroke-width="2.4"/>`).join('')}`),
-  frame: svg(`<defs><clipPath id="fd"><path clip-rule="evenodd" d="M0-2H400V802H0Z${HOLE}"/></clipPath></defs><g clip-path="url(#fd)"><rect width="400" height="800" fill="#f1e9d8"/></g>
-  <path d="${HOLE}" fill="none" stroke="#8f6b35" stroke-width="1.8"/><path d="M46 800V350C46 230 120 206 200 125C280 206 354 230 354 350V800" fill="none" stroke="#8f6b35"/>
-  ${title(t, 82, 52, '#2e5049', "'Gulzar','Aref Ruqaa',serif")}`)
-});
+/* ===== الألوان: كل لون يصبغ الغلاف والداخل معًا ===== */
+const PAL = {
+  kohly: ['كحلي', '#3d4d6b', '#2a3650'], akhdar: ['أخضر', '#2e5049', '#1f3833'], zaytoni: ['زيتوني', '#56663f', '#3d4a2b'], samawy: ['سماوي', '#3f6a80', '#2a4c5e'],
+  lavender: ['لافندر', '#675a83', '#473c61'], ward: ['وردي', '#92505b', '#743c47'], nebiti: ['نبيتي', '#6e2f3c', '#4c1d28'], hinna: ['طوبي', '#8d5147', '#6c3b34'],
+  bonny: ['بني', '#755a40', '#523d2a'], dahabi: ['ذهبي', '#7d5e2e', '#5a421c'], layli: ['ليلي', '#3a435f', '#2a3349'], fahmy: ['أسود وذهبي', '#35312c', '#211e1b']
+};
+const colors = k => { const [, m, d] = PAL[k] || PAL.akhdar, p = mix('#fcf8f0', m, .025); return { m, d, p, sh: mix(mix(p, '#cfa85a', .16), m, .04), md: mix(m, '#ffffff', .42), lt: mix(m, '#ffffff', .72), g: '#8f6b35', G: '#d3b57a' }; };
+const vars = (k, dark) => { const c = colors(k), v = dark
+  ? { out: c.d, bg: mix(c.m, c.d, .8), ink: '#f8f1e1', sub: mix(c.m, '#ffffff', .84), acc: '#e8cf9c', on: c.d, gold: '#e8cf9c', line: mix(c.m, '#ffffff', .22), soft: mix(c.m, c.d, .4) }
+  : { out: c.m, bg: c.p, ink: mix(c.d, '#000000', .3), sub: mix(c.d, '#ffffff', .1), acc: c.m, on: c.p, gold: '#7f5e2b', line: mix(c.p, '#a3803f', .35), soft: mix(mix(c.p, '#cfa85a', .13), c.m, .035) };
+  return Object.entries(v).map(([n, x]) => `--${n}:${x}`).join(';') + `;color-scheme:${dark ? 'dark' : 'light'}`; };
+const FONTS = { ruqaa: ['رقعة', "'Aref Ruqaa',serif"], gulzar: ['نستعليق', "'Gulzar','Aref Ruqaa',serif"], marhey: ['مرح', "'Marhey','Reem Kufi',sans-serif"], messiri: ['مسيري', "'El Messiri',sans-serif"], amiri: ['نسخ', "'Amiri',serif"] };
+const escT = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
+const title = (t, y, size, fill, font, x = 200) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${f(size * Math.min(1, 9.5 / Math.max(t.length, 1) + .08))}" fill="${fill}" style="font-family:${font};font-weight:${/Gulzar|Rakkas/.test(font) ? 400 : 700}" direction="rtl">${escT(t)}</text>`;
+/* الطبقة: [حركتها عند الفتح، الرسم] */
+const two = (a, b, s) => [[a, s], [b, s]];
 
-/* ===== حنة: ستارة ===== */
-const hinna = t => ({
-  leaves: svg(`<defs>${lg('ha', [[0, '#000', 0], [.5, '#000', .13], [1, '#000', 0]], 'x1="0" y1="0" x2="1" y2="0"')}<pattern id="hb" width="50" height="800" patternUnits="userSpaceOnUse"><rect width="50" height="800" fill="url(#ha)"/></pattern></defs>
-  <rect width="400" height="800" fill="#96594f"/><rect width="400" height="800" fill="url(#hb)"/>
-  ${[186, 192, 208, 214].map((x, i) => `<path d="M${x} 0V800" stroke="${G}" stroke-width="${i % 3 ? 1.6 : .8}"/>`).join('')}<path d="M200 0V800" stroke="#6c3b34" stroke-width="2"/>${[100, 300].map(x => at(x, 420, mark(20, '#e0c48e'))).join('')}`),
-  frame: svg(`<path d="M0-2H400V118${Array.from({ length: 5 }, (_, i) => `C${400 - i * 80} 158 ${320 - i * 80} 158 ${320 - i * 80} 118`).join('')}Z" fill="#f5ebda"/><path d="M400 110${Array.from({ length: 5 }, (_, i) => `C${400 - i * 80} 148 ${320 - i * 80} 148 ${320 - i * 80} 110`).join('')}" fill="none" stroke="#8f6b35"/>
-  ${title(t, 82, 52, '#7d443b', "'Rakkas','Aref Ruqaa',serif")}`)
-});
+/* ===== نبات ===== */
+const ros = (c1, c2, c3) => `<g>${spin(5, `<ellipse cy="-13" rx="12" ry="13" fill="${c1}"/>`)}${spin(5, `<ellipse cy="-7" rx="8.500" ry="9" fill="${c2}"/>`, 36)}<circle r="6.500" fill="${c3}"/><path d="M-4 1A4 4 0 1 1 3 3" fill="none" stroke="${c2}" stroke-width="1.500"/></g>`;
+const jas = (c, k) => `<g>${spin(5, `<ellipse cy="-12" rx="6.500" ry="11" fill="${c}"/>`)}<circle r="4" fill="${k}"/></g>`;
+const hen = (c, k) => `<g>${[[0, -10], [-9, 0], [9, 1], [0, 9], [-6, -15], [7, -14]].map(([x, y]) => at(x, y, spin(4, `<circle cy="-3.400" r="2.900" fill="${c}"/>`) + `<circle r="1.600" fill="${k}"/>`)).join('')}</g>`;
+const leaf = c => `<path d="M0 0C6-16 22-22 40-20C32-4 16 4 0 0Z" fill="${c}"/>`;
+const FLO = {
+  ward: c => [ros(mix('#e9c4c0', c.m, .1), '#d9a19f', '#b9736f'), ['#8a9a78', '#a9b596']], yasmin: c => [jas('#ffffff', '#dcb763'), [mix('#6f8a63', c.m, .3), mix('#93a883', c.m, .15)]],
+  hinna: c => [hen('#f2dfb4', '#c98b4b'), ['#6f8058', '#8f9d72']], zaytoun: c => ['', ['#94a37a', '#6f8058']]
+};
+const garland = (c, type) => { const [fl, lv] = FLO[type](c), N = 40; let a = '', b = ''; for (let i = 0; i < N; i++) { const q = i / N * 2 * Math.PI + .04, C = Math.cos(q), S = Math.sin(q), x = f(200 + 196 * Math.sign(C) * Math.abs(C) ** .42), y = f(400 + 396 * Math.sign(S) * Math.abs(S) ** .42), r = f(q * 180 / Math.PI + 180 + (i % 3 - 1) * 34);
+  a += type === 'zaytoun' ? at(x, y, olive(4, ...OL), .95, r) : at(x, y, at(0, 0, leaf(lv[0]), 1.55, -28) + at(0, 0, leaf(lv[1]), 1.35, 22) + at(0, 0, leaf(lv[0]), 1.1, 70), 1, r); if (fl && i % 2 === 0) b += at(f(x + (200 - x) * .05), f(y + (400 - y) * .025), fl, [1.7, 1.15, 1.4][i / 2 % 3], i * 31); } return a + b; };
+const OL = ['#94a37a', '#6f8058', '#5d5561'];
 
-/* ===== سبوع: سما وهلال وسحاب ===== */
+/* ===== الأغلفة ===== */
+const KIND = {
+  book: (c, t, F) => { const [id, d] = LG([[0, '#000', .3], [1, '#000', 0]], 'x1="1" y1="0" x2="0" y2="0"'); return [['w', svg(`${d}<rect width="400" height="800" fill="${c.m}"/>${frame2(26, 26, 348, 748)}${at(200, 292, mark(24))}${title(t, 386, 54, '#f6ecd6', F)}<path d="M150 424H250" stroke="${G}"/><rect x="360" width="40" height="800" fill="url(#${id})"/>`)]]; },
+  door: (c, t, F, o) => { const H = o.round ? 'M58 800V342A142 142 0 0 1 342 342V800Z' : 'M58 800V352C58 240 128 214 200 142C272 214 342 240 342 352V800Z', H2 = o.round ? 'M46 800V342A154 154 0 0 1 354 342V800' : 'M46 800V350C46 230 120 206 200 125C280 206 354 230 354 350V800', w = 'c' + ++uid, y = o.round ? 300 : 250;
+    return [...two('l', 'r', svg(`<rect width="400" height="800" fill="${c.m}"/>${o.round ? `<path d="M200 200V300M58 300H342" stroke="${G}" stroke-width="1.200"/>${spin(11, `<path d="M0-40V-142" stroke="${G}" stroke-width="1"/>`).replace(/^/, '<g transform="translate(200 342)">')}</g><rect x="58" y="300" width="284" height="500" fill="${c.m}"/><path d="M58 300H342" stroke="${G}" stroke-width="1.600"/>` : ''}${[74, 208].map(x => (o.round ? frame2(x, 318, 118, 190) + frame2(x, 526, 118, 250) : frame2(x, y, 118, 520)) + at(x + 59, o.round ? 413 : 420, mark(17))).join('')}<path d="M200 0V800" stroke="${c.d}" stroke-width="3"/>${[184, 216].map(x => `<circle cx="${x}" cy="556" r="4" fill="${G}"/><circle cx="${x}" cy="570" r="11" fill="none" stroke="${G}" stroke-width="2.400"/>`).join('')}`)),
+      ['fr', svg(`<defs><clipPath id="${w}"><path clip-rule="evenodd" d="M0-2H400V802H0Z${H}"/></clipPath></defs><g clip-path="url(#${w})"><rect width="400" height="800" fill="${o.night ? c.d : c.sh}"/>${o.night ? stars(18) : ''}</g><path d="${H}" fill="none" stroke="${o.night ? G : c.g}" stroke-width="1.800"/><path d="${H2}" fill="none" stroke="${o.night ? G : c.g}"/>${title(t, o.round ? 118 : 86, 54, o.night ? '#f0dcae' : c.m, F)}`)]]; },
+  curtain: (c, t, F) => { const [id, d] = LG([[0, '#000', 0], [.5, '#000', .13], [1, '#000', 0]], 'x1="0" y1="0" x2="1" y2="0"'), k = 'p' + ++uid; return [...two('cl', 'cr', svg(`${d}<defs><pattern id="${k}" width="50" height="800" patternUnits="userSpaceOnUse"><rect width="50" height="800" fill="url(#${id})"/></pattern></defs><rect width="400" height="800" fill="${c.m}"/><rect width="400" height="800" fill="url(#${k})"/>${[186, 192, 208, 214].map((x, i) => `<path d="M${x} 0V800" stroke="${G}" stroke-width="${i % 3 ? 1.6 : .8}"/>`).join('')}<path d="M200 0V800" stroke="${c.d}" stroke-width="2"/>${[100, 300].map(x => at(x, 420, mark(20, '#e0c48e'))).join('')}`)),
+    ['up', svg(`<path d="M0-2H400V118${Array.from({ length: 5 }, (_, i) => `C${400 - i * 80} 158 ${320 - i * 80} 158 ${320 - i * 80} 118`).join('')}Z" fill="${c.sh}"/><path d="M400 110${Array.from({ length: 5 }, (_, i) => `C${400 - i * 80} 148 ${320 - i * 80} 148 ${320 - i * 80} 110`).join('')}" fill="none" stroke="${c.g}"/>${title(t, 82, 52, c.m, F)}`)]]; },
+  tent: (c, t, F) => [...two('cl', 'cr', svg(`<rect width="400" height="800" fill="${c.m}"/>${Array.from({ length: 14 }, (_, i) => { const x = -330 + i * 80; return i % 2 ? '' : `<path d="M200 60L${x} 800H${x + 80}Z" fill="${mix(c.m, '#f3e4c8', .3)}"/>`; }).join('')}<path d="M200 60V800" stroke="${c.d}" stroke-width="2.500"/>${[-1, 1].map(s => `<path d="M${200 + s * 7} 60V800" stroke="${G}" stroke-width="1.600"/>`).join('')}`)),
+    ['up', svg(`<path d="M0-2H400V150Q300 196 200 236Q100 196 0 150Z" fill="${c.sh}"/><path d="M400 140Q300 186 200 225Q100 186 0 140" fill="none" stroke="${c.g}"/>${Array.from({ length: 9 }, (_, i) => { const x = 40 + i * 40, y = 236 - Math.abs(x - 200) * .43; return `<path d="M${x} ${f(y)}v16" stroke="${c.g}"/><circle cx="${x}" cy="${f(y + 20)}" r="4.500" fill="${G}"/>`; }).join('')}${title(t, 104, 54, c.m, F)}`)]],
+  sky: (c, t, F, o) => { const day = o.day, [id, d] = LG(day ? [[0, mix(c.m, '#ffffff', .62)], [1, '#fdf3e6']] : [[0, c.d], [.6, mix(c.m, '#ffffff', .22)], [1, '#cbb5ad']]);
+    const cl = [mix(c.m, '#ffffff', day ? .74 : .5), mix('#d9c4bf', c.m, .12), '#f1e6da'];
+    const bal = `<g class="sway" style="transform-origin:200px 300px"><path d="M200 214C124 214 96 270 104 322C112 372 168 406 180 432H220C232 406 288 372 296 322C304 270 276 214 200 214Z" fill="${c.m}"/><path d="M200 214C164 226 152 290 166 350C174 392 186 416 190 432H210C214 416 226 392 234 350C248 290 236 226 200 214Z" fill="#f6ead2"/><path d="M200 214C188 240 186 300 192 360L197 432H203L208 360C214 300 212 240 200 214Z" fill="${G}"/><path d="M182 432L188 462M218 432L212 462" stroke="${c.d}" stroke-width="1.500"/><path d="M184 462H216L212 488H188Z" fill="#a9845a"/></g>`;
+    const bow = ['#d99a92', '#e8bd8b', '#eed9a0', '#a9bf9a', '#93b0bf', '#aa9fc0'].map((x, i) => `<path d="M${40 + i * 15} 520V440A${160 - i * 15} ${160 - i * 15} 0 0 1 ${360 - i * 15} 440V520" fill="none" stroke="${x}" stroke-width="15"/>`).join('');
+    return [['bk', svg(`${d}<rect width="400" height="800" fill="url(#${id})"/>${day ? '' : stars(18) + at(200, 330, crescent(74, '#f0dcae'), 1, 18) + at(214, 318, mark(13, '#f0dcae'))}${day === 'bow' ? bow : ''}${title(t, day === 'bow' ? 440 : day ? 150 : 186, day === 'bow' ? 46 : 60, day ? c.d : '#f7ecd3', F)}`)], ...(day === 'balloon' ? [['fly', svg(bal)]] : []),
+      ...two('tl', 'tr', svg(`${cloud(20, 560, 1, cl[0])}${cloud(340, 580, 1.1, cl[0])}${cloud(110, 650, 1.3, cl[1])}${cloud(320, 670, 1.3, cl[1])}${cloud(40, 730, 1.5, cl[2])}${cloud(270, 745, 1.7, cl[2])}<rect y="770" width="400" height="40" fill="${cl[2]}"/>`))]; },
+  window: (c, t, F) => { const W = 'M66 640V330C66 236 136 214 200 158C264 214 334 236 334 330V640Z', w = 'c' + ++uid; return [...two('l', 'r', svg(`<rect width="400" height="800" fill="${c.m}"/>${[78, 208].map(x => frame2(x, 250, 114, 376, '#dcc398') + at(x + 57, 430, mark(17, '#dcc398'))).join('')}<path d="M200 0V800" stroke="${c.d}" stroke-width="3"/>`)),
+    ['fr', svg(`<defs><clipPath id="${w}"><path clip-rule="evenodd" d="M0-2H400V802H0Z${W}"/></clipPath></defs><g clip-path="url(#${w})"><rect width="400" height="800" fill="${c.sh}"/></g><path d="${W}" fill="none" stroke="${c.g}" stroke-width="1.800"/><path d="M54 640V328C54 226 128 206 200 141C272 206 346 226 346 328V640" fill="none" stroke="${c.g}"/><rect x="38" y="640" width="324" height="14" fill="${mix(c.sh, c.g, .3)}"/>${at(206, 672, olive(6, ...OL), .95)}<g transform="translate(194 672) scale(-1 1)">${at(0, 0, olive(6, ...OL), .95)}</g>${title(t, 92, 58, c.m, F)}`)]]; },
+  envelope: (c, t, F) => { const [id, d] = LG([[0, '#000', .18], [1, '#000', 0]]); return [['dn', svg(`${d}<path d="M0 0L200 392L400 0V800H0Z" fill="${c.m}"/><path d="M0 800L168 452Q200 400 232 452L400 800Z" fill="${mix(c.m, c.d, .22)}"/><path d="M0 0L200 392L400 0" fill="none" stroke="${G}" stroke-width="1.200"/>${title(t, 568, 56, '#f6ecd6', F)}`)],
+    ['fp', svg(`${d}<path d="M-4-4H404V6L216 396Q200 420 184 396L-4 6Z" fill="${mix(c.m, '#ffffff', .1)}"/><path d="M14 12L200 384L386 12" fill="none" stroke="${G}" stroke-width="1"/>${at(200, 392, `<path d="${star(16, 45, 41)}" fill="${G}" stroke-linejoin="round" stroke="${G}" stroke-width="5"/><circle r="33" fill="none" stroke="${c.d}" stroke-width="1.200" opacity=".6"/>${mark(19, c.d, 1.8)}`)}`)]]; },
+  scroll: (c, t, F, o) => { const pp = mix('#f4e8cd', c.m, .05), rod = y => `<rect x="-10" y="${y}" width="420" height="26" fill="${c.m}"/><path d="M0 ${y + 7}H400" stroke="${G}" stroke-width="1.200"/><path d="M0 ${y + 19}H400" stroke="${c.d}" stroke-width="2"/>`;
+    return [['up', svg(`<rect y="-5" width="400" height="405" fill="${pp}"/>${frame2(26, 26, 348, 330, c.g)}${at(200, 118, mark(22, c.g))}${title(t, 246, 60, c.m, F)}${rod(374)}`)], ['dn', svg(`<rect y="400" width="400" height="405" fill="${mix(pp, c.m, .07)}"/>${rod(400)}`)],
+      ['ft', svg(`<rect x="182" y="366" width="36" height="68" fill="${o.rib || c.d}"/>${at(200, 400, `<path d="M0 0C-26-34-62-30-58-4C-56 18-24 16 0 0C26-34 62-30 58-4C56 18 24 16 0 0Z" fill="${o.rib || c.d}"/><path d="M-4 4L-26 74L-10 66L2 82L4 4ZM4 4L26 74L10 66L-2 82Z" fill="${o.rib || c.d}"/><circle r="11" fill="${G}"/>`)}`)]]; },
+  box: (c, t, F, o) => { const rb = o.rib || '#ecdcb8', ring = `<g fill="none" stroke="${c.g}" stroke-width="4"><circle cx="-12" r="19"/><circle cx="12" r="19"/></g>`; return [['dn', svg(`<rect y="290" width="400" height="520" fill="${c.m}"/><rect x="178" y="290" width="44" height="520" fill="${rb}"/><path d="M178 290V800M222 290V800" stroke="${c.g}" stroke-width=".800"/><rect x="70" y="400" width="260" height="150" rx="8" fill="${c.p}"/><rect x="78" y="408" width="244" height="134" rx="4" fill="none" stroke="${c.g}"/>${o.ring ? at(200, 444, ring, .8) + title(t, 520, 46, c.m, F) : title(t, 492, 54, c.m, F)}`)],
+    ['up', svg(`<rect y="-5" width="400" height="305" fill="${mix(c.m, '#ffffff', .1)}"/><rect y="286" width="400" height="16" fill="${c.d}"/><rect x="178" y="-5" width="44" height="307" fill="${rb}"/>${at(200, 268, `<path d="M0 0C-40-66-112-60-106-14C-100 26-44 24 0 0C40-66 112-60 106-14C100 26 44 24 0 0Z" fill="${rb}" stroke="${c.g}"/><path d="M-6 6L-54 104L-26 98L-8 116L4 8ZM6 6L54 104L26 98L8 116L-4 8Z" fill="${rb}" stroke="${c.g}"/><rect x="-17" y="-18" width="34" height="36" rx="10" fill="${mix(rb, c.g, .25)}"/>`)}`)]]; },
+  garden: (c, t, F, o) => [...two('sl', 'sr', svg(`<rect width="400" height="800" fill="${o.deep ? c.m : c.p}"/>${garland(c, o.f)}`)), ['ft', svg(`<ellipse cx="200" cy="330" rx="122" ry="150" fill="none" stroke="${o.deep ? G : c.g}" stroke-width="1.200"/><ellipse cx="200" cy="330" rx="115" ry="143" fill="none" stroke="${o.deep ? G : c.g}" stroke-width=".700"/>${at(200, 262, FLO[o.f](c)[0] || mark(20, c.g), 1.2)}${title(t, 356, 54, o.deep ? '#f6ecd6' : c.m, F)}${at(200, 402, `<path d="M-44 0H-12M12 0H44" stroke="${o.deep ? G : c.g}"/>` + mark(7, o.deep ? G : c.g, 1.2))}`)]],
+  mosque: (c, t, F, o) => { const [id, d] = LG([[0, mix(c.m, '#ffffff', .45)], [.75, '#f6e6cd']]), dm = o.dome || c.m; const min = x => at(x, 0, `<rect x="-13" y="330" width="26" height="480" fill="${c.m}"/><rect x="-19" y="396" width="38" height="9" fill="${c.d}"/><rect x="-19" y="322" width="38" height="9" fill="${c.d}"/><rect x="-9" y="282" width="18" height="42" fill="${c.m}"/><path d="M-11 284C-13 262-3 256 0 238C3 256 13 262 11 284Z" fill="${dm}"/><path d="M0 240V222" stroke="${c.g}" stroke-width="2"/>${at(0, 214, crescent(6, c.g), 1, -45)}`);
+    return [['bk', svg(`${d}<rect width="400" height="800" fill="url(#${id})"/>${title(t, 172, 60, c.d, F)}`)], ['dn', svg(`${min(46)}${min(354)}<path d="M112 540C92 452 178 442 200 372C222 442 308 452 288 540Z" fill="${dm}"/><path d="M200 374V346" stroke="${c.g}" stroke-width="2.500"/>${at(200, 332, crescent(11, c.g), 1, -45)}<rect x="104" y="538" width="192" height="14" fill="${c.d}"/><rect y="552" width="400" height="260" fill="${c.m}"/><path d="M0 552H400" stroke="${G}" stroke-width="1.600"/>${[88, 144, 200, 256, 312].map(x => `<path d="M${x - 19} 660V606C${x - 19} 588 ${x - 8} 584 ${x} 572C${x + 8} 584 ${x + 19} 588 ${x + 19} 606V660Z" fill="#f6e0b4" opacity=".85"/>`).join('')}`)]]; },
+  cap: (c, t, F) => [['bk', svg(`<rect width="400" height="800" fill="${c.m}"/>${frame2(26, 26, 348, 748)}${title(t, 500, 54, '#f6ecd6', F)}<path d="M150 536H250" stroke="${G}"/>`)], ['fly', svg(`<path d="M138 330V384C160 412 240 412 262 384V330L200 358Z" fill="${mix(c.d, '#000000', .3)}"/><path d="M200 236L340 298L200 360L60 298Z" fill="${mix(c.d, '#000000', .45)}"/><path d="M200 246L318 298L200 350L82 298Z" fill="none" stroke="${G}"/><path d="M200 298L300 316V372" fill="none" stroke="${G}" stroke-width="3"/><path d="M293 372H307L310 408H290Z" fill="${G}"/><circle cx="200" cy="298" r="5" fill="${G}"/>`)]]
+};
 const cloud = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})" fill="${c}"><circle cx="-70" cy="10" r="42"/><circle cx="-18" cy="-18" r="58"/><circle cx="46" cy="-4" r="48"/><circle cx="96" cy="18" r="34"/><rect x="-112" y="8" width="242" height="60" rx="30"/></g>`;
 const stars = n => Array.from({ length: n }, (_, i) => { const x = f((i * 137.5 + 30) % 400), y = f((i * 89.3 + 20) % 560); return i % 6 ? `<circle cx="${x}" cy="${y}" r="1.4" fill="#f5e9cf" opacity=".6"/>` : at(x, y, `<path d="${star(4, 6, 1.6)}" fill="#f5e9cf" class="tw" style="animation-delay:-${i % 5}s"/>`); }).join('');
-const sky = (id, stops) => `<defs>${lg(id, stops)}</defs><rect width="400" height="800" fill="url(#${id})"/>${stars(18)}`;
-const sabou = t => ({
-  back: svg(`${sky('sa', [[0, '#37435f'], [.6, '#66708c'], [1, '#cbb5ad']])}${at(200, 330, crescent(74, '#f0dcae'), 1, 18)}${at(214, 318, mark(13, '#f0dcae'))}${title(t, 186, 60, '#f7ecd3', "'Marhey','Reem Kufi',sans-serif")}`),
-  leaves: svg(`${cloud(20, 560, 1, '#9a98ac')}${cloud(340, 580, 1.1, '#9a98ac')}${cloud(110, 650, 1.3, '#c4b3b4')}${cloud(320, 670, 1.3, '#c4b3b4')}${cloud(40, 730, 1.5, '#ecdfd2')}${cloud(270, 745, 1.7, '#ecdfd2')}<rect y="770" width="400" height="40" fill="#ecdfd2"/>`)
-});
 
-/* ===== عقيقة: شباك وغصن زيتون ===== */
-const WIN = 'M66 640V330C66 236 136 214 200 158C264 214 334 236 334 330V640Z', OL = ['#94a37a', '#6f8058', '#5d5561'];
-const aqiqa = t => ({
-  leaves: svg(`<rect width="400" height="800" fill="#8a6d50"/>${[[78, 114], [208, 114]].map(([x, w]) => frame2(x, 250, w, 376, '#dcc398') + at(x + w / 2, 430, mark(17, '#dcc398'))).join('')}<path d="M200 0V800" stroke="#5f4833" stroke-width="3"/>`),
-  frame: svg(`<defs><clipPath id="ac"><path clip-rule="evenodd" d="M0-2H400V802H0Z${WIN}"/></clipPath></defs><g clip-path="url(#ac)"><rect width="400" height="800" fill="#f1ead9"/></g><path d="${WIN}" fill="none" stroke="#8f6b35" stroke-width="1.8"/><path d="M54 640V328C54 226 128 206 200 141C272 206 346 226 346 328V640" fill="none" stroke="#8f6b35"/><rect x="38" y="640" width="324" height="14" fill="#d9caa9"/>
-  ${at(206, 672, olive(6, ...OL), .95)}<g transform="translate(194 672) scale(-1 1)">${at(0, 0, olive(6, ...OL), .95)}</g>${title(t, 92, 58, '#56663f', "'El Messiri',sans-serif")}`)
-});
-const COVERS = { katb, farah, hinna, sabou, aqiqa };
+/* ===== النماذج: لكل مناسبة أكثر من تصميم. k شكل الغلاف وحركته، والباقي اختيارات تتغير من المصمّم ===== */
+const DS = {
+  katb: { kitab: ['الكتاب', 'book', 'kohly', 'ruqaa', { lay: 'flow' }], masjid: ['المسجد', 'mosque', 'samawy', 'gulzar', { lay: 'frame' }], zarf: ['الظرف المختوم', 'envelope', 'nebiti', 'ruqaa', { lay: 'cards' }], makhtuta: ['المخطوطة', 'scroll', 'bonny', 'amiri', { lay: 'frame' }], yasmin: ['الياسمين', 'garden', 'akhdar', 'ruqaa', { f: 'yasmin', deep: 1, dark: 1, lay: 'flow' }] },
+  farah: { bab: ['الباب الأخضر', 'door', 'akhdar', 'gulzar', { dark: 1, lay: 'flow' }], ward: ['بستان الورد', 'garden', 'ward', 'ruqaa', { f: 'ward', fx: 'petals', lay: 'cards' }], qasr: ['باب القصر', 'door', 'nebiti', 'amiri', { round: 1, lay: 'frame' }], layl: ['ليلة العمر', 'door', 'fahmy', 'gulzar', { night: 1, dark: 1, fx: 'stars', lay: 'flow' }], zarf: ['الظرف الذهبي', 'envelope', 'dahabi', 'ruqaa', { lay: 'cards' }] },
+  hinna: { setara: ['الستارة', 'curtain', 'hinna', 'ruqaa', { lay: 'flow' }], waraq: ['شجرة الحنة', 'garden', 'zaytoni', 'ruqaa', { f: 'hinna', lay: 'cards' }], khayma: ['الخيمة', 'tent', 'nebiti', 'ruqaa', { lay: 'frame' }], sandouq: ['صندوق العروس', 'box', 'ward', 'gulzar', { lay: 'cards' }] },
+  sabou: { sama: ['الهلال', 'sky', 'layli', 'marhey', { dark: 1, fx: 'stars', lay: 'flow' }], montad: ['المنطاد', 'sky', 'samawy', 'marhey', { day: 'balloon', lay: 'cards' }], qaws: ['قوس قزح', 'sky', 'ward', 'marhey', { day: 'bow', lay: 'cards' }], hedeya: ['الهدية', 'box', 'lavender', 'marhey', { lay: 'flow' }] },
+  aqiqa: { shobak: ['الشباك', 'window', 'bonny', 'messiri', { lay: 'flow' }], zaytoun: ['بستان الزيتون', 'garden', 'zaytoni', 'messiri', { f: 'zaytoun', fx: 'leaves', lay: 'flow' }], khayma: ['خيمة الضيافة', 'tent', 'akhdar', 'messiri', { lay: 'cards' }], zarf: ['الظرف', 'envelope', 'bonny', 'messiri', { lay: 'frame' }] },
+  khotoba: { olba: ['علبة الدبلة', 'box', 'nebiti', 'ruqaa', { ring: 1, lay: 'cards' }], yasmin: ['الياسمين', 'garden', 'lavender', 'ruqaa', { f: 'yasmin', deep: 1, fx: 'petals', lay: 'flow' }], bab: ['باب البيت', 'door', 'samawy', 'gulzar', { round: 1, lay: 'frame' }] },
+  omra: { qubba: ['القبة الخضراء', 'mosque', 'bonny', 'gulzar', { dome: '#2f6b52', lay: 'frame' }], bab: ['الباب الذهبي', 'door', 'fahmy', 'amiri', { dark: 1, lay: 'flow' }], makhtuta: ['الرسالة', 'scroll', 'akhdar', 'ruqaa', { lay: 'cards' }] },
+  najah: { taqeya: ['طاقية التخرّج', 'cap', 'kohly', 'messiri', { lay: 'cards' }], shehada: ['الشهادة', 'scroll', 'akhdar', 'amiri', { rib: '#8d3b41', lay: 'frame' }], kitab: ['كتاب العلم', 'book', 'nebiti', 'messiri', { lay: 'flow' }] }
+};
+const OPEN = { book: 'افتح الكتاب', door: 'افتح الباب', curtain: 'ارفع الستارة', tent: 'ادخل الخيمة', sky: 'افتح السما', window: 'افتح الشباك', envelope: 'افتح الظرف', scroll: 'افرد الرسالة', box: 'افتح الصندوق', garden: 'ادخل البستان', mosque: 'افتح الدعوة', cap: 'افتح الدعوة' };
+/* التصميم النهائي بعد اختيارات العميل */
+const design = d => { const L = DS[d.o], id = L[d.ds] ? d.ds : Object.keys(L)[0], [n, k, pal, font, o] = L[id]; const dark = d.dark == null || d.dark === '' ? !!o.dark : !!+d.dark; return { id, n, k, o, pal: PAL[d.pal] ? d.pal : pal, font: FONTS[d.font] ? d.font : font, dark, lay: d.lay || o.lay, fx: d.fx || o.fx || 'none', open: OPEN[k] }; };
+const layers = (d, t) => { const x = design(d); return KIND[x.k](colors(x.pal), t, FONTS[x.font][1], x.o); };
+const cover = (d, t) => `<div class="stack">${layers(d, t).filter(([c], i, a) => !(i && a[i - 1][1] === a[i][1])).map(l => l[1]).join('')}</div>`;
 
 /* ===== علامة صغيرة بين خطين رفيعين: للرؤوس والفواصل ===== */
 const line = (c, m, w = 130, g = 28) => `<path d="M${-w} 0H${-g}M${g} 0H${w}" stroke="${c}" stroke-width="1"/>${m}`;
 const sprig = k => at(1, 3, olive(2, ...OL), k) + `<g transform="scale(-1 1)">${at(1, 3, olive(2, ...OL), k)}</g>`;
-const MARK = { katb: ['#8f6b35', mark(12, '#8f6b35')], farah: ['#d3b57a', mark(12, '#d3b57a')], hinna: ['#8f6b35', mark(12, '#96594f')], sabou: ['#e6cf9c', at(0, 0, crescent(12, '#e6cf9c'), 1, 18)], aqiqa: ['#8f6b35', sprig(.62), 44] };
-const HEAD = Object.fromEntries(Object.entries(MARK).map(([k, [c, m, g]]) => [k, () => svg(at(240, 66, line(c, m, 170, g), 1.15), '0 0 480 96', 'xMidYMid meet')]));
-const DIV = Object.fromEntries(Object.entries(MARK).map(([k, [c, m, g]]) => [k, line(c, m, 130, g)]));
+const signs = x => { const c = x.dark ? '#e2c68f' : '#8f6b35', C = colors(x.pal), fl = x.o.f && x.o.f !== 'zaytoun' && FLO[x.o.f](x.dark ? C : { ...C })[0]; return x.o.f === 'zaytoun' || x.k === 'window' ? [c, sprig(.62), 44] : x.k === 'sky' && !x.o.day ? [c, at(0, 0, crescent(12, c), 1, 18)] : fl && !(x.o.f === 'yasmin' && !x.dark) ? [c, at(0, 0, fl, .72)] : [c, mark(12, c)]; };
+const head = x => { const [c, m, g] = signs(x); return svg(at(240, 66, line(c, m, 170, g), 1.15), '0 0 480 96', 'xMidYMid meet'); };
+const div = x => { const [c, m, g] = signs(x); return svg(line(c, m, 130, g), '-145 -26 290 52', 'xMidYMid meet'); };
+const night = x => { const c = colors(x.pal), [id, d] = LG([[0, c.d], [1, mix(c.m, c.d, .6)]]); return svg(`${d}<rect width="400" height="800" fill="url(#${id})"/>${stars(18)}`); };
 /* نجوم ذهبية بخط باهت لواجهة المتجر */
 const tile = (id, z, bg) => `<pattern id="${id}" width="${z}" height="${z}" patternUnits="userSpaceOnUse"><rect width="${z}" height="${z}" fill="${bg}"/><g opacity=".42" fill="none">${at(z / 2, z / 2, mark(z * .5, '#b9975a', 1.1) + mark(z * .2, '#b9975a', 1))}</g></pattern>`;
-const cover = (k, t) => { const c = COVERS[k](t); return `<div class="stack">${['back', 'leaves', 'full', 'frame'].map(p => c[p] || '').join('')}</div>`; };
-window.Art = { COVERS, HEAD, SKY: svg(sky('sz', [[0, '#333e59'], [1, '#474a68']]), '0 0 400 800'), div: k => svg(DIV[k], '-145 -26 290 52', 'xMidYMid meet'), tile, cover, svg };
+window.Art = { DS, PAL, FONTS, design, layers, cover, vars, head, div, night, tile, svg };
 })();

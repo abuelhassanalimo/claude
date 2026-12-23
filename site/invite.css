@@ -2,36 +2,32 @@
 html,body{height:100%}
 body{margin:0;background:var(--out);color:var(--ink);font:400 17px/1.75 'Alexandria',Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--acc);color:var(--bg)}
-body{--ay:'Amiri Quran','Amiri',serif;--num:'Alexandria'}
-[data-o=katb]{--out:#3d4d6b;--bg:#fbf7ef;--ink:#2a3348;--sub:#5f6472;--acc:#3d4d6b;--on:#fbf7ef;--gold:#8f6b35;--line:#ddd0b4;--soft:#f3ecdd;--f:'Aref Ruqaa',serif;color-scheme:light}
-[data-o=farah]{--out:#1f3833;--bg:#2e5049;--ink:#f8f1e1;--sub:#ccd8cd;--acc:#e2c68f;--on:#1f3833;--gold:#e2c68f;--line:#587870;--soft:#395d55;--f:'Gulzar','Aref Ruqaa',serif;color-scheme:dark}
-[data-o=hinna]{--out:#7d443b;--bg:#fbf5ea;--ink:#40261f;--sub:#75584f;--acc:#8d5147;--on:#fbf5ea;--gold:#8f6b35;--line:#e0cdb2;--soft:#f5e9d8;--f:'Rakkas','Aref Ruqaa',serif;color-scheme:light}
-[data-o=sabou]{--out:#2a3349;--bg:#3a435f;--ink:#f8efdd;--sub:#d3d5e0;--acc:#efd9a6;--on:#333e59;--gold:#efd9a6;--line:#6d7590;--soft:#4a5371;--f:'Marhey','Reem Kufi',sans-serif;color-scheme:dark}
-[data-o=aqiqa]{--out:#56663f;--bg:#fbf7ef;--ink:#323a26;--sub:#626850;--acc:#56663f;--on:#fbf7ef;--gold:#8f6b35;--line:#dbd2b6;--soft:#f0ecdc;--f:'El Messiri',sans-serif;color-scheme:light}
+body{--ay:'Amiri Quran','Amiri',serif}
 #inv{position:relative;max-width:480px;min-height:100%;margin:auto;background:var(--bg);overflow:clip}
 #inv.shut{height:100dvh;overflow:hidden}
 .stack{position:relative}.stack svg,.lf svg,.fr svg,.bk svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 
-/* الغلاف */
+/* الغلاف: كل طبقة لها حركة فتح */
 #cv{position:absolute;inset:0;height:100dvh;z-index:5;perspective:1300px;cursor:pointer;overflow:hidden}
-.bk,.fr,.lf{position:absolute;inset:0}
-.lf{transition:transform 1.9s cubic-bezier(.62,.02,.2,1),opacity .6s 1.3s;backface-visibility:hidden}
-.lf.r{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}.lf.l{clip-path:inset(0 50% 0 0);transform-origin:0 50%}.lf.w{transform-origin:100% 50%}
+.ly{position:absolute;inset:0}.ly svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.l,.r,.w,.cl,.cr,.tl,.tr,.sl,.sr{transition:transform 1.9s cubic-bezier(.62,.02,.2,1),opacity .6s 1.3s;backface-visibility:hidden}
+.r,.cr,.tr,.sr{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}.l,.cl,.tl,.sl{clip-path:inset(0 50% 0 0);transform-origin:0 50%}.w{transform-origin:100% 50%}
 .fr{transition:transform 1.7s .75s cubic-bezier(.7,0,.3,1),opacity .7s 1.6s;transform-origin:50% 58%}
-.bk{transition:opacity 1.2s .6s}
+.bk{transition:opacity 1.2s .7s}.ft{transition:opacity .35s,transform .6s}
+.up,.dn{transition:transform 1.5s .15s cubic-bezier(.65,0,.2,1)}.fly{transition:transform 1.8s cubic-bezier(.6,-.15,.5,1)}
+.fp{transform-origin:50% 0;transition:transform .95s cubic-bezier(.5,0,.4,1),opacity .3s .7s}.dn:has(+.fp){transition-delay:.75s}
+.go .w{transform:rotateY(112deg)}.go .r{transform:rotateY(104deg)}.go .l{transform:rotateY(-104deg)}
+.go .fr{transform:scale(2.7);opacity:0}.go .bk,.go .ft{opacity:0}.go .ft{transform:scale(1.08)}
+.go .cr{transform:scaleX(.08) skewY(5deg);opacity:0}.go .cl{transform:scaleX(.08) skewY(-5deg);opacity:0}
+.go .tr{transform:translate(80%,14%) scale(1.3)}.go .tl{transform:translate(-80%,14%) scale(1.3)}
+.go .sr{transform:translateX(62%) scale(1.15)}.go .sl{transform:translateX(-62%) scale(1.15)}
+.go .up{transform:translateY(-104%)}.go .dn{transform:translateY(104%)}.go .fly{transform:translateY(-105%)}
+.go .fp{transform:rotateX(150deg);opacity:0}
 #cv .hint{position:absolute;inset:auto 0 max(26px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px;z-index:3;transition:opacity .3s;padding-inline:20px;text-align:center}
 #cv .to{background:var(--bg);color:var(--ink);padding:7px 18px;border-radius:12px;font-size:15px;line-height:1.5;box-shadow:0 6px 18px #0004}
-#cv .to b{display:block;font:700 21px/1.5 var(--f)}
+#cv .to b{display:block;font:700 21px/1.5 var(--f)}[data-f=gulzar] #cv .to b{line-height:2.1;font-weight:400}
 #cv button{font:600 17px/1 'Alexandria',sans-serif;border:2px solid var(--on);background:var(--acc);color:var(--on);min-height:52px;padding:0 30px;border-radius:99px;cursor:pointer;box-shadow:0 8px 22px #0005}
-#cv.go{pointer-events:none}#cv.go .hint{opacity:0}#cv.go .bk{opacity:0}
-#cv.go .lf.w{transform:rotateY(112deg)}
-#cv.go .lf.r{transform:rotateY(104deg)}#cv.go .lf.l{transform:rotateY(-104deg)}
-#cv.go .fr{transform:scale(2.7);opacity:0}
-[data-o=farah] #cv .to b{line-height:2.1;font-weight:400}
-[data-o=hinna] .lf{transition-timing-function:cubic-bezier(.5,0,.1,1)}
-[data-o=hinna] #cv.go .lf.r{transform:scaleX(.08) skewY(5deg);opacity:0}[data-o=hinna] #cv.go .lf.l{transform:scaleX(.08) skewY(-5deg);opacity:0}
-[data-o=hinna] #cv.go .fr{transform:translateY(-40%);opacity:0}
-[data-o=sabou] #cv.go .lf.r{transform:translate(80%,14%) scale(1.3)}[data-o=sabou] #cv.go .lf.l{transform:translate(-80%,14%) scale(1.3)}
+#cv.go{pointer-events:none}#cv.go .hint{opacity:0}
 .sway{animation:sw 5s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 .tw{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}
 
@@ -46,12 +42,12 @@ body{--ay:'Amiri Quran','Amiri',serif;--num:'Alexandria'}
 .lead b{color:var(--ink);font-weight:600}
 h1{font:700 clamp(50px,15.5vw,74px)/1.35 var(--f);margin:10px 0 4px;color:var(--acc);overflow-wrap:anywhere}
 @media(min-width:480px){h1{font-size:74px}}
-[data-o=farah] h1{line-height:1.6;font-weight:400;font-size:clamp(44px,13.5vw,64px)}[data-o=farah] h1 i{line-height:1.5;margin-bottom:14px}[data-o=hinna] h1{font-weight:400;margin-top:26px}
+[data-f=gulzar] h1{line-height:1.6;font-weight:400;font-size:clamp(44px,13.5vw,64px)}[data-f=gulzar] h1 i{line-height:1.5;margin-bottom:14px}h1.long{font-size:clamp(36px,11vw,52px)}
 h1 i{display:block;font:400 34px/1.2 'Amiri',serif;color:var(--gold)}
 .sum{font-weight:500;margin:6px 0 0}
 section{padding:0 26px;margin-top:22px}
 .dv{height:52px;margin:38px 0 26px}.dv svg{display:block;width:230px;height:42px;margin:auto}
-h2{font:700 32px/1.4 var(--f);color:var(--acc);margin:0 0 16px;text-align:center}[data-o=farah] h2,[data-o=hinna] h2{font-weight:400}
+h2{font:700 32px/1.4 var(--f);color:var(--acc);margin:0 0 16px;text-align:center}[data-f=gulzar] h2,
 .aya{text-align:center}
 .aya blockquote{margin:0;font:400 26px/2.25 var(--ay);text-wrap:pretty}
 .aya .h{font:400 27px/2 'Amiri',serif}
@@ -67,7 +63,7 @@ h2{font:700 32px/1.4 var(--f);color:var(--acc);margin:0 0 16px;text-align:center
 .day{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;text-align:center;border-block:1.5px solid var(--line);padding:12px 0}
 .day b{font:700 74px/1 'Alexandria',sans-serif;color:var(--acc)}.day span{font-weight:600;font-size:18px}
 .mid{text-align:center;margin:12px 0 0}.mid small{display:block;font-size:15px;color:var(--sub)}
-.ven{font:700 27px/1.5 var(--f);color:var(--ink)}[data-o=farah] .ven,[data-o=hinna] .ven{font-weight:400}
+.ven{font:700 27px/1.5 var(--f);color:var(--ink)}[data-f=gulzar] .ven,
 .act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .act a,.send{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:99px;background:var(--acc);color:var(--on);font:600 16px/1.2 'Alexandria',sans-serif;text-decoration:none;border:1.5px solid var(--acc);cursor:pointer}
 .act a+a{background:none;color:var(--acc)}
@@ -98,6 +94,22 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
 .st button{height:46px;border:0;background:none;color:var(--acc);font:600 22px/1 'Alexandria',sans-serif;cursor:pointer;padding:0}.st output{text-align:center;font-weight:600;font-size:18px}
 .send{min-height:54px;font-size:17px;gap:10px}.fine{font-size:14px;color:var(--sub);text-align:center;margin:0}
 .end{text-align:center}.end p{font:400 25px/1.9 'Amiri',serif;margin:0;text-wrap:balance}.end small{display:block;margin-top:26px;font-size:14px;color:var(--sub)}
-#snd{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:max(16px,calc(50vw - 224px));z-index:4;width:50px;height:50px;justify-content:center;padding:0;border-radius:99px;border:1.5px solid var(--on);background:var(--acc);color:var(--on);font:600 14px/1 'Alexandria',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px #0004}
-#snd[hidden]{display:none}#snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#snd[aria-pressed=false] .on{display:none}
-@media(prefers-reduced-motion:reduce){.sway,.tw{animation:none}.lf,.fr,.bk{transition:opacity .4s!important}#cv.go .lf,#cv.go .fr{transform:none!important;opacity:0}}
+.by{text-align:center;font-size:14px;color:var(--sub);margin:34px 26px 0}
+.txt{text-align:center;margin:0 auto;max-width:24em;text-wrap:pretty}
+.soon{margin:0;text-align:center;border:1.5px dashed var(--line);border-radius:14px;padding:34px 20px;color:var(--sub);font-size:15px}
+.map{display:block;width:100%;height:270px;border:1.5px solid var(--line);border-radius:14px}
+.tel{display:grid;gap:10px}.tel a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none}.tel a b{font-weight:600}.tel a span{color:var(--gold);font-weight:600}.tel p{margin:0;text-align:center}
+.nash{text-align:center}.nash p{margin:0;font:700 25px/1.6 var(--f)}.nash .lis{text-decoration:none}.yt{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:14px;margin-top:16px}.lis[hidden]{display:none}
+.wall{display:grid;gap:12px;margin-top:24px;max-height:440px;overflow:auto;overscroll-behavior:contain}.wall blockquote{margin:0;padding:16px 20px;background:var(--soft);border-radius:14px}.wall p{margin:0;overflow-wrap:anywhere}.wall cite{display:block;font-style:normal;font-weight:600;color:var(--gold);font-size:15px;margin-top:4px}
+#wa2{font:inherit;font-weight:600;color:var(--acc);background:none;border:0;text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:8px}
+/* تنسيقات الصفحة */
+#pg.cards .dv{display:none}#pg.cards section{margin:18px 16px 0;padding:28px 20px;border-radius:22px;background:var(--soft);border:1px solid var(--line)}#pg.cards :is(ul,.st,input,textarea,.wall blockquote,.tel a){background:var(--bg)}#pg.cards ul{padding:18px 16px}#pg.cards .gates svg{fill:var(--bg)}#pg.cards header{padding-bottom:18px}
+#pg.frame{border:1.5px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;margin:0 10px;padding-bottom:90px}#inv:has(.frame){padding-block:10px}#pg.frame section{padding-inline:22px}
+/* ورد أو نجوم أو ورق شجر ينزل بهدوء */
+.fx{position:fixed;inset:0;max-width:480px;margin:auto;overflow:hidden;pointer-events:none;z-index:0}#pg{z-index:1}.fx i{position:absolute;top:-30px;width:var(--s);height:var(--s);animation:fall var(--d) linear infinite;opacity:.75}
+.petals i{background:#dba6a4;border-radius:80% 10% 70% 20%}.leaves i{background:#94a37a;border-radius:90% 0 90% 0}.stars i{background:#e8cf9c;width:4px;height:4px;border-radius:50%;opacity:.6}
+@keyframes fall{to{transform:translate(50px,calc(100vh + 60px)) rotate(420deg)}}
+#snd{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:max(16px,calc(50vw - 224px));z-index:4;height:50px;min-width:50px;padding:0 12px;border-radius:99px;border:1.5px solid var(--on);background:var(--acc);color:var(--on);font:600 14px/1 'Alexandria',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #0004}
+#snd span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .5s,margin .5s;line-height:1.8}#snd.say span{max-width:230px;margin-inline-start:9px}
+#snd[hidden]{display:none}#snd svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#snd[aria-pressed=false] .on{display:none}
+@media(prefers-reduced-motion:reduce){.sway,.tw{animation:none}.fx{display:none}.ly{transition:opacity .4s!important}#cv.go .ly{transform:none!important;opacity:0}}
