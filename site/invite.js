@@ -49,7 +49,7 @@ function page() {
   ${dv}<section class="end"><p>${closing()}</p><small>${D.demo ? 'نموذج للعرض، الأسماء والأماكن غير حقيقية. ' : ''}صُنعت بحب في ${esc(SHOP.name)}</small></section></div>`;
 }
 function coverHTML() { const c = Art.COVERS[D.o](OCC[D.o].t);
-  return `<div id="cv">${c.back ? `<div class="bk">${c.back}</div>` : ''}${c.full ? `<div class="lf w">${c.full}</div>` : `<div class="lf l">${c.leaves}</div><div class="lf r">${c.leaves}</div>`}${c.frame ? `<div class="fr">${c.frame}</div>` : ''}<div class="hint">${D.guest ? `<span class="to">دعوة خاصة إلى<b>${esc(D.guest)}</b></span>` : ''}<button type="button" id="op">${OCC[D.o].open}</button></div></div>`; }
+  return `<div id="cv">${c.back ? `<div class="bk">${c.back}</div>` : ''}${c.full ? `<div class="lf w">${c.full}</div>` : `<div class="lf l">${c.leaves}</div><div class="lf r">${c.leaves}</div>`}${c.frame ? `<div class="fr">${c.frame}</div>` : ''}<div class="hint"><span class="to">${D.guest ? `دعوة خاصة إلى<b>${esc(D.guest)}</b>` : '<b>لأهلنا وأحبابنا</b>'}</span><button type="button" id="op">${OCC[D.o].open}</button></div></div>`; }
 
 function tick() { const el = $('#cd'); if (!el) return; const ms = cairo(D.at) - Date.now(); if (ms <= 0) { el.innerHTML = `<p>${ms > -8 * 36e5 ? 'الفرحة النهارده، نوّرتونا' : 'تمت بحمد الله، شكرًا لدعواتكم'}</p>`; return; }
   const s = ms / 1000 | 0, v = [[s / 86400, 'يوم'], [s / 3600 % 24, 'ساعة'], [s / 60 % 60, 'دقيقة'], [s % 60, 'ثانية']];

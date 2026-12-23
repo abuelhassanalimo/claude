@@ -3,11 +3,11 @@ html,body{height:100%}
 body{margin:0;background:var(--out);color:var(--ink);font:400 17px/1.75 'Alexandria',Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--acc);color:var(--bg)}
 body{--ay:'Amiri Quran','Amiri',serif;--num:'Alexandria'}
-[data-o=katb]{--out:#0e1f50;--bg:#fbf3dd;--ink:#1a2547;--sub:#56597a;--acc:#1b3984;--on:#fbf3dd;--gold:#8f661b;--line:#dcc48c;--soft:#f3e5bf;--f:'Aref Ruqaa',serif;color-scheme:light}
-[data-o=farah]{--out:#062a22;--bg:#0b3a30;--ink:#fbf0d6;--sub:#c3d3bf;--acc:#e6bb68;--on:#0b3a30;--gold:#e6bb68;--line:#3c6a55;--soft:#0f4a3d;--f:'Gulzar','Aref Ruqaa',serif;color-scheme:dark}
-[data-o=hinna]{--out:#7e1713;--bg:#fff3dc;--ink:#3a1512;--sub:#75483b;--acc:#b3231d;--on:#fff3dc;--gold:#1d3568;--line:#e6c891;--soft:#fbe2b5;--f:'Rakkas','Aref Ruqaa',serif;color-scheme:light}
-[data-o=sabou]{--out:#111a42;--bg:#1b2759;--ink:#fff3dc;--sub:#cdd0ea;--acc:#ffd077;--on:#1b2759;--gold:#ffd077;--line:#56639f;--soft:#2c3a78;--f:'Marhey','Reem Kufi',sans-serif;color-scheme:dark}
-[data-o=aqiqa]{--out:#48632c;--bg:#fbf6e6;--ink:#2d3a1c;--sub:#5d6547;--acc:#48632c;--on:#fbf6e6;--gold:#8a4e25;--line:#d9cda0;--soft:#edeccb;--f:'El Messiri',sans-serif;color-scheme:light}
+[data-o=katb]{--out:#3d4d6b;--bg:#fbf7ef;--ink:#2a3348;--sub:#5f6472;--acc:#3d4d6b;--on:#fbf7ef;--gold:#8f6b35;--line:#ddd0b4;--soft:#f3ecdd;--f:'Aref Ruqaa',serif;color-scheme:light}
+[data-o=farah]{--out:#1f3833;--bg:#2e5049;--ink:#f8f1e1;--sub:#ccd8cd;--acc:#e2c68f;--on:#1f3833;--gold:#e2c68f;--line:#587870;--soft:#395d55;--f:'Gulzar','Aref Ruqaa',serif;color-scheme:dark}
+[data-o=hinna]{--out:#7d443b;--bg:#fbf5ea;--ink:#40261f;--sub:#75584f;--acc:#8d5147;--on:#fbf5ea;--gold:#8f6b35;--line:#e0cdb2;--soft:#f5e9d8;--f:'Rakkas','Aref Ruqaa',serif;color-scheme:light}
+[data-o=sabou]{--out:#2a3349;--bg:#3a435f;--ink:#f8efdd;--sub:#d3d5e0;--acc:#efd9a6;--on:#333e59;--gold:#efd9a6;--line:#6d7590;--soft:#4a5371;--f:'Marhey','Reem Kufi',sans-serif;color-scheme:dark}
+[data-o=aqiqa]{--out:#56663f;--bg:#fbf7ef;--ink:#323a26;--sub:#626850;--acc:#56663f;--on:#fbf7ef;--gold:#8f6b35;--line:#dbd2b6;--soft:#f0ecdc;--f:'El Messiri',sans-serif;color-scheme:light}
 #inv{position:relative;max-width:480px;min-height:100%;margin:auto;background:var(--bg);overflow:clip}
 #inv.shut{height:100dvh;overflow:hidden}
 .stack{position:relative}.stack svg,.lf svg,.fr svg,.bk svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -27,6 +27,7 @@ body{--ay:'Amiri Quran','Amiri',serif;--num:'Alexandria'}
 #cv.go .lf.w{transform:rotateY(112deg)}
 #cv.go .lf.r{transform:rotateY(104deg)}#cv.go .lf.l{transform:rotateY(-104deg)}
 #cv.go .fr{transform:scale(2.7);opacity:0}
+[data-o=farah] #cv .to b{line-height:2.1;font-weight:400}
 [data-o=hinna] .lf{transition-timing-function:cubic-bezier(.5,0,.1,1)}
 [data-o=hinna] #cv.go .lf.r{transform:scaleX(.08) skewY(5deg);opacity:0}[data-o=hinna] #cv.go .lf.l{transform:scaleX(.08) skewY(-5deg);opacity:0}
 [data-o=hinna] #cv.go .fr{transform:translateY(-40%);opacity:0}
